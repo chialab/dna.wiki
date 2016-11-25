@@ -1,0 +1,11 @@
+{
+  "source": {
+    "include": "src/packages",
+    "excludePattern": "test\/"
+  },
+  "opts": {
+    "template": "./template",
+    "destination": "./api",
+    "recurse": true
+  }
+}
