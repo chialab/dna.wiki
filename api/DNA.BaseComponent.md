@@ -1,7 +1,6 @@
 ## [DNA](DNA.md)BaseComponent
 
 
-
 #### new BaseComponent()
 
 
@@ -42,6 +41,7 @@ Simple Custom Component with some behaviors.
 
 #### Example
 
+```js
 // my-component.js
 import { BaseComponent } from '@dnajs/core';
 export class MyComponent extends BaseComponent {
@@ -63,6 +63,7 @@ export class MyComponent extends BaseComponent {
     return { ... };
   }
 }
+```
 
 
 ---

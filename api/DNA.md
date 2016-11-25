@@ -13,17 +13,14 @@
 
 
 
-
 **Source:**
 
 > [index.js](index.js.md), [line 12](index.js.md#line12)
 
 
 
+### Classes
 
-  
-  ### Classes
-      
 **[BaseComponent](DNA.BaseComponent.md)**
 
 
@@ -40,7 +37,7 @@
 
 
 
-#### *(static) *.define(name, Ctr, config)
+#### *(static)* .define(name, Ctr, config)
 
 
 
@@ -92,7 +89,7 @@ Register a new component.
 
 
 
-#### *(static) *.isArray(obj)* &rarr; {Boolean}*
+#### *(static)* .isArray(obj) *&rarr; {Boolean}*
 
 
 
@@ -147,7 +144,7 @@ Check if an value is an array.
 
 
 
-#### *(static) *.isFunction(obj)* &rarr; {Boolean}*
+#### *(static)* .isFunction(obj) *&rarr; {Boolean}*
 
 
 
@@ -202,7 +199,7 @@ Check if an value is a function.
 
 
 
-#### *(static) *.isObject(obj)* &rarr; {Boolean}*
+#### *(static)* .isObject(obj) *&rarr; {Boolean}*
 
 
 
@@ -257,7 +254,7 @@ Check if an value is an object.
 
 
 
-#### *(static) *.isString(obj)* &rarr; {Boolean}*
+#### *(static)* .isString(obj) *&rarr; {Boolean}*
 
 
 
@@ -312,7 +309,7 @@ Check if an value is a string.
 
 
 
-#### *(static) *.isUndefined(obj)* &rarr; {Boolean}*
+#### *(static)* .isUndefined(obj) *&rarr; {Boolean}*
 
 
 
@@ -367,7 +364,7 @@ Check if an value is undefined.
 
 
 
-#### *(static) *.mix(...).with(superClass)* &rarr; {function}*
+#### *(static)* .mix(...).with(superClass) *&rarr; {function}*
 
 
 
@@ -452,7 +449,7 @@ export class MixedClass extends mix(MySuperClass).with(Mixin) {
 
 
 
-#### *(static) *.prop(ctrs)* &rarr; {[Property](Property.md)}*
+#### *(static)* .prop(ctrs) *&rarr; {[Property](Property.md)}*
 
 
 
@@ -516,7 +513,7 @@ The new property.
 
 
 
-#### *(static) *.render(node, Component, props)* &rarr; {HTMLElement}*
+#### *(static)* .render(node, Component, props) *&rarr; {HTMLElement}*
 
 
 
@@ -573,7 +570,7 @@ The new component instance.
 
 
 
-#### *(static) *.shim(Original)* &rarr; {function}*
+#### *(static)* .shim(Original) *&rarr; {function}*
 
 
 

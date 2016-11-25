@@ -1,5 +1,4 @@
 ## [DNA](DNA.md)[..MIXINS](DNA.MIXINS.md)EventsMixin
-
 Simple Custom Component with events delegation,
 It also implement a `dispatchEvent` wrapper named `trigger`.
     
@@ -22,8 +21,7 @@ It also implement a `dispatchEvent` wrapper named `trigger`.
 
 
 
-
-  ### Examples
+### Examples
 
 // my-component.js
 import { BaseComponent } from '@dnajs/core';
@@ -48,8 +46,6 @@ button.innerText = 'Click me';
 element.appendChild(button);
 button.click(); // logs "button clicked"
 
-    
-  
 
 
 ### Methods
@@ -151,7 +147,7 @@ Delegate events to the component descendents.
 
 
 
-#### trigger(evName, data, bubbles, cancelable)* &rarr; {Boolean}*
+#### trigger(evName, data, bubbles, cancelable) *&rarr; {Boolean}*
 
 
 

@@ -1,5 +1,4 @@
 ## [DNA](DNA.md)[..MIXINS](DNA.MIXINS.md)PropertiesMixin
-
 Simple Custom Component for properties initialization via attributes.
     
 
@@ -21,8 +20,7 @@ Simple Custom Component for properties initialization via attributes.
 
 
 
-
-  ### Examples
+### Examples
 
 // my-component.js
 import { BaseComponent } from '@dnajs/core';
@@ -41,8 +39,6 @@ temp.innerHTML = '&lt;my-component name="Albert">&lt;/my-component>';
 var element = temp.firstChild;
 console.log(element.name); // logs "Albert"
 
-    
-  
 
 
 ### Methods
@@ -187,7 +183,7 @@ Attach properties on component creation.
 
 
 
-#### observeProperty(propName, callback)* &rarr; {Object}*
+#### observeProperty(propName, callback) *&rarr; {Object}*
 
 
 

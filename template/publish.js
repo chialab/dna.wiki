@@ -135,7 +135,7 @@ function buildAttribsString(attribs) {
     var attribsString = '';
 
     if (attribs && attribs.length) {
-        attribsString = htmlsafe( util.format('(%s) ', attribs.join(', ')) );
+        attribsString = htmlsafe( util.format('(%s)', attribs.join(', ')) );
     }
 
     return attribsString;
@@ -182,11 +182,11 @@ function addSignatureReturns(f) {
         returnTypes = addNonParamAttributes(f.returns);
     }
     if (returnTypes.length) {
-        returnTypesString = util.format( ' &rarr; %s{%s}', attribsString, returnTypes.join('|') );
+        returnTypesString = util.format( '&rarr; %s{%s}', attribsString, returnTypes.join('|') );
     }
 
     f.signature = (f.signature || '') +
-        (returnTypesString ? '*' + returnTypesString + '*' : '');
+        (returnTypesString ? ' *' + returnTypesString + '*' : '');
 }
 
 function addSignatureTypes(f) {
@@ -200,7 +200,7 @@ function addAttribs(f) {
     var attribs = helper.getAttribs(f);
     var attribsString = buildAttribsString(attribs);
 
-    f.attribs = attribsString ? util.format('*%s*', attribsString) : '';
+    f.attribs = attribsString ? util.format('*%s* ', attribsString) : '';
 }
 
 function shortenPaths(files, commonPrefix) {

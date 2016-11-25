@@ -1,5 +1,4 @@
 ## [DNA](DNA.md).DOM
-
 A set of DOM helpers for callbacks trigger when Custom Elements
 are not supported by the browser.
     
@@ -23,15 +22,13 @@ are not supported by the browser.
 
 
 
-  
-  
 
 
 ### Methods
 
 
 
-#### *(static) *appendChild(parent, node)* &rarr; {Boolean}*
+#### *(static)* appendChild(parent, node) *&rarr; {Boolean}*
 
 
 
@@ -89,7 +86,7 @@ The node has been appended.
 
 
 
-#### *(static) *bind(node, Ctr)* &rarr; {Boolean}*
+#### *(static)* bind(node, Ctr) *&rarr; {Boolean}*
 
 
 
@@ -145,7 +142,7 @@ The prototype has been attached.
 
 
 
-#### *(static) *connect(node)* &rarr; {Boolean}*
+#### *(static)* connect(node) *&rarr; {Boolean}*
 
 
 
@@ -200,7 +197,7 @@ The callback has been triggered.
 
 
 
-#### *(static) *createElement(is)* &rarr; {HTMLElement}*
+#### *(static)* createElement(is) *&rarr; {HTMLElement}*
 
 
 
@@ -255,7 +252,7 @@ The component instance.
 
 
 
-#### *(static) *disconnect(node)* &rarr; {Boolean}*
+#### *(static)* disconnect(node) *&rarr; {Boolean}*
 
 
 
@@ -310,7 +307,7 @@ The callback has been triggered.
 
 
 
-#### *(static) *getComponent(node, full)* &rarr; {function}*
+#### *(static)* getComponent(node, full) *&rarr; {function}*
 
 
 
@@ -366,7 +363,7 @@ The component constructor for the given param.
 
 
 
-#### *(static) *insertBefore(parent, node, refNode)* &rarr; {Boolean}*
+#### *(static)* insertBefore(parent, node, refNode) *&rarr; {Boolean}*
 
 
 
@@ -425,7 +422,7 @@ The node has been appended.
 
 
 
-#### *(static) *isComponent(node)* &rarr; {Boolean}*
+#### *(static)* isComponent(node) *&rarr; {Boolean}*
 
 
 
@@ -480,7 +477,7 @@ Check if a node is an instance of a component.
 
 
 
-#### *(static) *removeAttribute(node, name)* &rarr; {Boolean}*
+#### *(static)* removeAttribute(node, name) *&rarr; {Boolean}*
 
 
 
@@ -536,7 +533,7 @@ The node has been updated.
 
 
 
-#### *(static) *removeChild(parent, node)* &rarr; {Boolean}*
+#### *(static)* removeChild(parent, node) *&rarr; {Boolean}*
 
 
 
@@ -592,7 +589,7 @@ The node has been removed.
 
 
 
-#### *(static) *replaceChild(parent, node, refNode)* &rarr; {Boolean}*
+#### *(static)* replaceChild(parent, node, refNode) *&rarr; {Boolean}*
 
 
 
@@ -652,7 +649,7 @@ The node has been appended.
 
 
 
-#### *(static) *setAttribute(node, name, value)* &rarr; {Boolean}*
+#### *(static)* setAttribute(node, name, value) *&rarr; {Boolean}*
 
 
 
@@ -709,7 +706,7 @@ The node has been updated.
 
 
 
-#### *(static) *update(node)* &rarr; {Boolean}*
+#### *(static)* update(node) *&rarr; {Boolean}*
 
 
 

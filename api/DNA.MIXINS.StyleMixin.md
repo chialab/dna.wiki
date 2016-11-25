@@ -1,5 +1,4 @@
 ## [DNA](DNA.md)[..MIXINS](DNA.MIXINS.md)StyleMixin
-
 Simple Custom Component with css style handling using the `css` property.
     
 
@@ -21,8 +20,7 @@ Simple Custom Component with css style handling using the `css` property.
 
 
 
-
-  ### Examples
+### Examples
 
 // my-component.js
 import { BaseComponent } from '@dnajs/core';

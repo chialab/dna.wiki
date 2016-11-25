@@ -1,5 +1,4 @@
 ## [DNA](DNA.md)[..MIXINS](DNA.MIXINS.md)TemplateMixin
-
 Simple Custom Component with template handling using the `template` property.
     
 
@@ -21,8 +20,7 @@ Simple Custom Component with template handling using the `template` property.
 
 
 
-
-  ### Examples
+### Examples
 
 // my-component.js
 import { BaseComponent } from '@dnajs/core';
@@ -42,8 +40,6 @@ define('my-component', MyComponent);
 var element = new MyComponent();
 console.log(element.innerHTML); // logs "&lt;h1>Newton&lt;/h1>"
 
-    
-  
 
 
 ### Methods

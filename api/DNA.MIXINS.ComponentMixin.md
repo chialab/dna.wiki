@@ -1,5 +1,4 @@
 ## [DNA](DNA.md)[..MIXINS](DNA.MIXINS.md)ComponentMixin
-
 THe base custom component mixins. Just add life cycles callback and `is` getter.
     
 
@@ -22,8 +21,6 @@ THe base custom component mixins. Just add life cycles callback and `is` getter.
 
 
 
-  
-  
 
 ### Members
 

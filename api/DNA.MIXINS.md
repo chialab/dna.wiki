@@ -1,5 +1,4 @@
 ## [DNA](DNA.md).MIXINS
-
 A set of core mixins.
     
 
@@ -21,9 +20,7 @@ A set of core mixins.
 
 
 
-
-  
-  ### Mixins
+### Mixins
 
 **[ComponentMixin](DNA.MIXINS.ComponentMixin.md)**
 

@@ -1,5 +1,4 @@
 ## [DNA](DNA.md).registry
-
 A custom components registry.
 It replicates the [CustomElementRegistry interface](https://www.w3.org/TR/custom-elements/#custom-elements-api).
     
