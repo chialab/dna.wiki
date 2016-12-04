@@ -5,6 +5,18 @@ Just another components pattern.
 ## Documentation
 
 * [Get started](./docs/get-started.md)
+* [Life cycle](./docs/life-cycle.md)
+* [Mixins](./docs/mixins.md)
+* [Properties](./docs/properties.md)
+* [Rendering](./docs/rendering.md)
+* [Events](./docs/events.md)
+* [Styles](./docs/styles.md)
+* [Plugins](./docs/plugins.md)
+
+## Advanced
+
+* [Working with DOM](./tutorial/working-with-dom.md)
+* [JSX templates](./tutorial/jsx-templates.md)
 
 ### Api
 
