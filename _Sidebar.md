@@ -4,8 +4,8 @@
 
 ## Documentation
 
-* [Get started](get-started)
-* [Life cycle](life-cycle)
+* [Get started](Getting-started-with-DNA)
+* [Life cycle](Life-cycle)
 * [Mixins](mixins)
 * [Properties](properties)
 * [Rendering](rendering)
