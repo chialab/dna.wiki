@@ -98,6 +98,49 @@ Attach and delegate events to the component.
 
 
 
+#### disconnectedCallback()
+
+
+
+Detach and undelegate events from the component.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**Source:**
+
+> [dna-core/src/mixins/events-component.js](dna-core_src_mixins_events-component.js.md), [line 112](dna-core_src_mixins_events-component.js.md#line112)
+
+
+
+
+
+
+
+
+
+
+
+---
+
+
+
+
 #### delegate(evName, selector, callback)
 
 
@@ -134,49 +177,6 @@ Delegate events to the component descendents.
 **Source:**
 
 > [dna-core/src/mixins/events-component.js](dna-core_src_mixins_events-component.js.md), [line 126](dna-core_src_mixins_events-component.js.md#line126)
-
-
-
-
-
-
-
-
-
-
-
----
-
-
-
-
-#### disconnectedCallback()
-
-
-
-Detach and undelegate events from the component.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Source:**
-
-> [dna-core/src/mixins/events-component.js](dna-core_src_mixins_events-component.js.md), [line 112](dna-core_src_mixins_events-component.js.md#line112)
 
 
 

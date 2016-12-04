@@ -25,39 +25,6 @@ Notifications handler for DNA components.
 ### Members
 
 
-##### *(static)* connected : *Array*
-
-
-A list of callbacks for component connection.
-
-
-**Type:** *Array*
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Source:**
-
-> [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 20](dna-core_src_lib_notifications.js.md#line20)
-
-
-
-
-
-
-
-
 ##### *(static)* created : *Array*
 
 
@@ -83,6 +50,39 @@ A list of callbacks for component creation.
 **Source:**
 
 > [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 14](dna-core_src_lib_notifications.js.md#line14)
+
+
+
+
+
+
+
+
+##### *(static)* connected : *Array*
+
+
+A list of callbacks for component connection.
+
+
+**Type:** *Array*
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**Source:**
+
+> [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 20](dna-core_src_lib_notifications.js.md#line20)
 
 
 
@@ -160,57 +160,6 @@ A list of callbacks for component update.
 
 
 
-#### *(static)* off(notification, callback)
-
-
-
-Remove a callback for a notifications.
-
-
-
-
-
-**Parameters:**
-
-| Name |Type | Description |
-|---|---|---|
-|`notification` |*String* |The notification name.|
-|`callback` |*function* |The callback to remove.|
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Source:**
-
-> [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 46](dna-core_src_lib_notifications.js.md#line46)
-
-
-
-
-
-
-
-
-
-
-
----
-
-
-
-
 #### *(static)* on(notification, callback)
 
 
@@ -246,6 +195,57 @@ Attach a callback for a notifications.
 **Source:**
 
 > [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 33](dna-core_src_lib_notifications.js.md#line33)
+
+
+
+
+
+
+
+
+
+
+
+---
+
+
+
+
+#### *(static)* off(notification, callback)
+
+
+
+Remove a callback for a notifications.
+
+
+
+
+
+**Parameters:**
+
+| Name |Type | Description |
+|---|---|---|
+|`notification` |*String* |The notification name.|
+|`callback` |*function* |The callback to remove.|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**Source:**
+
+> [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 46](dna-core_src_lib_notifications.js.md#line46)
 
 
 

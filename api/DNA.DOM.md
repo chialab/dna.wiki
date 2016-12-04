@@ -28,285 +28,6 @@ are not supported by the browser.
 
 
 
-#### *(static)* appendChild(parent, element) *&rarr; {Boolean}*
-
-
-
-Dynamically append a node and call the `connectedCallback`.
-- disconnect the node if already in the tree
-- connect the node after the insertion
-
-
-
-
-
-**Parameters:**
-
-| Name |Type | Description |
-|---|---|---|
-|`parent` |*HTMLElement* |The parent element.|
-|`element` |*HTMLElement* |The element to append.|
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Source:**
-
-> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 119](dna-core_src_lib_dom.js.md#line119)
-
-
-
-
-
-
-
-
-
-
-**Returns**:
-
-
-**Type**: *Boolean*
-The node has been appended.
-
----
-
-
-
-
-#### *(static)* bind(node, Ctr) *&rarr; {Boolean}*
-
-
-
-Attach a component prototype to an already instantiated HTMLElement.
-
-
-
-
-
-**Parameters:**
-
-| Name |Type | Description |
-|---|---|---|
-|`node` |*HTMLElement* |The node to update.|
-|`Ctr` |*function* |The component class to use (leave empty for auto detect).|
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Source:**
-
-> [dna-custom-elements-v0/src/lib/bind.js](dna-custom-elements-v0_src_lib_bind.js.md), [line 4](dna-custom-elements-v0_src_lib_bind.js.md#line4)
-
-
-
-
-
-
-
-
-
-
-**Returns**:
-
-
-**Type**: *Boolean*
-The prototype has been attached.
-
----
-
-
-
-
-#### *(static)* connect(element) *&rarr; {Boolean}*
-
-
-
-An helper for dynamically trigger the `connectedCallback` reaction on components.
-
-
-
-
-
-**Parameters:**
-
-| Name |Type | Description |
-|---|---|---|
-|`element` |*HTMLElement* |The attached node.|
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Source:**
-
-> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 51](dna-core_src_lib_dom.js.md#line51)
-
-
-
-
-
-
-
-
-
-
-**Returns**:
-
-
-**Type**: *Boolean*
-The callback has been triggered.
-
----
-
-
-
-
-#### *(static)* createElement(Ctr) *&rarr; {HTMLElement}*
-
-
-
-Create a component instance.
-
-
-
-
-
-**Parameters:**
-
-| Name |Type | Description |
-|---|---|---|
-|`Ctr` |*function*, *String* |The component constructor or tag name.|
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Source:**
-
-> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 102](dna-core_src_lib_dom.js.md#line102)
-
-
-
-
-
-
-
-
-
-
-**Returns**:
-
-
-**Type**: *HTMLElement*
-The component instance.
-
----
-
-
-
-
-#### *(static)* disconnect(element) *&rarr; {Boolean}*
-
-
-
-An helper for dynamically trigger the `disconnectedCallback` reaction on components.
-
-
-
-
-
-**Parameters:**
-
-| Name |Type | Description |
-|---|---|---|
-|`element` |*HTMLElement* |The detached node.|
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Source:**
-
-> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 67](dna-core_src_lib_dom.js.md#line67)
-
-
-
-
-
-
-
-
-
-
-**Returns**:
-
-
-**Type**: *Boolean*
-The callback has been triggered.
-
----
-
-
-
-
 #### *(static)* getComponentNode(elem) *&rarr; {HTMLElement}*
 
 
@@ -417,13 +138,11 @@ The component for the node instance.
 
 
 
-#### *(static)* insertBefore(parent, element, refNode) *&rarr; {Boolean}*
+#### *(static)* connect(element) *&rarr; {Boolean}*
 
 
 
-Dynamically insert a node before another and call all the reactions.
-- disconnect the node if already in the tree
-- connect the node after the insertion
+An helper for dynamically trigger the `connectedCallback` reaction on components.
 
 
 
@@ -433,9 +152,7 @@ Dynamically insert a node before another and call all the reactions.
 
 | Name |Type | Description |
 |---|---|---|
-|`parent` |*HTMLElement* |The parent element.|
-|`element` |*HTMLElement* |The element to insert.|
-|`refNode` |*HTMLElement* |The node for positioning.|
+|`element` |*HTMLElement* |The attached node.|
 
 
 
@@ -454,7 +171,230 @@ Dynamically insert a node before another and call all the reactions.
 
 **Source:**
 
-> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 159](dna-core_src_lib_dom.js.md#line159)
+> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 51](dna-core_src_lib_dom.js.md#line51)
+
+
+
+
+
+
+
+
+
+
+**Returns**:
+
+
+**Type**: *Boolean*
+The callback has been triggered.
+
+---
+
+
+
+
+#### *(static)* disconnect(element) *&rarr; {Boolean}*
+
+
+
+An helper for dynamically trigger the `disconnectedCallback` reaction on components.
+
+
+
+
+
+**Parameters:**
+
+| Name |Type | Description |
+|---|---|---|
+|`element` |*HTMLElement* |The detached node.|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**Source:**
+
+> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 67](dna-core_src_lib_dom.js.md#line67)
+
+
+
+
+
+
+
+
+
+
+**Returns**:
+
+
+**Type**: *Boolean*
+The callback has been triggered.
+
+---
+
+
+
+
+#### *(static)* update(element) *&rarr; {Boolean}*
+
+
+
+An helper for dynamically trigger the `attributeChangedCallback` reaction on components.
+
+
+
+
+
+**Parameters:**
+
+| Name |Type | Description |
+|---|---|---|
+|`element` |*HTMLElement* |The updated element.|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**Source:**
+
+> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 83](dna-core_src_lib_dom.js.md#line83)
+
+
+
+
+
+
+
+
+
+
+**Returns**:
+
+
+**Type**: *Boolean*
+The callback has been triggered.
+
+---
+
+
+
+
+#### *(static)* createElement(Ctr) *&rarr; {HTMLElement}*
+
+
+
+Create a component instance.
+
+
+
+
+
+**Parameters:**
+
+| Name |Type | Description |
+|---|---|---|
+|`Ctr` |*function*, *String* |The component constructor or tag name.|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**Source:**
+
+> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 102](dna-core_src_lib_dom.js.md#line102)
+
+
+
+
+
+
+
+
+
+
+**Returns**:
+
+
+**Type**: *HTMLElement*
+The component instance.
+
+---
+
+
+
+
+#### *(static)* appendChild(parent, element) *&rarr; {Boolean}*
+
+
+
+Dynamically append a node and call the `connectedCallback`.
+- disconnect the node if already in the tree
+- connect the node after the insertion
+
+
+
+
+
+**Parameters:**
+
+| Name |Type | Description |
+|---|---|---|
+|`parent` |*HTMLElement* |The parent element.|
+|`element` |*HTMLElement* |The element to append.|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**Source:**
+
+> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 119](dna-core_src_lib_dom.js.md#line119)
 
 
 
@@ -470,62 +410,6 @@ Dynamically insert a node before another and call all the reactions.
 
 **Type**: *Boolean*
 The node has been appended.
-
----
-
-
-
-
-#### *(static)* removeAttribute(element, name) *&rarr; {Boolean}*
-
-
-
-Dynamically remove a node attribute and call all the reactions.
-
-
-
-
-
-**Parameters:**
-
-| Name |Type | Description |
-|---|---|---|
-|`element` |*HTMLElement* |The element to update.|
-|`name` |*String* |The attribute name.|
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Source:**
-
-> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 225](dna-core_src_lib_dom.js.md#line225)
-
-
-
-
-
-
-
-
-
-
-**Returns**:
-
-
-**Type**: *Boolean*
-The node has been updated.
 
 ---
 
@@ -582,6 +466,65 @@ Dynamically remove a node and call the `disconnectedCallback`.
 
 **Type**: *Boolean*
 The node has been removed.
+
+---
+
+
+
+
+#### *(static)* insertBefore(parent, element, refNode) *&rarr; {Boolean}*
+
+
+
+Dynamically insert a node before another and call all the reactions.
+- disconnect the node if already in the tree
+- connect the node after the insertion
+
+
+
+
+
+**Parameters:**
+
+| Name |Type | Description |
+|---|---|---|
+|`parent` |*HTMLElement* |The parent element.|
+|`element` |*HTMLElement* |The element to insert.|
+|`refNode` |*HTMLElement* |The node for positioning.|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**Source:**
+
+> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 159](dna-core_src_lib_dom.js.md#line159)
+
+
+
+
+
+
+
+
+
+
+**Returns**:
+
+
+**Type**: *Boolean*
+The node has been appended.
 
 ---
 
@@ -705,11 +648,11 @@ The node has been updated.
 
 
 
-#### *(static)* update(element) *&rarr; {Boolean}*
+#### *(static)* removeAttribute(element, name) *&rarr; {Boolean}*
 
 
 
-An helper for dynamically trigger the `attributeChangedCallback` reaction on components.
+Dynamically remove a node attribute and call all the reactions.
 
 
 
@@ -719,7 +662,8 @@ An helper for dynamically trigger the `attributeChangedCallback` reaction on com
 
 | Name |Type | Description |
 |---|---|---|
-|`element` |*HTMLElement* |The updated element.|
+|`element` |*HTMLElement* |The element to update.|
+|`name` |*String* |The attribute name.|
 
 
 
@@ -738,7 +682,7 @@ An helper for dynamically trigger the `attributeChangedCallback` reaction on com
 
 **Source:**
 
-> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 83](dna-core_src_lib_dom.js.md#line83)
+> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 225](dna-core_src_lib_dom.js.md#line225)
 
 
 
@@ -753,6 +697,62 @@ An helper for dynamically trigger the `attributeChangedCallback` reaction on com
 
 
 **Type**: *Boolean*
-The callback has been triggered.
+The node has been updated.
+
+---
+
+
+
+
+#### *(static)* bind(node, Ctr) *&rarr; {Boolean}*
+
+
+
+Attach a component prototype to an already instantiated HTMLElement.
+
+
+
+
+
+**Parameters:**
+
+| Name |Type | Description |
+|---|---|---|
+|`node` |*HTMLElement* |The node to update.|
+|`Ctr` |*function* |The component class to use (leave empty for auto detect).|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**Source:**
+
+> [dna-custom-elements-v0/src/lib/bind.js](dna-custom-elements-v0_src_lib_bind.js.md), [line 4](dna-custom-elements-v0_src_lib_bind.js.md#line4)
+
+
+
+
+
+
+
+
+
+
+**Returns**:
+
+
+**Type**: *Boolean*
+The prototype has been attached.
 
 ---

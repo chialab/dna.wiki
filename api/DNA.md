@@ -91,6 +91,63 @@ Register a new component.
 
 
 
+#### *(static)* .render(node, Component, props) *&rarr; {HTMLElement}*
+
+
+
+Create and append a new component instance.
+
+
+
+
+
+**Parameters:**
+
+| Name |Type | Description |
+|---|---|---|
+|`node` |*HTMLElement* |The parent node.|
+|`Component` |*function* |The component constructor.|
+|`props` |*Object* |Optional set of properties to set to the component.|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**Source:**
+
+> [dna-core/index.js](dna-core_index.js.md), [line 31](dna-core_index.js.md#line31)
+
+
+
+
+
+
+
+
+
+
+**Returns**:
+
+
+**Type**: *HTMLElement*
+The new component instance.
+
+---
+
+
+
+
 #### *(static)* .mix(...).with(superClass) *&rarr; {function}*
 
 
@@ -239,62 +296,5 @@ Helper method for Property creation.
 
 **Type**: *Property*
 The new property.
-
----
-
-
-
-
-#### *(static)* .render(node, Component, props) *&rarr; {HTMLElement}*
-
-
-
-Create and append a new component instance.
-
-
-
-
-
-**Parameters:**
-
-| Name |Type | Description |
-|---|---|---|
-|`node` |*HTMLElement* |The parent node.|
-|`Component` |*function* |The component constructor.|
-|`props` |*Object* |Optional set of properties to set to the component.|
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Source:**
-
-> [dna-core/index.js](dna-core_index.js.md), [line 31](dna-core_index.js.md#line31)
-
-
-
-
-
-
-
-
-
-
-**Returns**:
-
-
-**Type**: *HTMLElement*
-The new component instance.
 
 ---

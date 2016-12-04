@@ -48,49 +48,6 @@ element.appendChild(p); // text inside `p` gets the red color
 
 
 
-#### connectedCallback()
-
-
-
-Create or update a style element for a component.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Source:**
-
-> [dna-core/src/mixins/style-component.js](dna-core_src_mixins_style-component.js.md), [line 124](dna-core_src_mixins_style-component.js.md#line124)
-
-
-
-
-
-
-
-
-
-
-
----
-
-
-
-
 #### constructor()
 
 
@@ -118,6 +75,49 @@ Inherit all css properties.
 **Source:**
 
 > [dna-core/src/mixins/style-component.js](dna-core_src_mixins_style-component.js.md), [line 111](dna-core_src_mixins_style-component.js.md#line111)
+
+
+
+
+
+
+
+
+
+
+
+---
+
+
+
+
+#### connectedCallback()
+
+
+
+Create or update a style element for a component.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**Source:**
+
+> [dna-core/src/mixins/style-component.js](dna-core_src_mixins_style-component.js.md), [line 124](dna-core_src_mixins_style-component.js.md#line124)
 
 
 

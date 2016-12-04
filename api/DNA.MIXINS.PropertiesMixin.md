@@ -48,23 +48,14 @@ console.log(element.name); // logs "Albert"
 
 
 
-#### attributeChangedCallback(attrName, oldVal, newVal)
+#### constructor()
 
 
 
-Sync attributes with properties.
+Attach properties on component creation.
 
 
 
-
-
-**Parameters:**
-
-| Name |Type | Description |
-|---|---|---|
-|`attrName` |*String* |The changed attribute name.|
-|`oldVal` |*String* |The value of the attribute before the change.|
-|`newVal` |*String* |The value of the attribute after the change.|
 
 
 
@@ -83,7 +74,7 @@ Sync attributes with properties.
 
 **Source:**
 
-> [dna-core/src/mixins/properties-component.js](dna-core_src_mixins_properties-component.js.md), [line 145](dna-core_src_mixins_properties-component.js.md#line145)
+> [dna-core/src/mixins/properties-component.js](dna-core_src_mixins_properties-component.js.md), [line 80](dna-core_src_mixins_properties-component.js.md#line80)
 
 
 
@@ -143,14 +134,23 @@ Sync initial attributes with properties.
 
 
 
-#### constructor()
+#### attributeChangedCallback(attrName, oldVal, newVal)
 
 
 
-Attach properties on component creation.
+Sync attributes with properties.
 
 
 
+
+
+**Parameters:**
+
+| Name |Type | Description |
+|---|---|---|
+|`attrName` |*String* |The changed attribute name.|
+|`oldVal` |*String* |The value of the attribute before the change.|
+|`newVal` |*String* |The value of the attribute after the change.|
 
 
 
@@ -169,7 +169,60 @@ Attach properties on component creation.
 
 **Source:**
 
-> [dna-core/src/mixins/properties-component.js](dna-core_src_mixins_properties-component.js.md), [line 80](dna-core_src_mixins_properties-component.js.md#line80)
+> [dna-core/src/mixins/properties-component.js](dna-core_src_mixins_properties-component.js.md), [line 145](dna-core_src_mixins_properties-component.js.md#line145)
+
+
+
+
+
+
+
+
+
+
+
+---
+
+
+
+
+#### propertyChangedCallback(propName, oldVal, newVal)
+
+
+
+Callback for property changes.
+- Just define the callback, do nothing.
+
+
+
+
+
+**Parameters:**
+
+| Name |Type | Description |
+|---|---|---|
+|`propName` |*String* |The changed property name.|
+|`oldVal` |*String* |The value of the property before the change.|
+|`newVal` |*String* |The value of the property after the change.|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**Source:**
+
+> [dna-core/src/mixins/properties-component.js](dna-core_src_mixins_properties-component.js.md), [line 166](dna-core_src_mixins_properties-component.js.md#line166)
 
 
 
@@ -236,59 +289,6 @@ Create a listener for node's property changes.
 
 **Type**: *Object*
 An object with `cancel` method.
-
----
-
-
-
-
-#### propertyChangedCallback(propName, oldVal, newVal)
-
-
-
-Callback for property changes.
-- Just define the callback, do nothing.
-
-
-
-
-
-**Parameters:**
-
-| Name |Type | Description |
-|---|---|---|
-|`propName` |*String* |The changed property name.|
-|`oldVal` |*String* |The value of the property before the change.|
-|`newVal` |*String* |The value of the property after the change.|
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Source:**
-
-> [dna-core/src/mixins/properties-component.js](dna-core_src_mixins_properties-component.js.md), [line 166](dna-core_src_mixins_properties-component.js.md#line166)
-
-
-
-
-
-
-
-
-
-
 
 ---
 
