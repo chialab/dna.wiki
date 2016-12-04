@@ -18,7 +18,9 @@
 ## <?js if (doc.ancestors && doc.ancestors.length) {
 ?><?js= doc.ancestors.join('') ?>.<?js }
 ?><?js= doc.name ?>
-<?js if (doc.classdesc) {
+<?js if (doc.augments && doc.augments.length) {
+?>**Extends**: <?js= self.partial('augments.tmpl', doc) ?><?js }
+?><?js if (doc.classdesc) {
 ?><?js= doc.classdesc?><?js }
 ?><?js } else if (doc.kind === 'module' && doc.modules) {
   ?><?js doc.modules.forEach(function(module) {
@@ -42,15 +44,8 @@
 ?><?js if (doc.examples && doc.examples.length) {
     ?>### Example<?js= doc.examples.length > 1? 's':'' ?>
 <?js= self.partial('examples.tmpl', doc.examples)?><?js }
-?><?js } ?><?js if (doc.augments && doc.augments.length) {
-    ?>### Extends
-<?js= self.partial('augments.tmpl', doc) ?><?js }
-?><?js if (doc.requires && doc.requires.length) {
-    ?>### Requires
-    <?js doc.requires.forEach(function(r) { ?>
-* <?js= self.linkto(r, r) ?>
-    <?js });
-?><?js } ?><?js
+?><?js }
+?><?js
     var classes = self.find({kind: 'class', memberof: doc.longname});
     if (!isGlobalPage && classes && classes.length) {
     ?>### Classes

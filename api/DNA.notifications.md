@@ -160,6 +160,57 @@ A list of callbacks for component update.
 
 
 
+#### *(static)* off(notification, callback)
+
+
+
+Remove a callback for a notifications.
+
+
+
+
+
+**Parameters:**
+
+| Name |Type | Description |
+|---|---|---|
+|`notification` |*String* |The notification name.|
+|`callback` |*function* |The callback to remove.|
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**Source:**
+
+> [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 46](dna-core_src_lib_notifications.js.md#line46)
+
+
+
+
+
+
+
+
+
+
+
+---
+
+
+
+
 #### *(static)* on(notification, callback)
 
 
@@ -246,7 +297,7 @@ Trigger a list of callbacks.
 
 **Source:**
 
-> [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 46](dna-core_src_lib_notifications.js.md#line46)
+> [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 62](dna-core_src_lib_notifications.js.md#line62)
 
 
 

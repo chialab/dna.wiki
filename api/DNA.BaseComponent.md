@@ -67,6 +67,3 @@ export class MyComponent extends BaseComponent {
 
 
 ---
-
-  ### Extends
-* HTMLElement
