@@ -1,5 +1,3 @@
-# Getting started with DNA
-
 The DNA project is composed by a pattern library (built on the top of [Custom Elements v1 specs](https://www.w3.org/TR/custom-elements/)) and a custom implementation. The pattern library, alias [`@dnajs/core`](https://www.npmjs.com/package/@dnajs/core), defines mixins and helpers for components creation and initialization. You can directly use this package if you want to manage yourself the component life cycle, but a set of ready-to-use implementation is provided too.
 
 > Well written DNA components can switch the implementation library for fast and good interoperability. ❤️
