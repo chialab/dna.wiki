@@ -1,33 +1,33 @@
 # DNA
 
-* [Home](./Home.md)
+* [Home](Home)
 
 ## Documentation
 
-* [Get started](./docs/get-started.md)
-* [Life cycle](./docs/life-cycle.md)
-* [Mixins](./docs/mixins.md)
-* [Properties](./docs/properties.md)
-* [Rendering](./docs/rendering.md)
-* [Events](./docs/events.md)
-* [Styles](./docs/styles.md)
-* [Plugins](./docs/plugins.md)
+* [Get started](get-started)
+* [Life cycle](life-cycle)
+* [Mixins](mixins)
+* [Properties](properties)
+* [Rendering](rendering)
+* [Events](events)
+* [Styles](styles)
+* [Plugins](plugins)
 
 ## Advanced
 
-* [Working with DOM](./tutorial/working-with-dom.md)
-* [JSX templates](./tutorial/jsx-templates.md)
+* [Working with DOM](working-with-dom)
+* [JSX templates](jsx-templates)
 
 ## Api
 
-* [DNA](./api/DNA.md)
-* [DNA.BaseComponent](./api/DNA.BaseComponent.md)
-* [DNA.MIXINS](./api/DNA.MIXINS.md)
-  * [ComponentMixin](./api/DNA.MIXINS.ComponentMixin.md)
-  * [PropertiesMixin](./api/DNA.MIXINS.PropertiesMixin.md)
-  * [TemplateMixin](./api/DNA.MIXINS.TemplateMixin.md)
-  * [EventsMixin](./api/DNA.MIXINS.EventsMixin.md)
-  * [StyleMixin](./api/DNA.MIXINS.StyleMixin.md)
-* [DNA.DOM](./api/DNA.DOM.md)
-* [DNA.notifications](./api/DNA.notifications.md)
-* [DNA.registry](./api/DNA.registry.md)
+* [DNA](DNA)
+* [DNA.BaseComponent](DNA.BaseComponent)
+* [DNA.MIXINS](DNA.MIXINS)
+  * [ComponentMixin](DNA.MIXINS.ComponentMixin)
+  * [PropertiesMixin](DNA.MIXINS.PropertiesMixin)
+  * [TemplateMixin](DNA.MIXINS.TemplateMixin)
+  * [EventsMixin](DNA.MIXINS.EventsMixin)
+  * [StyleMixin](DNA.MIXINS.StyleMixin)
+* [DNA.DOM](DNA.DOM)
+* [DNA.notifications](DNA.notifications)
+* [DNA.registry](DNA.registry)
