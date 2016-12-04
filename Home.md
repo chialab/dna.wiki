@@ -4,6 +4,8 @@ Just another components pattern.
 
 ## Documentation
 
+* [Get started](./docs/get-started.md)
+
 ### Api
 
 * [DNA](./api/DNA.md)
