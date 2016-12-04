@@ -1,5 +1,5 @@
 ```js
-import { isFunction, isString } from '../lib/typeof.js';
+import { isFunction, isString, isFalsy } from '../lib/typeof.js';
 
 /**
  * Simple Custom Component with template handling using the `template` property.
@@ -11,6 +11,7 @@ import { isFunction, isString } from '../lib/typeof.js';
  * @return {Function} The extended class.
  *
  * @example
+ * ```js
  * // my-component.js
  * import { BaseComponent } from '@dnajs/core';
  * export class MyComponent extends BaseComponent {
@@ -21,35 +22,17 @@ import { isFunction, isString } from '../lib/typeof.js';
  *     return 'Newton';
  *   }
  * }
- * @example
+ * ```
+ * ```js
  * // app.js
  * import { define } from '@dnajs/core';
  * import { MyComponent } from './my-component.js';
  * define('my-component', MyComponent);
  * var element = new MyComponent();
  * console.log(element.innerHTML); // logs "&lt;h1>Newton&lt;/h1>"
+ * ```
  */
 export const TemplateMixin = (SuperClass) => class extends SuperClass {
-    /**
-     * Attach properties observers in order to update children.
-     * @method constructor
-     * @memberof DNA.MIXINS.TemplateMixin
-     * @instance
-     */
-    constructor() {
-        super();
-        if (this.template) {
-            let props = this.properties;
-            if (props) {
-                let callback = () => {
-                    this.render();
-                };
-                for (let k in props) {
-                    props[k].observe(callback);
-                }
-            }
-        }
-    }
     /**
      * Render the component when connected.
      * @method connectedCallback
@@ -57,8 +40,20 @@ export const TemplateMixin = (SuperClass) => class extends SuperClass {
      * @instance
      */
     connectedCallback() {
+        if (!isFalsy(this.template)) {
+            this.render();
+        }
         super.connectedCallback();
-        if (this.template) {
+    }
+    /**
+     * Trigger rerender on property changes.
+     * @method propertyChangedCallback
+     * @memberof DNA.MIXINS.TemplateMixin
+     * @instance
+     */
+    propertyChangedCallback(propName, oldValue, newValue) {
+        super.propertyChangedCallback(propName, oldValue, newValue);
+        if (!isFalsy(this.template)) {
             this.render();
         }
     }
@@ -74,12 +69,11 @@ export const TemplateMixin = (SuperClass) => class extends SuperClass {
      */
     render(tpl) {
         tpl = tpl || this.template;
-        /* istanbul ignore else */
         if (isFunction(tpl)) {
-            tpl();
+            tpl.call(this);
         } else if (isString(tpl)) {
-            this.innerHTML = tpl;
-        } else {
+            (this.node.shadowRoot || this.node).innerHTML = tpl;
+        } else if (!isFalsy(tpl)) {
             throw new TypeError('Invalid template property.');
         }
     }

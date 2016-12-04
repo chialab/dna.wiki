@@ -1,12 +1,9 @@
 ```js
-/**
- * @author Justin Fagnani
- * @see https://github.com/justinfagnani/mixwith.js
- */
-import { reduce } from '../polyfills/reduce.js';
+import { reduce } from './reduce.js';
 
 /**
  * Mix a class with a mixin.
+ * @author Justin Fagnani (https://github.com/justinfagnani)
  * @method mix(...).with(...)
  * @memberof! DNA.
  * @static
@@ -64,7 +61,7 @@ class Mixin {
     with() {
         // eslint-disable-next-line
         let args = [].slice.call(arguments, 0);
-        return reduce.call(args, (c, mixin) => mixin(c), this.superclass);
+        return reduce(args, (c, mixin) => mixin(c), this.superclass);
     }
 }
 

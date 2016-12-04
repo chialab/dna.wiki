@@ -16,7 +16,7 @@
 } else {
 ?><?js if (!doc.longname || doc.kind !== 'module') { ?>
 ## <?js if (doc.ancestors && doc.ancestors.length) {
-?><?js= doc.ancestors.join('') ?><?js }
+?><?js= doc.ancestors.join('') ?>.<?js }
 ?><?js= doc.name ?>
 <?js if (doc.classdesc) {
 ?><?js= doc.classdesc?><?js }

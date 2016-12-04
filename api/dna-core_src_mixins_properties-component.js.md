@@ -1,8 +1,10 @@
 ```js
-import { isArray } from '../lib/typeof.js';
+import { define } from '../lib/obj-define.js';
+import { reduceObjectProperty } from '../lib/reduce.js';
+import { isFalsy, isUndefined } from '../lib/typeof.js';
 import { dispatch } from '../lib/dispatch.js';
-import { isUndefined } from '../lib/typeof.js';
-import { prop } from '../lib/property.js';
+import { prop, Property } from '../lib/property.js';
+import { notifications } from '../lib/notifications.js';
 
 /**
  * Try to parse attribute value checking the property validation types.
@@ -37,15 +39,11 @@ function getValue(property, attrVal) {
 function setAttribute(context, attr, value) {
     let currentAttrValue = context.getAttribute(attr);
     if (currentAttrValue !== value) {
-        if (value !== null &amp;&amp; value !== undefined &amp;&amp; value !== false) {
-            switch (typeof value) {
-            case 'string':
-            case 'number':
-                context.setAttribute(attr, value);
-                break;
-            case 'boolean':
-                context.setAttribute(attr, '');
+        if (!isFalsy(value)) {
+            if (typeof value === 'boolean') {
+                value = '';
             }
+            context.setAttribute(attr, value);
         } else if (currentAttrValue !== null) {
             context.removeAttribute(attr);
         }
@@ -59,6 +57,7 @@ function setAttribute(context, attr, value) {
  * @static
  *
  * @example
+ * ```js
  * // my-component.js
  * import { BaseComponent } from '@dnajs/core';
  * export class MyComponent extends BaseComponent {
@@ -66,7 +65,8 @@ function setAttribute(context, attr, value) {
  *     return { name: String };
  *   }
  * }
- * @example
+ * ```
+ * ```js
  * // app.js
  * import { define } from '@dnajs/core';
  * import { MyComponent } from './my-component.js';
@@ -75,6 +75,7 @@ function setAttribute(context, attr, value) {
  * temp.innerHTML = '&lt;my-component name="Albert">&lt;/my-component>';
  * var element = temp.firstChild;
  * console.log(element.name); // logs "Albert"
+ * ```
  */
 export const PropertiesMixin = (SuperClass) => class extends SuperClass {
     /**
@@ -85,21 +86,13 @@ export const PropertiesMixin = (SuperClass) => class extends SuperClass {
      */
     constructor() {
         super();
-        let props = this.properties;
-        if (props) {
-            if (!isArray(props)) {
-                props = [props];
+        let props = reduceObjectProperty(this, 'properties');
+        for (let k in props) {
+            if (!(props[k] instanceof Property)) {
+                props[k] = prop(props[k]);
             }
-            props = props.reduce((res, partialProps) => {
-                for (let k in partialProps) {
-                    res[k] = prop(partialProps[k]);
-                }
-                return res;
-            }, {});
-        } else {
-            props = {};
         }
-        Object.defineProperty(this, 'properties', {
+        define(this, 'properties', {
             value: props,
             writable: false,
             configurable: true,
@@ -107,7 +100,11 @@ export const PropertiesMixin = (SuperClass) => class extends SuperClass {
         let observed = this.constructor.observedAttributes || [];
         for (let k in props) {
             let prop = props[k];
-            prop.named(k).init(this);
+            prop.named(k)
+                .observe((prop, newValue, oldValue) =>
+                    this.propertyChangedCallback(prop.name, oldValue, newValue)
+                )
+                .init(this);
             let { attrName, eventName } = prop;
             if (!attrName &amp;&amp; observed.indexOf(k) !== -1) {
                 prop.attribute();
@@ -116,10 +113,10 @@ export const PropertiesMixin = (SuperClass) => class extends SuperClass {
             if (attrName || eventName) {
                 prop.observe(() => {
                     if (attrName) {
-                        setAttribute(this, attrName, this[prop.name]);
+                        setAttribute(this.node, attrName, this[prop.name]);
                     }
                     if (eventName) {
-                        dispatch(this, eventName);
+                        dispatch(this.node, eventName);
                     }
                 });
             }
@@ -136,15 +133,13 @@ export const PropertiesMixin = (SuperClass) => class extends SuperClass {
         let props = this.properties;
         for (let k in props) {
             let prop = props[k];
-            let { attrName } = prop;
-            if (attrName) {
-                if (isUndefined(this[prop.name])) {
-                    if (this.hasAttribute(attrName)) {
-                        this[prop.name] = getValue(prop, this.getAttribute(attrName));
-                    }
-                } else {
-                    setAttribute(this, attrName, this[prop.name]);
+            let { attrName, name } = prop;
+            if (isUndefined(this[name])) {
+                if (this.node.hasAttribute(attrName || name)) {
+                    this[name] = getValue(prop, this.node.getAttribute(attrName || name));
                 }
+            } else if (attrName) {
+                setAttribute(this.node, attrName, this[name]);
             }
         }
     }
@@ -168,6 +163,20 @@ export const PropertiesMixin = (SuperClass) => class extends SuperClass {
                 return;
             }
         }
+    }
+    /**
+     * Callback for property changes.
+     * - Just define the callback, do nothing.
+     * @method propertyChangedCallback
+     * @memberof DNA.MIXINS.PropertiesMixin
+     * @instance
+     *
+     * @param {String} propName The changed property name.
+     * @param {String} oldVal The value of the property before the change.
+     * @param {String} newVal The value of the property after the change.
+     */
+    propertyChangedCallback(propName, oldVal, newVal) {
+        notifications.trigger('updated', this, propName, oldVal, newVal);
     }
     /**
      * Create a listener for node's property changes.

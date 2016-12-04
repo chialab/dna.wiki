@@ -1,4 +1,4 @@
-## [DNA](DNA.md)[..MIXINS](DNA.MIXINS.md)EventsMixin
+## [DNA](DNA.md)[.MIXINS](DNA.MIXINS.md).EventsMixin
 Simple Custom Component with events delegation,
 It also implement a `dispatchEvent` wrapper named `trigger`.
     
@@ -17,12 +17,13 @@ It also implement a `dispatchEvent` wrapper named `trigger`.
 
 **Source:**
 
-> [src/mixins/events-component.js](src_mixins_events-component.js.md), [line 7](src_mixins_events-component.js.md#line7)
+> [dna-core/src/mixins/events-component.js](dna-core_src_mixins_events-component.js.md), [line 46](dna-core_src_mixins_events-component.js.md#line46)
 
 
 
-### Examples
+### Example
 
+```js
 // my-component.js
 import { BaseComponent } from '@dnajs/core';
 export class MyComponent extends BaseComponent {
@@ -35,7 +36,8 @@ export class MyComponent extends BaseComponent {
     console.log('button clicked');
   }
 }
-
+```
+```js
 // app.js
 import { define } from '@dnajs/core';
 import { MyComponent } from './my-component.js';
@@ -45,6 +47,7 @@ var button = document.createElement('button');
 button.innerText = 'Click me';
 element.appendChild(button);
 button.click(); // logs "button clicked"
+```
 
 
 
@@ -52,7 +55,7 @@ button.click(); // logs "button clicked"
 
 
 
-#### constructor()
+#### connectedCallback()
 
 
 
@@ -78,7 +81,7 @@ Attach and delegate events to the component.
 
 **Source:**
 
-> [src/mixins/events-component.js](src_mixins_events-component.js.md), [line 39](src_mixins_events-component.js.md#line39)
+> [dna-core/src/mixins/events-component.js](dna-core_src_mixins_events-component.js.md), [line 97](dna-core_src_mixins_events-component.js.md#line97)
 
 
 
@@ -111,7 +114,7 @@ Delegate events to the component descendents.
 |---|---|---|
 |`evName` |*String* |The name of the event to delegate.|
 |`selector` |*String* |A CSS selector for descendents.|
-|`callback` |*function* |The callback to fire when the event fires.|
+|`callback` |*function* |The callback to fire.|
 
 
 
@@ -130,7 +133,50 @@ Delegate events to the component descendents.
 
 **Source:**
 
-> [src/mixins/events-component.js](src_mixins_events-component.js.md), [line 69](src_mixins_events-component.js.md#line69)
+> [dna-core/src/mixins/events-component.js](dna-core_src_mixins_events-component.js.md), [line 126](dna-core_src_mixins_events-component.js.md#line126)
+
+
+
+
+
+
+
+
+
+
+
+---
+
+
+
+
+#### disconnectedCallback()
+
+
+
+Detach and undelegate events from the component.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**Source:**
+
+> [dna-core/src/mixins/events-component.js](dna-core_src_mixins_events-component.js.md), [line 112](dna-core_src_mixins_events-component.js.md#line112)
 
 
 
@@ -183,7 +229,7 @@ Delegate events to the component descendents.
 
 **Source:**
 
-> [src/mixins/events-component.js](src_mixins_events-component.js.md), [line 90](src_mixins_events-component.js.md#line90)
+> [dna-core/src/mixins/events-component.js](dna-core_src_mixins_events-component.js.md), [line 140](dna-core_src_mixins_events-component.js.md#line140)
 
 
 

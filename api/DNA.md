@@ -15,7 +15,7 @@
 
 **Source:**
 
-> [index.js](index.js.md), [line 12](index.js.md#line12)
+> [dna-core/index.js](dna-core_index.js.md), [line 12](dna-core_index.js.md#line12)
 
 
 
@@ -26,11 +26,13 @@
 
 ### Namespaces
 
-**[.DOM](DNA.DOM.md)**
+**[DOM](DNA.DOM.md)**
 
-**[.MIXINS](DNA.MIXINS.md)**
+**[MIXINS](DNA.MIXINS.md)**
 
-**[.registry](DNA.registry.md)**
+**[notifications](DNA.notifications.md)**
+
+**[registry](DNA.registry.md)**
 
 
 ### Methods
@@ -72,7 +74,7 @@ Register a new component.
 
 **Source:**
 
-> [index.js](index.js.md), [line 18](index.js.md#line18)
+> [dna-core/index.js](dna-core_index.js.md), [line 18](dna-core_index.js.md#line18)
 
 
 
@@ -82,281 +84,6 @@ Register a new component.
 
 
 
-
-
----
-
-
-
-
-#### *(static)* .isArray(obj) *&rarr; {Boolean}*
-
-
-
-Check if an value is an array.
-
-
-
-
-
-**Parameters:**
-
-| Name |Type | Description |
-|---|---|---|
-|`obj` |*** |The value to check.|
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Source:**
-
-> [src/lib/typeof.js](src_lib_typeof.js.md), [line 49](src_lib_typeof.js.md#line49)
-
-
-
-
-
-
-
-
-
-
-**Returns**:
-
-
-**Type**: *Boolean*
-
-
----
-
-
-
-
-#### *(static)* .isFunction(obj) *&rarr; {Boolean}*
-
-
-
-Check if an value is a function.
-
-
-
-
-
-**Parameters:**
-
-| Name |Type | Description |
-|---|---|---|
-|`obj` |*** |The value to check.|
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Source:**
-
-> [src/lib/typeof.js](src_lib_typeof.js.md), [line 1](src_lib_typeof.js.md#line1)
-
-
-
-
-
-
-
-
-
-
-**Returns**:
-
-
-**Type**: *Boolean*
-
-
----
-
-
-
-
-#### *(static)* .isObject(obj) *&rarr; {Boolean}*
-
-
-
-Check if an value is an object.
-
-
-
-
-
-**Parameters:**
-
-| Name |Type | Description |
-|---|---|---|
-|`obj` |*** |The value to check.|
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Source:**
-
-> [src/lib/typeof.js](src_lib_typeof.js.md), [line 25](src_lib_typeof.js.md#line25)
-
-
-
-
-
-
-
-
-
-
-**Returns**:
-
-
-**Type**: *Boolean*
-
-
----
-
-
-
-
-#### *(static)* .isString(obj) *&rarr; {Boolean}*
-
-
-
-Check if an value is a string.
-
-
-
-
-
-**Parameters:**
-
-| Name |Type | Description |
-|---|---|---|
-|`obj` |*** |The value to check.|
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Source:**
-
-> [src/lib/typeof.js](src_lib_typeof.js.md), [line 13](src_lib_typeof.js.md#line13)
-
-
-
-
-
-
-
-
-
-
-**Returns**:
-
-
-**Type**: *Boolean*
-
-
----
-
-
-
-
-#### *(static)* .isUndefined(obj) *&rarr; {Boolean}*
-
-
-
-Check if an value is undefined.
-
-
-
-
-
-**Parameters:**
-
-| Name |Type | Description |
-|---|---|---|
-|`obj` |*** |The value to check.|
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Source:**
-
-> [src/lib/typeof.js](src_lib_typeof.js.md), [line 37](src_lib_typeof.js.md#line37)
-
-
-
-
-
-
-
-
-
-
-**Returns**:
-
-
-**Type**: *Boolean*
 
 
 ---
@@ -391,13 +118,18 @@ Mix a class with a mixin.
 
 
 
+**Authors:**
+    
+* Justin Fagnani (https://github.com/justinfagnani)
+    
+
 
 
 
 
 **Source:**
 
-> [src/lib/mixins.js](src_lib_mixins.js.md), [line 7](src_lib_mixins.js.md#line7)
+> [dna-core/src/lib/mixins.js](dna-core_src_lib_mixins.js.md), [line 3](dna-core_src_lib_mixins.js.md#line3)
 
 
 
@@ -463,7 +195,7 @@ Helper method for Property creation.
 
 | Name |Type | Description |
 |---|---|---|
-|`ctrs` |*Property*, *function*, *Array* |A Property to clone or a single or a list of valid constructors for the property value.|
+|`ctrs` |*function*, *Array* |A single or a list of valid constructors for the property value.|
 
 
 #### Properties:
@@ -491,7 +223,7 @@ Helper method for Property creation.
 
 **Source:**
 
-> [src/lib/property.js](src_lib_property.js.md), [line 223](src_lib_property.js.md#line223)
+> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 216](dna-core_src_lib_property.js.md#line216)
 
 
 
@@ -548,7 +280,7 @@ Create and append a new component instance.
 
 **Source:**
 
-> [index.js](index.js.md), [line 31](index.js.md#line31)
+> [dna-core/index.js](dna-core_index.js.md), [line 31](dna-core_index.js.md#line31)
 
 
 
@@ -564,74 +296,5 @@ Create and append a new component instance.
 
 **Type**: *HTMLElement*
 The new component instance.
-
----
-
-
-
-
-#### *(static)* .shim(Original) *&rarr; {function}*
-
-
-
-Shim original Element constructors in order to be used with `new`.
-
-
-
-
-
-**Parameters:**
-
-| Name |Type | Description |
-|---|---|---|
-|`Original` |*function* |The original constructor to shim.|
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Source:**
-
-> [src/lib/shim.js](src_lib_shim.js.md), [line 18](src_lib_shim.js.md#line18)
-
-
-
-
-
-
-
-
-
-
-**Returns**:
-
-
-**Type**: *function*
-The shimmed constructor.
-
-#### Example
-
-```js
-// shim audio element
-import { shim } from '@dnajs/core';
-
-class MyAudio extends shim(HTMLAudioElement) {
-    ...
-}
-
-let audio = new MyAudio();
-```
-
 
 ---

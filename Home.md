@@ -29,3 +29,5 @@ Just another components pattern.
   * [EventsMixin](./api/DNA.MIXINS.EventsMixin.md)
   * [StyleMixin](./api/DNA.MIXINS.StyleMixin.md)
 * [DNA.DOM](./api/DNA.DOM.md)
+* [DNA.notifications](./api/DNA.notifications.md)
+* [DNA.registry](./api/DNA.registry.md)

@@ -1,20 +1,43 @@
 ```js
+import { DNA_SYMBOL, COMPONENT_SYMBOL, NODE_SYMBOL } from '../lib/symbols.js';
+import { notifications } from '../lib/notifications.js';
+
 /**
- * THe base custom component mixins. Just add life cycles callback and `is` getter.
+ * The base custom component mixins. Just add life cycles callback and `is` getter.
  * @mixin ComponentMixin
  * @memberof DNA.MIXINS
  * @static
  */
 export const ComponentMixin = (SuperClass) => class extends SuperClass {
     /**
-     * @property {String} is Get component id.
-     * @name is
-     * @type {String}
+     * @private
+     */
+    get [DNA_SYMBOL]() {
+        return true;
+    }
+    /**
+     * @property {HTMLElement} node Get component node reference.
+     * @name node
+     * @type {HTMLElement}
      * @memberof DNA.MIXINS.ComponentMixin
      * @instance
      */
-    get is() {
-        return (this.getAttribute('is') || this.localName).toLowerCase();
+    get node() {
+        return this[NODE_SYMBOL];
+    }
+    set node(node) {
+        node[COMPONENT_SYMBOL] = this;
+        this[NODE_SYMBOL] = node;
+    }
+    /**
+     * Fires on component creation.
+     * @method constructor
+     * @memberof DNA.MIXINS.ComponentMixin
+     * @instance
+     */
+    constructor() {
+        super();
+        notifications.trigger('created', this);
     }
     /**
      * Fires when an instance was inserted into the document.
@@ -22,14 +45,19 @@ export const ComponentMixin = (SuperClass) => class extends SuperClass {
      * @memberof DNA.MIXINS.ComponentMixin
      * @instance
      */
-    connectedCallback() {}
+    connectedCallback() {
+        this.node[COMPONENT_SYMBOL] = this;
+        notifications.trigger('connected', this);
+    }
     /**
      * Fires when an instance was detached from the document.
      * @method disconnectedCallback
      * @memberof DNA.MIXINS.ComponentMixin
      * @instance
      */
-    disconnectedCallback() {}
+    disconnectedCallback() {
+        notifications.trigger('disconnected', this);
+    }
     /**
      * Fires when an attribute was added, removed, or updated.
      * @method attributeChangedCallback

@@ -1,4 +1,4 @@
-## [DNA](DNA.md)[..MIXINS](DNA.MIXINS.md)TemplateMixin
+## [DNA](DNA.md)[.MIXINS](DNA.MIXINS.md).TemplateMixin
 Simple Custom Component with template handling using the `template` property.
     
 
@@ -16,12 +16,13 @@ Simple Custom Component with template handling using the `template` property.
 
 **Source:**
 
-> [src/mixins/template-component.js](src_mixins_template-component.js.md), [line 3](src_mixins_template-component.js.md#line3)
+> [dna-core/src/mixins/template-component.js](dna-core_src_mixins_template-component.js.md), [line 3](dna-core_src_mixins_template-component.js.md#line3)
 
 
 
-### Examples
+### Example
 
+```js
 // my-component.js
 import { BaseComponent } from '@dnajs/core';
 export class MyComponent extends BaseComponent {
@@ -32,13 +33,15 @@ export class MyComponent extends BaseComponent {
     return 'Newton';
   }
 }
-
+```
+```js
 // app.js
 import { define } from '@dnajs/core';
 import { MyComponent } from './my-component.js';
 define('my-component', MyComponent);
 var element = new MyComponent();
 console.log(element.innerHTML); // logs "&lt;h1>Newton&lt;/h1>"
+```
 
 
 
@@ -72,7 +75,7 @@ Render the component when connected.
 
 **Source:**
 
-> [src/mixins/template-component.js](src_mixins_template-component.js.md), [line 52](src_mixins_template-component.js.md#line52)
+> [dna-core/src/mixins/template-component.js](dna-core_src_mixins_template-component.js.md), [line 35](dna-core_src_mixins_template-component.js.md#line35)
 
 
 
@@ -89,11 +92,11 @@ Render the component when connected.
 
 
 
-#### constructor()
+#### propertyChangedCallback()
 
 
 
-Attach properties observers in order to update children.
+Trigger rerender on property changes.
 
 
 
@@ -115,7 +118,7 @@ Attach properties observers in order to update children.
 
 **Source:**
 
-> [src/mixins/template-component.js](src_mixins_template-component.js.md), [line 32](src_mixins_template-component.js.md#line32)
+> [dna-core/src/mixins/template-component.js](dna-core_src_mixins_template-component.js.md), [line 47](dna-core_src_mixins_template-component.js.md#line47)
 
 
 
@@ -165,7 +168,7 @@ Update Component child nodes.
 
 **Source:**
 
-> [src/mixins/template-component.js](src_mixins_template-component.js.md), [line 64](src_mixins_template-component.js.md#line64)
+> [dna-core/src/mixins/template-component.js](dna-core_src_mixins_template-component.js.md), [line 59](dna-core_src_mixins_template-component.js.md#line59)
 
 
 

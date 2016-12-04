@@ -1,4 +1,4 @@
-## [DNA](DNA.md)BaseComponent
+## [DNA](DNA.md).BaseComponent
 
 
 #### new BaseComponent()
@@ -27,7 +27,7 @@ Simple Custom Component with some behaviors.
 
 **Source:**
 
-> [index.js](index.js.md), [line 51](index.js.md#line51)
+> [dna-core/index.js](dna-core_index.js.md), [line 51](dna-core_index.js.md#line51)
 
 
 
