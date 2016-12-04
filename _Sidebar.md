@@ -1,5 +1,7 @@
 # DNA
 
+* [Home](./Home.md)
+
 ## Documentation
 
 * [Get started](./docs/get-started.md)
