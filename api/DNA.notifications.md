@@ -16,12 +16,6 @@ Notifications handler for DNA components.
 
 
 
-**Source:**
-
-> [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 3](dna-core_src_lib_notifications.js.md#line3)
-
-
-
 ### Properties
 
 
@@ -50,12 +44,10 @@ A list of callbacks for component creation.
 
 
 
+
 **Source:**
 
 > [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 14](dna-core_src_lib_notifications.js.md#line14)
-
-
-
 
 
 
@@ -84,12 +76,10 @@ A list of callbacks for component connection.
 
 
 
+
 **Source:**
 
 > [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 20](dna-core_src_lib_notifications.js.md#line20)
-
-
-
 
 
 
@@ -118,12 +108,10 @@ A list of callbacks for component disconnection.
 
 
 
+
 **Source:**
 
 > [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 26](dna-core_src_lib_notifications.js.md#line26)
-
-
-
 
 
 
@@ -152,12 +140,10 @@ A list of callbacks for component update.
 
 
 
+
 **Source:**
 
 > [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 32](dna-core_src_lib_notifications.js.md#line32)
-
-
-
 
 
 ### Methods
@@ -178,10 +164,8 @@ Attach a callback for a notifications.
 
 | Name |Type | Description |
 |---|---|---|
-|`notification` |*`String`*
- |The notification name.|
-|`callback` |*`function`*
- |The callback to trigger.|
+|`notification` |*`String`* |The notification name.|
+|`callback` |*`function`* |The callback to trigger.|
 
 
 
@@ -211,9 +195,7 @@ Attach a callback for a notifications.
 
 > [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 33](dna-core_src_lib_notifications.js.md#line33)
 
-
 ---
-
 
 
 
@@ -232,10 +214,8 @@ Remove a callback for a notifications.
 
 | Name |Type | Description |
 |---|---|---|
-|`notification` |*`String`*
- |The notification name.|
-|`callback` |*`function`*
- |The callback to remove.|
+|`notification` |*`String`* |The notification name.|
+|`callback` |*`function`* |The callback to remove.|
 
 
 
@@ -265,9 +245,7 @@ Remove a callback for a notifications.
 
 > [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 46](dna-core_src_lib_notifications.js.md#line46)
 
-
 ---
-
 
 
 
@@ -286,12 +264,9 @@ Trigger a list of callbacks.
 
 | Name |Type | Description |
 |---|---|---|
-|`notification` |*`String`*
- |The notification name to trigger.|
-|`elem` |*`Object`*
- |The component scope.|
-|`...args` |*`*`*
- |All the arguments to pass to the callback.|
+|`notification` |*`String`* |The notification name to trigger.|
+|`elem` |*`Object`* |The component scope.|
+|`...args` |*`*`* |All the arguments to pass to the callback.|
 
 
 
@@ -321,5 +296,12 @@ Trigger a list of callbacks.
 
 > [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 62](dna-core_src_lib_notifications.js.md#line62)
 
-
 ---
+
+
+
+
+
+**Source:**
+
+> [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 3](dna-core_src_lib_notifications.js.md#line3)

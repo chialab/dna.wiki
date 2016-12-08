@@ -13,12 +13,6 @@
 
 
 
-
-
-**Source:**
-
-> [dna-core/index.js](dna-core_index.js.md), [line 12](dna-core_index.js.md#line12)
-
 ### Classes
 
 **[BaseComponent](DNA.BaseComponent.md)**
@@ -53,12 +47,9 @@ Register a new component.
 
 | Name |Type | Description |
 |---|---|---|
-|`name` |*`String`*
- |The id of the component.|
-|`Ctr` |*`function`*
- |The component constructor.|
-|`config` |*`Object`*
- |Optional component configuration.|
+|`name` |*`String`* |The id of the component.|
+|`Ctr` |*`function`* |The component constructor.|
+|`config` |*`Object`* |Optional component configuration.|
 
 
 
@@ -88,9 +79,7 @@ Register a new component.
 
 > [dna-core/index.js](dna-core_index.js.md), [line 18](dna-core_index.js.md#line18)
 
-
 ---
-
 
 
 
@@ -109,12 +98,9 @@ Create and append a new component instance.
 
 | Name |Type | Description |
 |---|---|---|
-|`node` |*`HTMLElement`*
- |The parent node.|
-|`Component` |*`function`*
- |The component constructor.|
-|`props` |*`Object`*
- |Optional set of properties to set to the component.|
+|`node` |*`HTMLElement`* |The parent node.|
+|`Component` |*`function`* |The component constructor.|
+|`props` |*`Object`* |Optional set of properties to set to the component.|
 
 
 
@@ -127,7 +113,6 @@ Create and append a new component instance.
 
 
 **Type**: *`HTMLElement`*
-
 The new component instance.
 
 
@@ -150,9 +135,7 @@ The new component instance.
 
 > [dna-core/index.js](dna-core_index.js.md), [line 31](dna-core_index.js.md#line31)
 
-
 ---
-
 
 
 
@@ -171,8 +154,7 @@ Mix a class with a mixin.
 
 | Name |Type | Description |
 |---|---|---|
-|`superClass` |*`function`*
- |The class to extend.|
+|`superClass` |*`function`* |The class to extend.|
 
 
 
@@ -185,7 +167,6 @@ Mix a class with a mixin.
 
 
 **Type**: *`function`*
-
 A mixed class.
 
 #### Example
@@ -243,9 +224,7 @@ export class MixedClass extends mix(MySuperClass).with(Mixin) {
 
 > [dna-core/src/lib/mixins.js](dna-core_src_lib_mixins.js.md), [line 3](dna-core_src_lib_mixins.js.md#line3)
 
-
 ---
-
 
 
 
@@ -264,8 +243,7 @@ Helper method for Property creation.
 
 | Name |Type | Description |
 |---|---|---|
-|`ctrs` |*`function`*, *`Array`*
- |A single or a list of valid constructors for the property value.|
+|`ctrs` |*`function`*, *`Array`* |A single or a list of valid constructors for the property value.|
 
 
 
@@ -278,21 +256,16 @@ Helper method for Property creation.
 
 
 **Type**: *`Property`*
-
 The new property.
 
 #### Properties:
 
 | Name | Type | Description |
 |---|---|---|
-| `ANY` | *`Property`*
- | A property without type validation. |
-| `STRING` | *`Property`*
- | A property which accepts only strings. |
-| `BOOLEAN` | *`Property`*
- | A property which accepts only booleans. |
-| `NUMBER` | *`Property`*
- | A property which accepts only numbers. |
+| `ANY` | *`Property`* | A property without type validation. |
+| `STRING` | *`Property`* | A property which accepts only strings. |
+| `BOOLEAN` | *`Property`* | A property which accepts only booleans. |
+| `NUMBER` | *`Property`* | A property which accepts only numbers. |
 
 
 
@@ -314,5 +287,12 @@ The new property.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 216](dna-core_src_lib_property.js.md#line216)
 
-
 ---
+
+
+
+
+
+**Source:**
+
+> [dna-core/index.js](dna-core_index.js.md), [line 12](dna-core_index.js.md#line12)

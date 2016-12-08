@@ -14,12 +14,6 @@ Simple Custom Component with template handling using the `template` property.
 
 
 
-
-
-**Source:**
-
-> [dna-core/src/mixins/template-component.js](dna-core_src_mixins_template-component.js.md), [line 3](dna-core_src_mixins_template-component.js.md#line3)
-
 ### Example
 
 ```js
@@ -86,9 +80,7 @@ Render the component when connected.
 
 > [dna-core/src/mixins/template-component.js](dna-core_src_mixins_template-component.js.md), [line 35](dna-core_src_mixins_template-component.js.md#line35)
 
-
 ---
-
 
 
 
@@ -130,9 +122,7 @@ Trigger rerender on property changes.
 
 > [dna-core/src/mixins/template-component.js](dna-core_src_mixins_template-component.js.md), [line 47](dna-core_src_mixins_template-component.js.md#line47)
 
-
 ---
-
 
 
 
@@ -151,8 +141,7 @@ Update Component child nodes.
 
 | Name |Type | Description |
 |---|---|---|
-|`tpl` |*`function`*, *`string`*
- |A template to use instead of `this.template`.|
+|`tpl` |*`function`*, *`string`* |A template to use instead of `this.template`.|
 
 
 
@@ -165,7 +154,6 @@ Update Component child nodes.
 
 
 **Type:** *`TypeError`*
-
 Will throw if the template type is not supported.
 
     
@@ -191,5 +179,12 @@ Will throw if the template type is not supported.
 
 > [dna-core/src/mixins/template-component.js](dna-core_src_mixins_template-component.js.md), [line 59](dna-core_src_mixins_template-component.js.md#line59)
 
-
 ---
+
+
+
+
+
+**Source:**
+
+> [dna-core/src/mixins/template-component.js](dna-core_src_mixins_template-component.js.md), [line 3](dna-core_src_mixins_template-component.js.md#line3)

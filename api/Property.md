@@ -37,9 +37,7 @@ Type checking, validation, callbacks, events and attribute syncing.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 8](dna-core_src_lib_property.js.md#line8)
 
-
 ---
-
 
   
 
@@ -62,8 +60,7 @@ Add a callback when the property changes.
 
 | Name |Type | Description |
 |---|---|---|
-|`callback` |*`function`*
- |The callback to trigger.|
+|`callback` |*`function`* |The callback to trigger.|
 
 
 
@@ -76,7 +73,6 @@ Add a callback when the property changes.
 
 
 **Type**: *`Property`*
-
 The property instance for chaining.
 
 
@@ -99,9 +95,7 @@ The property instance for chaining.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 46](dna-core_src_lib_property.js.md#line46)
 
-
 ---
-
 
 
 
@@ -120,8 +114,7 @@ Remove a callback on property changes.
 
 | Name |Type | Description |
 |---|---|---|
-|`callback` |*`function`*
- |The callback to remove.|
+|`callback` |*`function`* |The callback to remove.|
 
 
 
@@ -134,7 +127,6 @@ Remove a callback on property changes.
 
 
 **Type**: *`Property`*
-
 The property instance for chaining.
 
 
@@ -157,9 +149,7 @@ The property instance for chaining.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 57](dna-core_src_lib_property.js.md#line57)
 
-
 ---
-
 
 
 
@@ -178,8 +168,7 @@ Check if a property accepts a given type as value.
 
 | Name |Type | Description |
 |---|---|---|
-|`Ctr` |*`function`*
- |The constructor for the given type.|
+|`Ctr` |*`function`* |The constructor for the given type.|
 
 
 
@@ -210,14 +199,11 @@ Check if a property accepts a given type as value.
 
 
 
-
 **Source:**
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 85](dna-core_src_lib_property.js.md#line85)
 
-
 ---
-
 
 
 
@@ -238,8 +224,7 @@ invoked without arguments.
 
 | Name |Type | Description |
 |---|---|---|
-|`name` |*`String`*
- |The property name.|
+|`name` |*`String`* |The property name.|
 
 
 
@@ -252,7 +237,6 @@ invoked without arguments.
 
 
 **Type**: *`Property`*
-
 The property instance for chaining.
 
 
@@ -275,9 +259,7 @@ The property instance for chaining.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 95](dna-core_src_lib_property.js.md#line95)
 
-
 ---
-
 
 
 
@@ -296,8 +278,7 @@ Set the property initial value.
 
 | Name |Type | Description |
 |---|---|---|
-|`initValue` |*`*`*
- |The property initial value.|
+|`initValue` |*`*`* |The property initial value.|
 
 
 
@@ -310,7 +291,6 @@ Set the property initial value.
 
 
 **Type**: *`Property`*
-
 The property instance for chaining.
 
 
@@ -333,9 +313,7 @@ The property instance for chaining.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 107](dna-core_src_lib_property.js.md#line107)
 
-
 ---
-
 
 
 
@@ -355,8 +333,7 @@ Invoked without arguments, it retrieve the name of the property.
 
 | Name |Type | Default | Description |
 |---|---|---|---|
-|`attrName` |*`String`*
- |true |The attribute name.|
+|`attrName` |*`String`* |true |The attribute name.|
 
 
 
@@ -369,7 +346,6 @@ Invoked without arguments, it retrieve the name of the property.
 
 
 **Type**: *`Property`*
-
 The property instance for chaining.
 
 
@@ -392,9 +368,7 @@ The property instance for chaining.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 119](dna-core_src_lib_property.js.md#line119)
 
-
 ---
-
 
 
 
@@ -413,8 +387,7 @@ Add a DOM event name to dispatch on changes.
 
 | Name |Type | Description |
 |---|---|---|
-|`evName` |*`String`*
- |The event name.|
+|`evName` |*`String`* |The event name.|
 
 
 
@@ -427,7 +400,6 @@ Add a DOM event name to dispatch on changes.
 
 
 **Type**: *`Property`*
-
 The property instance for chaining.
 
 
@@ -450,9 +422,7 @@ The property instance for chaining.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 134](dna-core_src_lib_property.js.md#line134)
 
-
 ---
-
 
 
 
@@ -472,8 +442,7 @@ By default, the property value will be return.
 
 | Name |Type | Description |
 |---|---|---|
-|`callback` |*`function`*
- |The property getter.|
+|`callback` |*`function`* |The property getter.|
 
 
 
@@ -486,7 +455,6 @@ By default, the property value will be return.
 
 
 **Type**: *`Property`*
-
 The property instance for chaining.
 
 
@@ -509,9 +477,7 @@ The property instance for chaining.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 144](dna-core_src_lib_property.js.md#line144)
 
-
 ---
-
 
 
 
@@ -532,8 +498,7 @@ without any modification.
 
 | Name |Type | Description |
 |---|---|---|
-|`callback` |*`function`*
- |The property setter.|
+|`callback` |*`function`* |The property setter.|
 
 
 
@@ -546,7 +511,6 @@ without any modification.
 
 
 **Type**: *`Property`*
-
 The property instance for chaining.
 
 
@@ -569,9 +533,7 @@ The property instance for chaining.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 157](dna-core_src_lib_property.js.md#line157)
 
-
 ---
-
 
 
 
@@ -592,8 +554,7 @@ or `false` if unaccaptable.
 
 | Name |Type | Description |
 |---|---|---|
-|`callback` |*`function`*
- |The property validtor.|
+|`callback` |*`function`* |The property validtor.|
 
 
 
@@ -606,7 +567,6 @@ or `false` if unaccaptable.
 
 
 **Type**: *`Property`*
-
 The property instance for chaining.
 
 
@@ -629,9 +589,7 @@ The property instance for chaining.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 170](dna-core_src_lib_property.js.md#line170)
 
-
 ---
-
 
 
 
@@ -651,8 +609,7 @@ Set the default value if provided.
 
 | Name |Type | Description |
 |---|---|---|
-|`scope` |*`Object`*
- |The scope which needs to be bound with the property.|
+|`scope` |*`Object`* |The scope which needs to be bound with the property.|
 
 
 
@@ -682,12 +639,15 @@ Set the default value if provided.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 203](dna-core_src_lib_property.js.md#line203)
 
-
 ---
 
 
 
 
+
+**Source:**
+
+> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 8](dna-core_src_lib_property.js.md#line8)
 
 ## Property
 
@@ -706,8 +666,7 @@ Create a Property instance.
 
 | Name |Type | Description |
 |---|---|---|
-|`A` |*`function`*, *`Array`*
- |single or a list of valid constructors for the property value.|
+|`A` |*`function`*, *`Array`* |single or a list of valid constructors for the property value.|
 
 
 
@@ -720,7 +679,6 @@ Create a Property instance.
 
 
 **Type**: *`Property`*
-
 
 
 
@@ -743,9 +701,7 @@ Create a Property instance.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 14](dna-core_src_lib_property.js.md#line14)
 
-
 ---
-
 
   
 
@@ -768,8 +724,7 @@ Add a callback when the property changes.
 
 | Name |Type | Description |
 |---|---|---|
-|`callback` |*`function`*
- |The callback to trigger.|
+|`callback` |*`function`* |The callback to trigger.|
 
 
 
@@ -782,7 +737,6 @@ Add a callback when the property changes.
 
 
 **Type**: *`Property`*
-
 The property instance for chaining.
 
 
@@ -805,9 +759,7 @@ The property instance for chaining.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 46](dna-core_src_lib_property.js.md#line46)
 
-
 ---
-
 
 
 
@@ -826,8 +778,7 @@ Remove a callback on property changes.
 
 | Name |Type | Description |
 |---|---|---|
-|`callback` |*`function`*
- |The callback to remove.|
+|`callback` |*`function`* |The callback to remove.|
 
 
 
@@ -840,7 +791,6 @@ Remove a callback on property changes.
 
 
 **Type**: *`Property`*
-
 The property instance for chaining.
 
 
@@ -863,9 +813,7 @@ The property instance for chaining.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 57](dna-core_src_lib_property.js.md#line57)
 
-
 ---
-
 
 
 
@@ -884,8 +832,7 @@ Check if a property accepts a given type as value.
 
 | Name |Type | Description |
 |---|---|---|
-|`Ctr` |*`function`*
- |The constructor for the given type.|
+|`Ctr` |*`function`* |The constructor for the given type.|
 
 
 
@@ -916,14 +863,11 @@ Check if a property accepts a given type as value.
 
 
 
-
 **Source:**
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 85](dna-core_src_lib_property.js.md#line85)
 
-
 ---
-
 
 
 
@@ -944,8 +888,7 @@ invoked without arguments.
 
 | Name |Type | Description |
 |---|---|---|
-|`name` |*`String`*
- |The property name.|
+|`name` |*`String`* |The property name.|
 
 
 
@@ -958,7 +901,6 @@ invoked without arguments.
 
 
 **Type**: *`Property`*
-
 The property instance for chaining.
 
 
@@ -981,9 +923,7 @@ The property instance for chaining.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 95](dna-core_src_lib_property.js.md#line95)
 
-
 ---
-
 
 
 
@@ -1002,8 +942,7 @@ Set the property initial value.
 
 | Name |Type | Description |
 |---|---|---|
-|`initValue` |*`*`*
- |The property initial value.|
+|`initValue` |*`*`* |The property initial value.|
 
 
 
@@ -1016,7 +955,6 @@ Set the property initial value.
 
 
 **Type**: *`Property`*
-
 The property instance for chaining.
 
 
@@ -1039,9 +977,7 @@ The property instance for chaining.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 107](dna-core_src_lib_property.js.md#line107)
 
-
 ---
-
 
 
 
@@ -1061,8 +997,7 @@ Invoked without arguments, it retrieve the name of the property.
 
 | Name |Type | Default | Description |
 |---|---|---|---|
-|`attrName` |*`String`*
- |true |The attribute name.|
+|`attrName` |*`String`* |true |The attribute name.|
 
 
 
@@ -1075,7 +1010,6 @@ Invoked without arguments, it retrieve the name of the property.
 
 
 **Type**: *`Property`*
-
 The property instance for chaining.
 
 
@@ -1098,9 +1032,7 @@ The property instance for chaining.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 119](dna-core_src_lib_property.js.md#line119)
 
-
 ---
-
 
 
 
@@ -1119,8 +1051,7 @@ Add a DOM event name to dispatch on changes.
 
 | Name |Type | Description |
 |---|---|---|
-|`evName` |*`String`*
- |The event name.|
+|`evName` |*`String`* |The event name.|
 
 
 
@@ -1133,7 +1064,6 @@ Add a DOM event name to dispatch on changes.
 
 
 **Type**: *`Property`*
-
 The property instance for chaining.
 
 
@@ -1156,9 +1086,7 @@ The property instance for chaining.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 134](dna-core_src_lib_property.js.md#line134)
 
-
 ---
-
 
 
 
@@ -1178,8 +1106,7 @@ By default, the property value will be return.
 
 | Name |Type | Description |
 |---|---|---|
-|`callback` |*`function`*
- |The property getter.|
+|`callback` |*`function`* |The property getter.|
 
 
 
@@ -1192,7 +1119,6 @@ By default, the property value will be return.
 
 
 **Type**: *`Property`*
-
 The property instance for chaining.
 
 
@@ -1215,9 +1141,7 @@ The property instance for chaining.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 144](dna-core_src_lib_property.js.md#line144)
 
-
 ---
-
 
 
 
@@ -1238,8 +1162,7 @@ without any modification.
 
 | Name |Type | Description |
 |---|---|---|
-|`callback` |*`function`*
- |The property setter.|
+|`callback` |*`function`* |The property setter.|
 
 
 
@@ -1252,7 +1175,6 @@ without any modification.
 
 
 **Type**: *`Property`*
-
 The property instance for chaining.
 
 
@@ -1275,9 +1197,7 @@ The property instance for chaining.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 157](dna-core_src_lib_property.js.md#line157)
 
-
 ---
-
 
 
 
@@ -1298,8 +1218,7 @@ or `false` if unaccaptable.
 
 | Name |Type | Description |
 |---|---|---|
-|`callback` |*`function`*
- |The property validtor.|
+|`callback` |*`function`* |The property validtor.|
 
 
 
@@ -1312,7 +1231,6 @@ or `false` if unaccaptable.
 
 
 **Type**: *`Property`*
-
 The property instance for chaining.
 
 
@@ -1335,9 +1253,7 @@ The property instance for chaining.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 170](dna-core_src_lib_property.js.md#line170)
 
-
 ---
-
 
 
 
@@ -1357,8 +1273,7 @@ Set the default value if provided.
 
 | Name |Type | Description |
 |---|---|---|
-|`scope` |*`Object`*
- |The scope which needs to be bound with the property.|
+|`scope` |*`Object`* |The scope which needs to be bound with the property.|
 
 
 
@@ -1388,5 +1303,12 @@ Set the default value if provided.
 
 > [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 203](dna-core_src_lib_property.js.md#line203)
 
-
 ---
+
+
+
+
+
+**Source:**
+
+> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 14](dna-core_src_lib_property.js.md#line14)

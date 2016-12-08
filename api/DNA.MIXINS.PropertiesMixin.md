@@ -14,12 +14,6 @@ Simple Custom Component for properties initialization via attributes.
 
 
 
-
-
-**Source:**
-
-> [dna-core/src/mixins/properties-component.js](dna-core_src_mixins_properties-component.js.md), [line 52](dna-core_src_mixins_properties-component.js.md#line52)
-
 ### Example
 
 ```js
@@ -85,9 +79,7 @@ Attach properties on component creation.
 
 > [dna-core/src/mixins/properties-component.js](dna-core_src_mixins_properties-component.js.md), [line 80](dna-core_src_mixins_properties-component.js.md#line80)
 
-
 ---
-
 
 
 
@@ -129,9 +121,7 @@ Sync initial attributes with properties.
 
 > [dna-core/src/mixins/properties-component.js](dna-core_src_mixins_properties-component.js.md), [line 124](dna-core_src_mixins_properties-component.js.md#line124)
 
-
 ---
-
 
 
 
@@ -150,12 +140,9 @@ Sync attributes with properties.
 
 | Name |Type | Description |
 |---|---|---|
-|`attrName` |*`String`*
- |The changed attribute name.|
-|`oldVal` |*`String`*
- |The value of the attribute before the change.|
-|`newVal` |*`String`*
- |The value of the attribute after the change.|
+|`attrName` |*`String`* |The changed attribute name.|
+|`oldVal` |*`String`* |The value of the attribute before the change.|
+|`newVal` |*`String`* |The value of the attribute after the change.|
 
 
 
@@ -185,9 +172,7 @@ Sync attributes with properties.
 
 > [dna-core/src/mixins/properties-component.js](dna-core_src_mixins_properties-component.js.md), [line 147](dna-core_src_mixins_properties-component.js.md#line147)
 
-
 ---
-
 
 
 
@@ -207,12 +192,9 @@ Callback for property changes.
 
 | Name |Type | Description |
 |---|---|---|
-|`propName` |*`String`*
- |The changed property name.|
-|`oldVal` |*`String`*
- |The value of the property before the change.|
-|`newVal` |*`String`*
- |The value of the property after the change.|
+|`propName` |*`String`* |The changed property name.|
+|`oldVal` |*`String`* |The value of the property before the change.|
+|`newVal` |*`String`* |The value of the property after the change.|
 
 
 
@@ -242,9 +224,7 @@ Callback for property changes.
 
 > [dna-core/src/mixins/properties-component.js](dna-core_src_mixins_properties-component.js.md), [line 168](dna-core_src_mixins_properties-component.js.md#line168)
 
-
 ---
-
 
 
 
@@ -263,10 +243,8 @@ Create a listener for node's property changes.
 
 | Name |Type | Description |
 |---|---|---|
-|`propName` |*`string`*
- |The property name to observe.|
-|`callback` |*`function`*
- |The callback to fire.|
+|`propName` |*`string`* |The property name to observe.|
+|`callback` |*`function`* |The callback to fire.|
 
 
 
@@ -279,7 +257,6 @@ Create a listener for node's property changes.
 
 
 **Type**: *`Object`*
-
 An object with `cancel` method.
 
 
@@ -302,9 +279,7 @@ An object with `cancel` method.
 
 > [dna-core/src/mixins/properties-component.js](dna-core_src_mixins_properties-component.js.md), [line 182](dna-core_src_mixins_properties-component.js.md#line182)
 
-
 ---
-
 
 
 
@@ -323,10 +298,8 @@ Remove a listener for node's property changes.
 
 | Name |Type | Description |
 |---|---|---|
-|`propName` |*`string`*
- |The property name to unobserve.|
-|`callback` |*`function`*
- |The callback to remove.|
+|`propName` |*`string`* |The property name to unobserve.|
+|`callback` |*`function`* |The callback to remove.|
 
 
 
@@ -356,5 +329,12 @@ Remove a listener for node's property changes.
 
 > [dna-core/src/mixins/properties-component.js](dna-core_src_mixins_properties-component.js.md), [line 195](dna-core_src_mixins_properties-component.js.md#line195)
 
-
 ---
+
+
+
+
+
+**Source:**
+
+> [dna-core/src/mixins/properties-component.js](dna-core_src_mixins_properties-component.js.md), [line 52](dna-core_src_mixins_properties-component.js.md#line52)

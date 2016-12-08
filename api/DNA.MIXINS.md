@@ -14,12 +14,6 @@ A set of core mixins.
 
 
 
-
-
-**Source:**
-
-> [dna-core/src/core.js](dna-core_src_core.js.md), [line 17](dna-core_src_core.js.md#line17)
-
 ### Mixins
 
 **[ComponentMixin](DNA.MIXINS.ComponentMixin.md)**
@@ -31,3 +25,13 @@ A set of core mixins.
 **[StyleMixin](DNA.MIXINS.StyleMixin.md)**
 
 **[TemplateMixin](DNA.MIXINS.TemplateMixin.md)**
+
+
+
+
+
+
+
+**Source:**
+
+> [dna-core/src/core.js](dna-core_src_core.js.md), [line 17](dna-core_src_core.js.md#line17)

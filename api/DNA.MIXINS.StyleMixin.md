@@ -14,12 +14,6 @@ Simple Custom Component with css style handling using the `css` property.
 
 
 
-
-
-**Source:**
-
-> [dna-core/src/mixins/style-component.js](dna-core_src_mixins_style-component.js.md), [line 83](dna-core_src_mixins_style-component.js.md#line83)
-
 ### Example
 
 ```js
@@ -85,9 +79,7 @@ Inherit all css properties.
 
 > [dna-core/src/mixins/style-component.js](dna-core_src_mixins_style-component.js.md), [line 111](dna-core_src_mixins_style-component.js.md#line111)
 
-
 ---
-
 
 
 
@@ -129,5 +121,12 @@ Create or update a style element for a component.
 
 > [dna-core/src/mixins/style-component.js](dna-core_src_mixins_style-component.js.md), [line 124](dna-core_src_mixins_style-component.js.md#line124)
 
-
 ---
+
+
+
+
+
+**Source:**
+
+> [dna-core/src/mixins/style-component.js](dna-core_src_mixins_style-component.js.md), [line 83](dna-core_src_mixins_style-component.js.md#line83)

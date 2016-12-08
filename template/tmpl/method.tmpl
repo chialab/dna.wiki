@@ -77,5 +77,10 @@ var self = this;
 <?js= this.partial('examples.tmpl', examples) ?>
 <?js } ?>
 <?js= this.partial('details.tmpl', data) ?>
+<?js if (data.meta && self.outputSourceFiles) {?>
+**Source:**
+
+> <?js= self.linkto(data.meta.shortpath) ?>, <?js= self.linkto(data.meta.shortpath, 'line ' + data.meta.lineno, null, 'line' + data.meta.lineno) ?>
+<?js } ?>
 ---
 <?js ?>

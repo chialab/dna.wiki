@@ -23,3 +23,8 @@ var self = this;
 #### Example<?js= examples.length > 1? 's':'' ?>
 <?js= this.partial('examples.tmpl', examples) ?>
 <?js } ?>
+<?js if (data.meta && self.outputSourceFiles) {?>
+**Source:**
+
+> <?js= self.linkto(data.meta.shortpath) ?>, <?js= self.linkto(data.meta.shortpath, 'line ' + data.meta.lineno, null, 'line' + data.meta.lineno) ?>
+<?js } ?>

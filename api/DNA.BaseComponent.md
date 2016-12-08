@@ -65,5 +65,15 @@ export class MyComponent extends BaseComponent {
 
 > [dna-core/index.js](dna-core_index.js.md), [line 51](dna-core_index.js.md#line51)
 
-
 ---
+
+  
+
+
+
+
+
+
+**Source:**
+
+> [dna-core/index.js](dna-core_index.js.md), [line 51](dna-core_index.js.md#line51)

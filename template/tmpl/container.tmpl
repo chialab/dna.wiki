@@ -105,4 +105,9 @@
     if (events && events.length && events.forEach) {
 ?>### Events
 <?js events.forEach(function(e) { ?><?js= self.partial('method.tmpl', e) ?><?js });
-?><?js } ?><?js } ?><?js }); ?>
+?><?js } ?><?js } ?>
+<?js if (doc.meta && self.outputSourceFiles) {?>
+**Source:**
+
+> <?js= self.linkto(doc.meta.shortpath) ?>, <?js= self.linkto(doc.meta.shortpath, 'line ' + doc.meta.lineno, null, 'line' + doc.meta.lineno) ?>
+<?js } ?><?js }); ?>

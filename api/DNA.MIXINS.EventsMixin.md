@@ -15,12 +15,6 @@ It also implement a `dispatchEvent` wrapper named `trigger`.
 
 
 
-
-
-**Source:**
-
-> [dna-core/src/mixins/events-component.js](dna-core_src_mixins_events-component.js.md), [line 46](dna-core_src_mixins_events-component.js.md#line46)
-
 ### Example
 
 ```js
@@ -92,9 +86,7 @@ Attach and delegate events to the component.
 
 > [dna-core/src/mixins/events-component.js](dna-core_src_mixins_events-component.js.md), [line 97](dna-core_src_mixins_events-component.js.md#line97)
 
-
 ---
-
 
 
 
@@ -136,9 +128,7 @@ Detach and undelegate events from the component.
 
 > [dna-core/src/mixins/events-component.js](dna-core_src_mixins_events-component.js.md), [line 112](dna-core_src_mixins_events-component.js.md#line112)
 
-
 ---
-
 
 
 
@@ -157,12 +147,9 @@ Delegate events to the component descendents.
 
 | Name |Type | Description |
 |---|---|---|
-|`evName` |*`String`*
- |The name of the event to delegate.|
-|`selector` |*`String`*
- |A CSS selector for descendents.|
-|`callback` |*`function`*
- |The callback to fire.|
+|`evName` |*`String`* |The name of the event to delegate.|
+|`selector` |*`String`* |A CSS selector for descendents.|
+|`callback` |*`function`* |The callback to fire.|
 
 
 
@@ -192,9 +179,7 @@ Delegate events to the component descendents.
 
 > [dna-core/src/mixins/events-component.js](dna-core_src_mixins_events-component.js.md), [line 126](dna-core_src_mixins_events-component.js.md#line126)
 
-
 ---
-
 
 
 
@@ -213,14 +198,10 @@ Delegate events to the component descendents.
 
 | Name |Type | Description |
 |---|---|---|
-|`evName` |*`String`*
- |The name of the event to fire.|
-|`data` |*`Object`*
- |A set of custom data to pass to the event.|
-|`bubbles` |*`Boolean`*
- |Should the event bubble throw the DOM tree.|
-|`cancelable` |*`Boolean`*
- |Can be the event cancel by a callback.|
+|`evName` |*`String`* |The name of the event to fire.|
+|`data` |*`Object`* |A set of custom data to pass to the event.|
+|`bubbles` |*`Boolean`* |Should the event bubble throw the DOM tree.|
+|`cancelable` |*`Boolean`* |Can be the event cancel by a callback.|
 
 
 
@@ -233,7 +214,6 @@ Delegate events to the component descendents.
 
 
 **Type**: *`Boolean`*
-
 True if event propagation has not be stopped.
 
 
@@ -256,5 +236,12 @@ True if event propagation has not be stopped.
 
 > [dna-core/src/mixins/events-component.js](dna-core_src_mixins_events-component.js.md), [line 140](dna-core_src_mixins_events-component.js.md#line140)
 
-
 ---
+
+
+
+
+
+**Source:**
+
+> [dna-core/src/mixins/events-component.js](dna-core_src_mixins_events-component.js.md), [line 46](dna-core_src_mixins_events-component.js.md#line46)
