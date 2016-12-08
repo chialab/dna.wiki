@@ -1,3 +1,26 @@
 [![Logo](https://cdn.rawgit.com/Chialab/dna/next/logo.svg)](http://dna.chialab.io)
 
 Just another components pattern.
+
+Yes, really.
+
+The DNA core includes a set of mixins for components definitions and a lot of utilities for building interoperable custom implementations.
+
+## Principles
+
+### 🚀 Standards first
+Components are built using the same syntax of W3C Custom Elements specifications.
+
+### 🍔 Modular system
+Thanks to ES2015 classes and a [smart mixins implementation](https://github.com/justinfagnani/mixwith.js), it is easy to combine features and reuse code.
+
+### 🍻 Interoperability
+Moving away DOM strategies and focusing on the pattern, components can work with different implementations like Custom Elements, React, Incremental DOM and, ideally, any other javascript library.
+
+## How it works
+
+DNA is an abstraction of Web Components and aims to separate the components instances from the DOM, so it can be more flexible in many environments. It also means that is a good practise to not rely on DOM until the component is in a tree.
+
+By the way, in order to semplify the usage, DNA core also exports a `BaseComponent` class which can handle properties, attributes, rendering, styling and event delegation with a "declarative-over-imperative" strategy right out of the box.
+
+For more complex DOM operation, the components's `node` property refers to the bound DOM node.
