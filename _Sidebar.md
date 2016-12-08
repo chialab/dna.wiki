@@ -21,13 +21,13 @@
 ## Api
 
 * [DNA](DNA)
-* [DNA.BaseComponent](DNA.BaseComponent)
 * [DNA.MIXINS](DNA.MIXINS)
   * [ComponentMixin](DNA.MIXINS.ComponentMixin)
   * [PropertiesMixin](DNA.MIXINS.PropertiesMixin)
   * [TemplateMixin](DNA.MIXINS.TemplateMixin)
   * [EventsMixin](DNA.MIXINS.EventsMixin)
   * [StyleMixin](DNA.MIXINS.StyleMixin)
+* [DNA.BaseComponent](DNA.BaseComponent)
 * [DNA.DOM](DNA.DOM)
 * [DNA.notifications](DNA.notifications)
 * [DNA.registry](DNA.registry)
