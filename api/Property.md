@@ -278,7 +278,7 @@ Set the property initial value.
 
 | Name |Type | Description |
 |---|---|---|
-|`initValue` |*`*`* |The property initial value.|
+|`initValue` |*`any`* |The property initial value.|
 
 
 
@@ -942,7 +942,7 @@ Set the property initial value.
 
 | Name |Type | Description |
 |---|---|---|
-|`initValue` |*`*`* |The property initial value.|
+|`initValue` |*`any`* |The property initial value.|
 
 
 

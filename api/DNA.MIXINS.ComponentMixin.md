@@ -19,7 +19,7 @@ The base custom component mixins. Just add life cycles callback and `is` getter.
 ### Properties
 
 
-##### node : *HTMLElement*
+#### node : *HTMLElement*
 
 
 

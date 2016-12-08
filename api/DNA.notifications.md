@@ -19,7 +19,7 @@ Notifications handler for DNA components.
 ### Properties
 
 
-##### *(static)* created : *Array*
+#### *(static)* created : *Array*
 
 
 A list of callbacks for component creation.
@@ -51,7 +51,7 @@ A list of callbacks for component creation.
 
 
 
-##### *(static)* connected : *Array*
+#### *(static)* connected : *Array*
 
 
 A list of callbacks for component connection.
@@ -83,7 +83,7 @@ A list of callbacks for component connection.
 
 
 
-##### *(static)* disconnected : *Array*
+#### *(static)* disconnected : *Array*
 
 
 A list of callbacks for component disconnection.
@@ -115,7 +115,7 @@ A list of callbacks for component disconnection.
 
 
 
-##### *(static)* updated : *Array*
+#### *(static)* updated : *Array*
 
 
 A list of callbacks for component update.
@@ -266,7 +266,7 @@ Trigger a list of callbacks.
 |---|---|---|
 |`notification` |*`String`* |The notification name to trigger.|
 |`elem` |*`Object`* |The component scope.|
-|`...args` |*`*`* |All the arguments to pass to the callback.|
+|`...args` |*`any`* |All the arguments to pass to the callback.|
 
 
 
