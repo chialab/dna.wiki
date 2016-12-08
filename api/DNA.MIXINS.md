@@ -14,11 +14,11 @@ A set of core mixins.
 
 
 
+
+
 **Source:**
 
 > [dna-core/src/core.js](dna-core_src_core.js.md), [line 17](dna-core_src_core.js.md#line17)
-
-
 
 ### Mixins
 

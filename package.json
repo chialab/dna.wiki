@@ -1,6 +1,6 @@
 {
   "name": "@dnajs/wiki",
-  "version": "2.0.0-beta",
+  "version": "2.0.0",
   "description": "Documentation for DNA.",
   "scripts": {
     "build": "make docs"

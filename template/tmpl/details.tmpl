@@ -64,13 +64,8 @@ if (data.defaultvalue && (data.defaultvaluetype === 'object' || data.defaultvalu
 <?js } ?>
 <?js if (data.defaultvalue) {?>
 **Default value:** <?js= defaultObjectClass ?>><?js= data.defaultvalue ?>
-<?js } ?>
-<?js if (data.meta && self.outputSourceFiles) {?>
-**Source:**
-
-> <?js= self.linkto(meta.shortpath) ?>, <?js= self.linkto(meta.shortpath, 'line ' + meta.lineno, null, 'line' + meta.lineno) ?>
-<?js } ?>
-<?js if (data.tutorials && tutorials.length) {?>
+<?js }
+?><?js if (data.tutorials && tutorials.length) {?>
 **Tutorials:**
     <?js tutorials.forEach(function(t) { ?>
 * <?js= self.tutoriallink(t) ?>
@@ -87,4 +82,9 @@ if (data.defaultvalue && (data.defaultvaluetype === 'object' || data.defaultvalu
     <?js todo.forEach(function(t) { ?>
 * <?js= t ?>
     <?js }); ?>
+<?js } ?>
+<?js if (data.meta && self.outputSourceFiles) {?>
+**Source:**
+
+> <?js= self.linkto(meta.shortpath) ?>, <?js= self.linkto(meta.shortpath, 'line ' + meta.lineno, null, 'line' + meta.lineno) ?>
 <?js } ?>

@@ -62,7 +62,7 @@
 <?js
     var namespaces = self.find({kind: 'namespace', memberof: doc.longname});
     if (!isGlobalPage && namespaces && namespaces.length) {
-?>### Namespaces
+?>### Members
 <?js namespaces.forEach(function(n) { ?>
 **<?js= self.linkto(n.longname, n.name) ?>**<?js if (n.summary) { ?>: <?js= n.summary ?><?js } ?>
 <?js }); ?><?js } ?>
@@ -76,7 +76,7 @@
         });
     }
     if (members && members.length && members.forEach) {
-?>### Members
+?>### Properties
 <?js members.forEach(function(p) { ?>
 <?js= self.partial('members.tmpl', p) ?>
 <?js }); ?><?js } ?>

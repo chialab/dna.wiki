@@ -27,7 +27,6 @@ var self = this;
 **Parameters:**
 <?js= this.partial('params.tmpl', params) ?>
 <?js } ?>
-<?js= this.partial('details.tmpl', data) ?>
 <?js if (data.kind !== 'module' && data.requires && data.requires.length) { ?>
 **Requires:**
 <?js data.requires.forEach(function(r) { ?>
@@ -77,5 +76,6 @@ var self = this;
 #### Example<?js= examples.length > 1? 's':'' ?>
 <?js= this.partial('examples.tmpl', examples) ?>
 <?js } ?>
+<?js= this.partial('details.tmpl', data) ?>
 ---
 <?js ?>

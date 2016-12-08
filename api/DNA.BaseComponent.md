@@ -18,27 +18,6 @@ Simple Custom Component with some behaviors.
 
 
 
-
-
-
-
-
-
-
-**Source:**
-
-> [dna-core/index.js](dna-core_index.js.md), [line 51](dna-core_index.js.md#line51)
-
-
-
-
-
-
-
-
-
-
-
 #### Example
 
 ```js
@@ -64,6 +43,27 @@ export class MyComponent extends BaseComponent {
   }
 }
 ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**Source:**
+
+> [dna-core/index.js](dna-core_index.js.md), [line 51](dna-core_index.js.md#line51)
 
 
 ---
