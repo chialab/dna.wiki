@@ -18,4 +18,4 @@ Fires when a component DOM attribute changes. This is a very useful callback for
 
 ## Extra callbacks
 
-All DNA implementation are exporting a `BaseComponent` which implements the `PropertiesMixin`. This particular mixin let you to control component properties with type checking, observers, auto update on `attributeChangedCallback` and more. In addition, it also triggers the custom `propertyChangedCallback` when a component property has been updated.
+All DNA implementation are exporting a [`BaseComponent`](DNA.BaseComponent) which implements the [`PropertiesMixin`](DNA.MIXINS.PropertiesMixin). This particular mixin let you to control component properties with type checking, observers, auto update on `attributeChangedCallback` and more. In addition, it also triggers the custom `propertyChangedCallback` when a component property has been updated.
