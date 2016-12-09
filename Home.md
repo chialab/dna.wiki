@@ -19,8 +19,8 @@ Moving away DOM strategies and focusing on the pattern, components can work with
 
 ## How it works
 
-DNA is an abstraction of Web Components and aims to separate the components instances from the DOM, so it can be more flexible in many environments. It also means that is a good practise to not rely on DOM until the component is in a tree.
+DNA is an abstraction of Web Components and aims to separate the components instances from the DOM, so it can be more flexible in many environments. It also means that is a good practice to not rely on DOM until the component is in a tree.
 
-By the way, in order to semplify the usage, DNA core also exports a `BaseComponent` class which can handle properties, attributes, rendering, styling and event delegation with a "declarative-over-imperative" strategy right out of the box.
+By the way, in order to simplify the usage, DNA core also exports a [`BaseComponent`](DNA.BaseComponent) class which can handle properties, attributes, rendering, styling and event delegation with a "declarative-over-imperative" strategy right out of the box.
 
-For more complex DOM operation, the components's `node` property refers to the bound DOM node.
+For more [complex DOM operation](Working-with-DOM), the components's `node` property refers to the bound DOM node.
