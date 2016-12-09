@@ -10,7 +10,8 @@ Fires when the component has been appended to the any DOM tree. At this point, i
 
 ### `disconnectedCallback`
 
-Fires when the component has been detached from a DOM tree. It could mean that it has been moved to a different position (the `connectCallback` will fire again then) or definitly removed. Because of no general `destroyed` callback is provided, it is a good practise to treat this callback for listener remotion or generic cleaning operation.
+Fires when the component has been detached from a DOM tree. It could mean that it has been moved to a different position (the `connectCallback` will fire again then) or definitively
+ removed. Because of no general `destroyed` callback is provided, it is a good practice to treat this callback for listener remotion or generic cleaning operation.
 
 ### `attributeChangedCallback`
 
