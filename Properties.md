@@ -55,6 +55,7 @@ prop([String, Number]) // prop helper param is a constructor or a list of constr
     .default(2) // define a default value for the property
     .attribute('data-prop') // define an attribute to sync (blank: the property name)
     .observe((prop, oldVal, newVal) => {}) // define an observer for the property
+    .dispatch('prop-changed') // define a DOM event to trigger on property changed
     .getter((prop) => prop.value) // define a custom getter
     .setter((val) => val) // define a custom setter
 ```
