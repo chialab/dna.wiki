@@ -4,7 +4,7 @@ But defining class properties as getters and setters can be redundant just witho
 
 With the `prop` helper and `PropertiesMixin`, DNA can set up a strong property system: during the initialization it will search for `properties` member in all the prototype chain (so you can inherit properties from super classes or other mixins) and define instance's getters and setters through the `prop` helper.
 ```js
-import { prop, BaseComponent } from '@dnajs/core';
+import { prop, BaseComponent, define } from '@dnajs/core';
 
 export class MyComponent extend BaseComponent {
     get properties() {
@@ -30,6 +30,8 @@ export class MyComponent extend BaseComponent {
        // something changed
     }
 }
+
+define('my-component', MyComponent);
 
 // ---
 
