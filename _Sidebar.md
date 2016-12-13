@@ -15,7 +15,7 @@
 ## Advanced
 
 * [Working with DOM](working-with-dom)
-* [Using ShadowDOM](using-shadow-dom)
+* [Using ShadowDOM](using-shadowdom)
 * [JSX templates](jsx-templates)
 
 ## Api
