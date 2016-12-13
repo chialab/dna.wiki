@@ -1,4 +1,4 @@
-There are many ways to declare event listeners in a components library. The DNA `EventsMixin` opts for a declarative system in the component definition rather than using a template engine (`template` and `render` are concepts of the `TemplateMixin`).
+There are many ways to declare event listeners in a components library. The [`EventsMixin`](DNA.MIXINS.EventsMixin) opts for a declarative system in the component definition rather than using a template engine (`template` and `render` are concepts of the [`TemplateMixin`](DNA.MIXINS.TemplateMixin)).
 
 Using the `events` getter you can define a set of listeners for the component itself or for its children through event delegation.
 ```js
@@ -37,7 +37,7 @@ All listeners receive as first param the original event, while delegated events 
 
 ## Dispatch custom events
 
-`EventsMixin` provides a `trigger` helper to trigger custom events with custom data as `details` property of the event. It is just a wrapper around `CustomEvent` initialization and `Node.prototype.dispatch` method.
+[`EventsMixin`](DNA.MIXINS.EventsMixin) provides a `trigger` helper to trigger custom events with custom data as `details` property of the event. It is just a wrapper around `CustomEvent` initialization and `Node.prototype.dispatch` method.
 
 ```js
 import { BaseComponent } from '@dnajs/core';
