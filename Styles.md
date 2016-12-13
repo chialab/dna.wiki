@@ -50,3 +50,5 @@ It refers to the component root.
 Adds a state rule, for example `:host([active])` refers to the component with the `active` attribute, or `:host(.state-active)` refers to the component with CSS class `state-active`.
 
 This strategy **does not handle** sub-components tree scoping, so parent component rules **affect** sub-components elements. Where the `all` property is supported, you can use this rule: `* { all: unset }`, otherwise you need to manually reset properties for sub-components elements.
+
+For this reason, a good practice could be to use a BEM-like strategy for CSS rules.
