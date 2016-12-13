@@ -2,7 +2,7 @@ There are many ways to declare event listeners in a components library. The DNA 
 
 Using the `events` getter you can define a set of listeners for the component itself or for its children through event delegation.
 ```js
-import { BaseComponent } from '@dnajs/core';
+import { BaseComponent, define } from '@dnajs/core';
 
 class MyComponent extend BaseComponent {
     get events() {
@@ -27,6 +27,8 @@ class MyComponent extend BaseComponent {
         //
     }
 }
+
+define('my-component', MyComponent);
 ```
 
 The `events` getter returns an Object where keys are event delegation using the syntax `{eventName} {selector}` (when no selector is specified, the event refers to the component itself). Values can be strings (reference to the component prototype) or flying functions.
