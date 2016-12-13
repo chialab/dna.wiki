@@ -1,4 +1,4 @@
-Many components need to be stylized, of course. The best practice is to use a scoped set of CSS rules, but cross-browser native support for ShadowDOM is lacking and polyfills are heavy. `StyleMixin` is a sort of temporary alternative (we hope to remove this mixin once the ShadowDOM support is stable) which adds a scoping CSS class to the component and transpiles ShadowDOM CSS rules.
+Many components need to be stylized, of course. The best practice is to use a scoped set of CSS rules, but cross-browser native support for ShadowDOM is lacking and polyfills are heavy. [`StyleMixin`](DNA.MIXINS.StyleMixin) is a sort of temporary alternative (we hope to remove this mixin once the ShadowDOM support is stable) which adds a scoping CSS class to the component and transpiles ShadowDOM CSS rules.
 
 ```js
 import { BaseComponent, DOM, define } from '@dnajs/core';
@@ -51,4 +51,4 @@ Adds a state rule, for example `:host([active])` refers to the component with th
 
 This strategy **does not handle** sub-components tree scoping, so parent component rules **affect** sub-components elements. Where the `all` property is supported, you can use this rule: `* { all: unset }`, otherwise you need to manually reset properties for sub-components elements.
 
-For this reason, a good practice could be to use a BEM-like strategy for CSS rules.
+For this reason, a good practice could be to use a [BEM](http://getbem.com/introduction/)-like strategy for CSS rules.
