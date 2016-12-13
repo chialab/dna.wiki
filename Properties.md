@@ -2,7 +2,7 @@ Properties are source of truth for component state. They differ from DOM `attrib
 
 But defining class properties as getters and setters can be redundant just without implementing validation and observers, that are two primary features for building great components.
 
-With the `prop` helper and `PropertiesMixin`, DNA can set up a strong property system: during the initialization it will search for `properties` member in all the prototype chain (so you can inherit properties from super classes or other mixins) and define instance's getters and setters through the `prop` helper.
+With the [`prop`](DNA#static-propctrs--property) helper and [`PropertiesMixin`](DNA.MIXINS.PropertiesMixin), DNA can set up a strong property system: during the initialization it will search for `properties` member in all the prototype chain (so you can inherit properties from super classes or other mixins) and define instance's getters and setters through the [`prop`](DNA#static-propctrs--property) helper.
 ```js
 import { prop, BaseComponent, define } from '@dnajs/core';
 
@@ -44,11 +44,11 @@ console.log(elem.fullname);
 
 ### `propertyChangedCallback`
 
-`PropertiesMixin` extends the list of native callbacks with the `propertyChangedCallback`, similar to the `attributeChangedCallback`. It is a sort of "component state updated", in fact the `TemplateMixin` use this callback to trigger a re-render.
+[`PropertiesMixin`](DNA.MIXINS.PropertiesMixin) extends the list of native callbacks with the `propertyChangedCallback`, similar to the `attributeChangedCallback`. It is a sort of "component state updated", in fact the [`TemplateMixin`](DNA.MIXINS.TemplateMixin) use this callback to trigger a re-render.
 
 ## Property definition
 
-The `prop` helper instantiate a private Property class with some methods for definition. All methods return the instance, so a definition chain can be built.
+The [`prop`](DNA#static-propctrs--property) helper instantiate a private Property class with some methods for definition. All methods return the instance, so a definition chain can be built.
 
 ```js
 prop([String, Number]) // prop helper param is a constructor or a list of constructor for value validation
