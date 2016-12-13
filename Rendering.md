@@ -1,4 +1,4 @@
-Templates are a vital feature for components, but they are complex too. DNA does not include any template engine (btw, ES2015 String Literals can be a good native choice) but provides a rendering pattern through the `TemplateMixin`: a `template` getter defines the component template, while the `render` method sets the strategy for rendering in a DOM tree.
+Templates are a vital feature for components, but they are complex too. DNA does not include any template engine (btw, ES2015 String Literals can be a good native choice) but provides a rendering pattern through the [`TemplateMixin`](DNA.MIXINS.TemplateMixin): a `template` getter defines the component template, while the `render` method sets the strategy for rendering in a DOM tree.
 
 ```js
 import { BaseComponent, DOM, define } from '@dnajs/core';
@@ -37,7 +37,7 @@ will render as:
 </my-component>
 ```
 
-By default, `TemplateMixin` observes for state changes with the `PropertiesMixin`'s `propertyChangedCallback` to trigger re-rendering.
+By default, [`TemplateMixin`](DNA.MIXINS.TemplateMixin) observes for state changes with the [`PropertiesMixin`](DNA.MIXINS.PropertiesMixin)'s `propertyChangedCallback` to trigger re-rendering.
 
 The `render` method handles different `template` return values:
 * `Function`: bind and call the function using component as context.
