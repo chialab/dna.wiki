@@ -1,4 +1,4 @@
-## [DNA](DNA.md)[.MIXINS](DNA.MIXINS.md).StyleMixin
+## [DNA](DNA)[.MIXINS](DNA.MIXINS).StyleMixin
 Simple Custom Component with css style handling using the `css` property.
     
 
@@ -77,7 +77,7 @@ Inherit all css properties.
 
 **Source:**
 
-> [dna-core/src/mixins/style-component.js](dna-core_src_mixins_style-component.js.md), [line 111](dna-core_src_mixins_style-component.js.md#line111)
+> [src/mixins/style-component.js](src_mixins_style-component.js), [line 111](src_mixins_style-component.js#line111)
 
 ---
 
@@ -119,7 +119,7 @@ Create or update a style element for a component.
 
 **Source:**
 
-> [dna-core/src/mixins/style-component.js](dna-core_src_mixins_style-component.js.md), [line 124](dna-core_src_mixins_style-component.js.md#line124)
+> [src/mixins/style-component.js](src_mixins_style-component.js), [line 124](src_mixins_style-component.js#line124)
 
 ---
 
@@ -129,4 +129,4 @@ Create or update a style element for a component.
 
 **Source:**
 
-> [dna-core/src/mixins/style-component.js](dna-core_src_mixins_style-component.js.md), [line 83](dna-core_src_mixins_style-component.js.md#line83)
+> [src/mixins/style-component.js](src_mixins_style-component.js), [line 83](src_mixins_style-component.js#line83)

@@ -1,4 +1,4 @@
-## [DNA](DNA.md)[.MIXINS](DNA.MIXINS.md).ComponentMixin
+## [DNA](DNA)[.MIXINS](DNA.MIXINS).ComponentMixin
 The base custom component mixins. Just add life cycles callback and `is` getter.
     
 
@@ -51,7 +51,7 @@ The base custom component mixins. Just add life cycles callback and `is` getter.
 
 **Source:**
 
-> [dna-core/src/mixins/component.js](dna-core_src_mixins_component.js.md), [line 17](dna-core_src_mixins_component.js.md#line17)
+> [src/mixins/component.js](src_mixins_component.js), [line 17](src_mixins_component.js#line17)
 
 
 ### Methods
@@ -93,7 +93,7 @@ Fires on component creation.
 
 **Source:**
 
-> [dna-core/src/mixins/component.js](dna-core_src_mixins_component.js.md), [line 31](dna-core_src_mixins_component.js.md#line31)
+> [src/mixins/component.js](src_mixins_component.js), [line 31](src_mixins_component.js#line31)
 
 ---
 
@@ -135,7 +135,7 @@ Fires when an instance was inserted into the document.
 
 **Source:**
 
-> [dna-core/src/mixins/component.js](dna-core_src_mixins_component.js.md), [line 41](dna-core_src_mixins_component.js.md#line41)
+> [src/mixins/component.js](src_mixins_component.js), [line 41](src_mixins_component.js#line41)
 
 ---
 
@@ -177,7 +177,7 @@ Fires when an instance was detached from the document.
 
 **Source:**
 
-> [dna-core/src/mixins/component.js](dna-core_src_mixins_component.js.md), [line 51](dna-core_src_mixins_component.js.md#line51)
+> [src/mixins/component.js](src_mixins_component.js), [line 51](src_mixins_component.js#line51)
 
 ---
 
@@ -228,7 +228,7 @@ Fires when an attribute was added, removed, or updated.
 
 **Source:**
 
-> [dna-core/src/mixins/component.js](dna-core_src_mixins_component.js.md), [line 60](dna-core_src_mixins_component.js.md#line60)
+> [src/mixins/component.js](src_mixins_component.js), [line 60](src_mixins_component.js#line60)
 
 ---
 
@@ -238,4 +238,4 @@ Fires when an attribute was added, removed, or updated.
 
 **Source:**
 
-> [dna-core/src/mixins/component.js](dna-core_src_mixins_component.js.md), [line 4](dna-core_src_mixins_component.js.md#line4)
+> [src/mixins/component.js](src_mixins_component.js), [line 4](src_mixins_component.js#line4)

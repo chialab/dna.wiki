@@ -1,4 +1,4 @@
-## [DNA](DNA.md)[.MIXINS](DNA.MIXINS.md).TemplateMixin
+## [DNA](DNA)[.MIXINS](DNA.MIXINS).TemplateMixin
 Simple Custom Component with template handling using the `template` property.
     
 
@@ -78,7 +78,7 @@ Render the component when connected.
 
 **Source:**
 
-> [dna-core/src/mixins/template-component.js](dna-core_src_mixins_template-component.js.md), [line 35](dna-core_src_mixins_template-component.js.md#line35)
+> [src/mixins/template-component.js](src_mixins_template-component.js), [line 35](src_mixins_template-component.js#line35)
 
 ---
 
@@ -120,7 +120,7 @@ Trigger rerender on property changes.
 
 **Source:**
 
-> [dna-core/src/mixins/template-component.js](dna-core_src_mixins_template-component.js.md), [line 47](dna-core_src_mixins_template-component.js.md#line47)
+> [src/mixins/template-component.js](src_mixins_template-component.js), [line 47](src_mixins_template-component.js#line47)
 
 ---
 
@@ -177,7 +177,7 @@ Will throw if the template type is not supported.
 
 **Source:**
 
-> [dna-core/src/mixins/template-component.js](dna-core_src_mixins_template-component.js.md), [line 59](dna-core_src_mixins_template-component.js.md#line59)
+> [src/mixins/template-component.js](src_mixins_template-component.js), [line 59](src_mixins_template-component.js#line59)
 
 ---
 
@@ -187,4 +187,4 @@ Will throw if the template type is not supported.
 
 **Source:**
 
-> [dna-core/src/mixins/template-component.js](dna-core_src_mixins_template-component.js.md), [line 3](dna-core_src_mixins_template-component.js.md#line3)
+> [src/mixins/template-component.js](src_mixins_template-component.js), [line 3](src_mixins_template-component.js#line3)

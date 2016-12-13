@@ -1,4 +1,4 @@
-## [DNA](DNA.md)[.MIXINS](DNA.MIXINS.md).EventsMixin
+## [DNA](DNA)[.MIXINS](DNA.MIXINS).EventsMixin
 Simple Custom Component with events delegation,
 It also implement a `dispatchEvent` wrapper named `trigger`.
     
@@ -84,7 +84,7 @@ Attach and delegate events to the component.
 
 **Source:**
 
-> [dna-core/src/mixins/events-component.js](dna-core_src_mixins_events-component.js.md), [line 97](dna-core_src_mixins_events-component.js.md#line97)
+> [src/mixins/events-component.js](src_mixins_events-component.js), [line 97](src_mixins_events-component.js#line97)
 
 ---
 
@@ -126,7 +126,7 @@ Detach and undelegate events from the component.
 
 **Source:**
 
-> [dna-core/src/mixins/events-component.js](dna-core_src_mixins_events-component.js.md), [line 112](dna-core_src_mixins_events-component.js.md#line112)
+> [src/mixins/events-component.js](src_mixins_events-component.js), [line 112](src_mixins_events-component.js#line112)
 
 ---
 
@@ -177,7 +177,7 @@ Delegate events to the component descendents.
 
 **Source:**
 
-> [dna-core/src/mixins/events-component.js](dna-core_src_mixins_events-component.js.md), [line 126](dna-core_src_mixins_events-component.js.md#line126)
+> [src/mixins/events-component.js](src_mixins_events-component.js), [line 126](src_mixins_events-component.js#line126)
 
 ---
 
@@ -234,7 +234,7 @@ True if event propagation has not be stopped.
 
 **Source:**
 
-> [dna-core/src/mixins/events-component.js](dna-core_src_mixins_events-component.js.md), [line 140](dna-core_src_mixins_events-component.js.md#line140)
+> [src/mixins/events-component.js](src_mixins_events-component.js), [line 140](src_mixins_events-component.js#line140)
 
 ---
 
@@ -244,4 +244,4 @@ True if event propagation has not be stopped.
 
 **Source:**
 
-> [dna-core/src/mixins/events-component.js](dna-core_src_mixins_events-component.js.md), [line 46](dna-core_src_mixins_events-component.js.md#line46)
+> [src/mixins/events-component.js](src_mixins_events-component.js), [line 46](src_mixins_events-component.js#line46)

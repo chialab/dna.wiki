@@ -24,7 +24,7 @@ function anchor2MD(a) {
     var link = a.match(/href="([^"]*)"/);
     if (link) {
         var text = a.replace(/<[^>]*>/g, '').replace(/\.*$/, '');
-        link = link[1].replace(/\.html($|#)/, '.md$1')
+        link = link[1].replace(/\.html($|#)/, '$1')
         return '[' + text + '](' + link + ')';
     }
     return a;

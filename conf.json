@@ -1,6 +1,6 @@
 {
   "source": {
-    "include": "src/packages",
+    "include": "src/packages/dna-core",
     "excludePattern": "test\/"
   },
   "opts": {

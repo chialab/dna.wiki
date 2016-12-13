@@ -1,4 +1,4 @@
-## [DNA](DNA.md).BaseComponent
+## [DNA](DNA).BaseComponent
 
 
 #### new BaseComponent()
@@ -63,7 +63,7 @@ export class MyComponent extends BaseComponent {
 
 **Source:**
 
-> [dna-core/index.js](dna-core_index.js.md), [line 51](dna-core_index.js.md#line51)
+> [index.js](index.js), [line 51](index.js#line51)
 
 ---
 
@@ -76,4 +76,4 @@ export class MyComponent extends BaseComponent {
 
 **Source:**
 
-> [dna-core/index.js](dna-core_index.js.md), [line 51](dna-core_index.js.md#line51)
+> [index.js](index.js), [line 51](index.js#line51)

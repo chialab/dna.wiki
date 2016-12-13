@@ -1,4 +1,4 @@
-## [DNA](DNA.md).notifications
+## [DNA](DNA).notifications
 Notifications handler for DNA components.
     
 
@@ -47,7 +47,7 @@ A list of callbacks for component creation.
 
 **Source:**
 
-> [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 14](dna-core_src_lib_notifications.js.md#line14)
+> [src/lib/notifications.js](src_lib_notifications.js), [line 14](src_lib_notifications.js#line14)
 
 
 
@@ -79,7 +79,7 @@ A list of callbacks for component connection.
 
 **Source:**
 
-> [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 20](dna-core_src_lib_notifications.js.md#line20)
+> [src/lib/notifications.js](src_lib_notifications.js), [line 20](src_lib_notifications.js#line20)
 
 
 
@@ -111,7 +111,7 @@ A list of callbacks for component disconnection.
 
 **Source:**
 
-> [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 26](dna-core_src_lib_notifications.js.md#line26)
+> [src/lib/notifications.js](src_lib_notifications.js), [line 26](src_lib_notifications.js#line26)
 
 
 
@@ -143,7 +143,7 @@ A list of callbacks for component update.
 
 **Source:**
 
-> [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 32](dna-core_src_lib_notifications.js.md#line32)
+> [src/lib/notifications.js](src_lib_notifications.js), [line 32](src_lib_notifications.js#line32)
 
 
 ### Methods
@@ -193,7 +193,7 @@ Attach a callback for a notifications.
 
 **Source:**
 
-> [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 33](dna-core_src_lib_notifications.js.md#line33)
+> [src/lib/notifications.js](src_lib_notifications.js), [line 33](src_lib_notifications.js#line33)
 
 ---
 
@@ -243,7 +243,7 @@ Remove a callback for a notifications.
 
 **Source:**
 
-> [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 46](dna-core_src_lib_notifications.js.md#line46)
+> [src/lib/notifications.js](src_lib_notifications.js), [line 46](src_lib_notifications.js#line46)
 
 ---
 
@@ -294,7 +294,7 @@ Trigger a list of callbacks.
 
 **Source:**
 
-> [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 62](dna-core_src_lib_notifications.js.md#line62)
+> [src/lib/notifications.js](src_lib_notifications.js), [line 62](src_lib_notifications.js#line62)
 
 ---
 
@@ -304,4 +304,4 @@ Trigger a list of callbacks.
 
 **Source:**
 
-> [dna-core/src/lib/notifications.js](dna-core_src_lib_notifications.js.md), [line 3](dna-core_src_lib_notifications.js.md#line3)
+> [src/lib/notifications.js](src_lib_notifications.js), [line 3](src_lib_notifications.js#line3)

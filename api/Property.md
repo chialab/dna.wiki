@@ -35,7 +35,7 @@ Type checking, validation, callbacks, events and attribute syncing.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 8](dna-core_src_lib_property.js.md#line8)
+> [src/lib/property.js](src_lib_property.js), [line 8](src_lib_property.js#line8)
 
 ---
 
@@ -46,7 +46,7 @@ Type checking, validation, callbacks, events and attribute syncing.
 
 
 
-#### observe(callback) *&rarr; {[Property](Property.md)}*
+#### observe(callback) *&rarr; {[Property](Property)}*
 
 
 
@@ -93,14 +93,14 @@ The property instance for chaining.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 46](dna-core_src_lib_property.js.md#line46)
+> [src/lib/property.js](src_lib_property.js), [line 46](src_lib_property.js#line46)
 
 ---
 
 
 
 
-#### unobserve(callback) *&rarr; {[Property](Property.md)}*
+#### unobserve(callback) *&rarr; {[Property](Property)}*
 
 
 
@@ -147,7 +147,7 @@ The property instance for chaining.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 57](dna-core_src_lib_property.js.md#line57)
+> [src/lib/property.js](src_lib_property.js), [line 57](src_lib_property.js#line57)
 
 ---
 
@@ -201,14 +201,14 @@ Check if a property accepts a given type as value.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 85](dna-core_src_lib_property.js.md#line85)
+> [src/lib/property.js](src_lib_property.js), [line 85](src_lib_property.js#line85)
 
 ---
 
 
 
 
-#### named(name) *&rarr; {[Property](Property.md)}*
+#### named(name) *&rarr; {[Property](Property)}*
 
 
 
@@ -257,14 +257,14 @@ The property instance for chaining.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 95](dna-core_src_lib_property.js.md#line95)
+> [src/lib/property.js](src_lib_property.js), [line 95](src_lib_property.js#line95)
 
 ---
 
 
 
 
-#### default(initValue) *&rarr; {[Property](Property.md)}*
+#### default(initValue) *&rarr; {[Property](Property)}*
 
 
 
@@ -311,14 +311,14 @@ The property instance for chaining.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 107](dna-core_src_lib_property.js.md#line107)
+> [src/lib/property.js](src_lib_property.js), [line 107](src_lib_property.js#line107)
 
 ---
 
 
 
 
-#### attribute(attrName) *&rarr; {[Property](Property.md)}*
+#### attribute(attrName) *&rarr; {[Property](Property)}*
 
 
 
@@ -366,14 +366,14 @@ The property instance for chaining.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 119](dna-core_src_lib_property.js.md#line119)
+> [src/lib/property.js](src_lib_property.js), [line 119](src_lib_property.js#line119)
 
 ---
 
 
 
 
-#### dispatch(evName) *&rarr; {[Property](Property.md)}*
+#### dispatch(evName) *&rarr; {[Property](Property)}*
 
 
 
@@ -420,14 +420,14 @@ The property instance for chaining.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 134](dna-core_src_lib_property.js.md#line134)
+> [src/lib/property.js](src_lib_property.js), [line 134](src_lib_property.js#line134)
 
 ---
 
 
 
 
-#### getter(callback) *&rarr; {[Property](Property.md)}*
+#### getter(callback) *&rarr; {[Property](Property)}*
 
 
 
@@ -475,14 +475,14 @@ The property instance for chaining.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 144](dna-core_src_lib_property.js.md#line144)
+> [src/lib/property.js](src_lib_property.js), [line 144](src_lib_property.js#line144)
 
 ---
 
 
 
 
-#### setter(callback) *&rarr; {[Property](Property.md)}*
+#### setter(callback) *&rarr; {[Property](Property)}*
 
 
 
@@ -531,14 +531,14 @@ The property instance for chaining.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 157](dna-core_src_lib_property.js.md#line157)
+> [src/lib/property.js](src_lib_property.js), [line 157](src_lib_property.js#line157)
 
 ---
 
 
 
 
-#### validate(callback) *&rarr; {[Property](Property.md)}*
+#### validate(callback) *&rarr; {[Property](Property)}*
 
 
 
@@ -587,7 +587,7 @@ The property instance for chaining.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 170](dna-core_src_lib_property.js.md#line170)
+> [src/lib/property.js](src_lib_property.js), [line 170](src_lib_property.js#line170)
 
 ---
 
@@ -637,7 +637,7 @@ Set the default value if provided.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 203](dna-core_src_lib_property.js.md#line203)
+> [src/lib/property.js](src_lib_property.js), [line 203](src_lib_property.js#line203)
 
 ---
 
@@ -647,12 +647,12 @@ Set the default value if provided.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 8](dna-core_src_lib_property.js.md#line8)
+> [src/lib/property.js](src_lib_property.js), [line 8](src_lib_property.js#line8)
 
 ## Property
 
 
-#### new Property(A) *&rarr; {[Property](Property.md)}*
+#### new Property(A) *&rarr; {[Property](Property)}*
 
 
 
@@ -699,7 +699,7 @@ Create a Property instance.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 14](dna-core_src_lib_property.js.md#line14)
+> [src/lib/property.js](src_lib_property.js), [line 14](src_lib_property.js#line14)
 
 ---
 
@@ -710,7 +710,7 @@ Create a Property instance.
 
 
 
-#### observe(callback) *&rarr; {[Property](Property.md)}*
+#### observe(callback) *&rarr; {[Property](Property)}*
 
 
 
@@ -757,14 +757,14 @@ The property instance for chaining.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 46](dna-core_src_lib_property.js.md#line46)
+> [src/lib/property.js](src_lib_property.js), [line 46](src_lib_property.js#line46)
 
 ---
 
 
 
 
-#### unobserve(callback) *&rarr; {[Property](Property.md)}*
+#### unobserve(callback) *&rarr; {[Property](Property)}*
 
 
 
@@ -811,7 +811,7 @@ The property instance for chaining.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 57](dna-core_src_lib_property.js.md#line57)
+> [src/lib/property.js](src_lib_property.js), [line 57](src_lib_property.js#line57)
 
 ---
 
@@ -865,14 +865,14 @@ Check if a property accepts a given type as value.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 85](dna-core_src_lib_property.js.md#line85)
+> [src/lib/property.js](src_lib_property.js), [line 85](src_lib_property.js#line85)
 
 ---
 
 
 
 
-#### named(name) *&rarr; {[Property](Property.md)}*
+#### named(name) *&rarr; {[Property](Property)}*
 
 
 
@@ -921,14 +921,14 @@ The property instance for chaining.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 95](dna-core_src_lib_property.js.md#line95)
+> [src/lib/property.js](src_lib_property.js), [line 95](src_lib_property.js#line95)
 
 ---
 
 
 
 
-#### default(initValue) *&rarr; {[Property](Property.md)}*
+#### default(initValue) *&rarr; {[Property](Property)}*
 
 
 
@@ -975,14 +975,14 @@ The property instance for chaining.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 107](dna-core_src_lib_property.js.md#line107)
+> [src/lib/property.js](src_lib_property.js), [line 107](src_lib_property.js#line107)
 
 ---
 
 
 
 
-#### attribute(attrName) *&rarr; {[Property](Property.md)}*
+#### attribute(attrName) *&rarr; {[Property](Property)}*
 
 
 
@@ -1030,14 +1030,14 @@ The property instance for chaining.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 119](dna-core_src_lib_property.js.md#line119)
+> [src/lib/property.js](src_lib_property.js), [line 119](src_lib_property.js#line119)
 
 ---
 
 
 
 
-#### dispatch(evName) *&rarr; {[Property](Property.md)}*
+#### dispatch(evName) *&rarr; {[Property](Property)}*
 
 
 
@@ -1084,14 +1084,14 @@ The property instance for chaining.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 134](dna-core_src_lib_property.js.md#line134)
+> [src/lib/property.js](src_lib_property.js), [line 134](src_lib_property.js#line134)
 
 ---
 
 
 
 
-#### getter(callback) *&rarr; {[Property](Property.md)}*
+#### getter(callback) *&rarr; {[Property](Property)}*
 
 
 
@@ -1139,14 +1139,14 @@ The property instance for chaining.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 144](dna-core_src_lib_property.js.md#line144)
+> [src/lib/property.js](src_lib_property.js), [line 144](src_lib_property.js#line144)
 
 ---
 
 
 
 
-#### setter(callback) *&rarr; {[Property](Property.md)}*
+#### setter(callback) *&rarr; {[Property](Property)}*
 
 
 
@@ -1195,14 +1195,14 @@ The property instance for chaining.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 157](dna-core_src_lib_property.js.md#line157)
+> [src/lib/property.js](src_lib_property.js), [line 157](src_lib_property.js#line157)
 
 ---
 
 
 
 
-#### validate(callback) *&rarr; {[Property](Property.md)}*
+#### validate(callback) *&rarr; {[Property](Property)}*
 
 
 
@@ -1251,7 +1251,7 @@ The property instance for chaining.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 170](dna-core_src_lib_property.js.md#line170)
+> [src/lib/property.js](src_lib_property.js), [line 170](src_lib_property.js#line170)
 
 ---
 
@@ -1301,7 +1301,7 @@ Set the default value if provided.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 203](dna-core_src_lib_property.js.md#line203)
+> [src/lib/property.js](src_lib_property.js), [line 203](src_lib_property.js#line203)
 
 ---
 
@@ -1311,4 +1311,4 @@ Set the default value if provided.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 14](dna-core_src_lib_property.js.md#line14)
+> [src/lib/property.js](src_lib_property.js), [line 14](src_lib_property.js#line14)

@@ -1,4 +1,4 @@
-## [DNA](DNA.md).DOM
+## [DNA](DNA).DOM
 A set of DOM helpers for callbacks trigger when Custom Elements
 are not supported by the browser.
     
@@ -69,7 +69,7 @@ The node for the component instance.
 
 **Source:**
 
-> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 5](dna-core_src_lib_dom.js.md#line5)
+> [src/lib/dom.js](src_lib_dom.js), [line 5](src_lib_dom.js#line5)
 
 ---
 
@@ -123,7 +123,7 @@ The component for the node instance.
 
 **Source:**
 
-> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 16](dna-core_src_lib_dom.js.md#line16)
+> [src/lib/dom.js](src_lib_dom.js), [line 16](src_lib_dom.js#line16)
 
 ---
 
@@ -177,7 +177,7 @@ The callback has been triggered.
 
 **Source:**
 
-> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 51](dna-core_src_lib_dom.js.md#line51)
+> [src/lib/dom.js](src_lib_dom.js), [line 51](src_lib_dom.js#line51)
 
 ---
 
@@ -231,7 +231,7 @@ The callback has been triggered.
 
 **Source:**
 
-> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 67](dna-core_src_lib_dom.js.md#line67)
+> [src/lib/dom.js](src_lib_dom.js), [line 67](src_lib_dom.js#line67)
 
 ---
 
@@ -285,7 +285,7 @@ The callback has been triggered.
 
 **Source:**
 
-> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 83](dna-core_src_lib_dom.js.md#line83)
+> [src/lib/dom.js](src_lib_dom.js), [line 83](src_lib_dom.js#line83)
 
 ---
 
@@ -339,7 +339,7 @@ The component instance.
 
 **Source:**
 
-> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 102](dna-core_src_lib_dom.js.md#line102)
+> [src/lib/dom.js](src_lib_dom.js), [line 102](src_lib_dom.js#line102)
 
 ---
 
@@ -396,7 +396,7 @@ The node has been appended.
 
 **Source:**
 
-> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 119](dna-core_src_lib_dom.js.md#line119)
+> [src/lib/dom.js](src_lib_dom.js), [line 119](src_lib_dom.js#line119)
 
 ---
 
@@ -451,7 +451,7 @@ The node has been removed.
 
 **Source:**
 
-> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 143](dna-core_src_lib_dom.js.md#line143)
+> [src/lib/dom.js](src_lib_dom.js), [line 143](src_lib_dom.js#line143)
 
 ---
 
@@ -509,7 +509,7 @@ The node has been appended.
 
 **Source:**
 
-> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 159](dna-core_src_lib_dom.js.md#line159)
+> [src/lib/dom.js](src_lib_dom.js), [line 159](src_lib_dom.js#line159)
 
 ---
 
@@ -568,7 +568,7 @@ The node has been appended.
 
 **Source:**
 
-> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 184](dna-core_src_lib_dom.js.md#line184)
+> [src/lib/dom.js](src_lib_dom.js), [line 184](src_lib_dom.js#line184)
 
 ---
 
@@ -624,7 +624,7 @@ The node has been updated.
 
 **Source:**
 
-> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 208](dna-core_src_lib_dom.js.md#line208)
+> [src/lib/dom.js](src_lib_dom.js), [line 208](src_lib_dom.js#line208)
 
 ---
 
@@ -679,62 +679,7 @@ The node has been updated.
 
 **Source:**
 
-> [dna-core/src/lib/dom.js](dna-core_src_lib_dom.js.md), [line 225](dna-core_src_lib_dom.js.md#line225)
-
----
-
-
-
-
-#### *(static)* bind(node, Ctr) *&rarr; {Boolean}*
-
-
-
-Attach a component prototype to an already instantiated HTMLElement.
-
-
-
-
-
-**Parameters:**
-
-| Name |Type | Description |
-|---|---|---|
-|`node` |*`HTMLElement`* |The node to update.|
-|`Ctr` |*`function`* |The component class to use (leave empty for auto detect).|
-
-
-
-
-
-
-
-
-**Returns**:
-
-
-**Type**: *`Boolean`*
-The prototype has been attached.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Source:**
-
-> [dna-custom-elements-v0/src/lib/bind.js](dna-custom-elements-v0_src_lib_bind.js.md), [line 4](dna-custom-elements-v0_src_lib_bind.js.md#line4)
+> [src/lib/dom.js](src_lib_dom.js), [line 225](src_lib_dom.js#line225)
 
 ---
 
@@ -744,4 +689,4 @@ The prototype has been attached.
 
 **Source:**
 
-> [dna-core/src/core.js](dna-core_src_core.js.md), [line 8](dna-core_src_core.js.md#line8)
+> [src/core.js](src_core.js), [line 8](src_core.js#line8)

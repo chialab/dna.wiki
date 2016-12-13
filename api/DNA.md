@@ -15,18 +15,18 @@
 
 ### Classes
 
-**[BaseComponent](DNA.BaseComponent.md)**
+**[BaseComponent](DNA.BaseComponent)**
 
 
 ### Members
 
-**[DOM](DNA.DOM.md)**
+**[DOM](DNA.DOM)**
 
-**[MIXINS](DNA.MIXINS.md)**
+**[MIXINS](DNA.MIXINS)**
 
-**[notifications](DNA.notifications.md)**
+**[notifications](DNA.notifications)**
 
-**[registry](DNA.registry.md)**
+**[registry](DNA.registry)**
 
 
 ### Methods
@@ -77,7 +77,7 @@ Register a new component.
 
 **Source:**
 
-> [dna-core/index.js](dna-core_index.js.md), [line 18](dna-core_index.js.md#line18)
+> [index.js](index.js), [line 18](index.js#line18)
 
 ---
 
@@ -133,7 +133,7 @@ The new component instance.
 
 **Source:**
 
-> [dna-core/index.js](dna-core_index.js.md), [line 31](dna-core_index.js.md#line31)
+> [index.js](index.js), [line 31](index.js#line31)
 
 ---
 
@@ -222,14 +222,14 @@ export class MixedClass extends mix(MySuperClass).with(Mixin) {
 
 **Source:**
 
-> [dna-core/src/lib/mixins.js](dna-core_src_lib_mixins.js.md), [line 3](dna-core_src_lib_mixins.js.md#line3)
+> [src/lib/mixins.js](src_lib_mixins.js), [line 3](src_lib_mixins.js#line3)
 
 ---
 
 
 
 
-#### *(static)* .prop(ctrs) *&rarr; {[Property](Property.md)}*
+#### *(static)* .prop(ctrs) *&rarr; {[Property](Property)}*
 
 
 
@@ -285,7 +285,7 @@ The new property.
 
 **Source:**
 
-> [dna-core/src/lib/property.js](dna-core_src_lib_property.js.md), [line 216](dna-core_src_lib_property.js.md#line216)
+> [src/lib/property.js](src_lib_property.js), [line 216](src_lib_property.js#line216)
 
 ---
 
@@ -295,4 +295,4 @@ The new property.
 
 **Source:**
 
-> [dna-core/index.js](dna-core_index.js.md), [line 12](dna-core_index.js.md#line12)
+> [index.js](index.js), [line 12](index.js#line12)

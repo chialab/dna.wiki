@@ -1,4 +1,4 @@
-## [DNA](DNA.md).MIXINS
+## [DNA](DNA).MIXINS
 A set of core mixins.
     
 
@@ -16,15 +16,15 @@ A set of core mixins.
 
 ### Mixins
 
-**[ComponentMixin](DNA.MIXINS.ComponentMixin.md)**
+**[ComponentMixin](DNA.MIXINS.ComponentMixin)**
 
-**[EventsMixin](DNA.MIXINS.EventsMixin.md)**
+**[EventsMixin](DNA.MIXINS.EventsMixin)**
 
-**[PropertiesMixin](DNA.MIXINS.PropertiesMixin.md)**
+**[PropertiesMixin](DNA.MIXINS.PropertiesMixin)**
 
-**[StyleMixin](DNA.MIXINS.StyleMixin.md)**
+**[StyleMixin](DNA.MIXINS.StyleMixin)**
 
-**[TemplateMixin](DNA.MIXINS.TemplateMixin.md)**
+**[TemplateMixin](DNA.MIXINS.TemplateMixin)**
 
 
 
@@ -34,4 +34,4 @@ A set of core mixins.
 
 **Source:**
 
-> [dna-core/src/core.js](dna-core_src_core.js.md), [line 17](dna-core_src_core.js.md#line17)
+> [src/core.js](src_core.js), [line 17](src_core.js#line17)

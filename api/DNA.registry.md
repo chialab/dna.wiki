@@ -1,4 +1,4 @@
-## [DNA](DNA.md).registry
+## [DNA](DNA).registry
 A custom components registry.
 It replicates the [CustomElementRegistry interface](https://www.w3.org/TR/custom-elements/#custom-elements-api).
     
@@ -66,7 +66,7 @@ Register a new component.
 
 **Source:**
 
-> [dna-core/src/lib/registry.js](dna-core_src_lib_registry.js.md), [line 28](dna-core_src_lib_registry.js.md#line28)
+> [src/lib/registry.js](src_lib_registry.js), [line 28](src_lib_registry.js#line28)
 
 ---
 
@@ -121,7 +121,7 @@ The component constructor or a component descriptor.
 
 **Source:**
 
-> [dna-core/src/lib/registry.js](dna-core_src_lib_registry.js.md), [line 47](dna-core_src_lib_registry.js.md#line47)
+> [src/lib/registry.js](src_lib_registry.js), [line 47](src_lib_registry.js#line47)
 
 ---
 
@@ -131,4 +131,4 @@ The component constructor or a component descriptor.
 
 **Source:**
 
-> [dna-core/src/lib/registry.js](dna-core_src_lib_registry.js.md), [line 4](dna-core_src_lib_registry.js.md#line4)
+> [src/lib/registry.js](src_lib_registry.js), [line 4](src_lib_registry.js#line4)
