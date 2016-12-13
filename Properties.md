@@ -23,7 +23,42 @@ export class MyComponent extend BaseComponent {
     }
 
     onRoleChanged() {
-        //
+        // role changed
+    }
+
+    propertyChangedCallback(name, oldVal, newVal) {
+       // something changed
     }
 }
+
+// ---
+
+let elem = new MyComponent();
+elem.firstName = 'Alan';
+elem.lastName = 'Turing';
+console.log(elem.fullname);
+// --> "Alan Turing"
 ```
+
+### `propertyChangedCallback`
+
+`PropertiesMixin` extends the list of native callbacks with the `propertyChangedCallback`, similar to the `attributeChangedCallback`. It is a sort of "component state updated", in fact the `TemplateMixin` use this callback to trigger a re-render.
+
+## Property definition
+
+The `prop` helper instantiate a private Property class with some methods for definition. All methods return the instance, so a definition chain can be built.
+
+```js
+prop([String, Number]) // prop helper param is a constructor or a list of constructor for value validation
+    .named('prop') // define the property name
+    .validate((val) => val}) // define a custom validation property
+    .default(2) // define a default value for the property
+    .attribute('data-prop') // define an attribute to sync (blank: the property name)
+    .observe((prop, oldVal, newVal) => {}) // define an observer for the property
+    .getter((prop) => prop.value) // define a custom getter
+    .setter((val) => val) // define a custom setter
+```
+
+On creation, DNA auto set the property name using the relative key in the `properties` getter.
+
+Also note that the `attribute` configuration is automatically invoked when the property name is in the `static observedAttributes` list.
