@@ -11,7 +11,6 @@
 * [Rendering](rendering)
 * [Events](events)
 * [Styles](styles)
-* [Plugins](plugins)
 
 ## Advanced
 
