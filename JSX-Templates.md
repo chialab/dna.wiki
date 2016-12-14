@@ -13,17 +13,16 @@ The DNA IncrementalDOM package exports a wrapper around IDOM api that can be use
 
 You need to install the [babel-plugin-transform-react-jsx](https://www.npmjs.com/package/babel-plugin-transform-react-jsx) plugin:
 ```sh
-npm install babel-plugin-transform-react-jsx --save-dev
+npm install babel-core babel-preset-es2015 babel-plugin-transform-react-jsx --save-dev
 ```
 and configure your `.babelrc` in something like this:
 ```js
-...
-"plugins": [
-    ...,
-    ["transform-react-jsx", { "pragma": "IDOM.h" }],
-    ...,
-],
-...
+{
+    "presets": ["es2015"],
+    "plugins": [
+        ["transform-react-jsx", { "pragma": "IDOM.h" }],
+    ],
+}
 ```
 
 `IDOM` is the IncrementalDOM wrapper exported by DNA, while its `h` method takes care of handle custom elements. Now you can define your component using JSX:
