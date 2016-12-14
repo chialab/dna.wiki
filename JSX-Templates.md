@@ -1,0 +1,40 @@
+JSX is an addon of standard JavaScript with XML syntax support. It was developed by Facebook for its components library React as a sort of template engine but it has been adopted rapidly by other projects. Because its addon nature, JSX requires a transpiling step, usually with babel, that can transform the XML syntax in common javascript, interpretable by (ideally) any other library, so a lot of projects started to make their own transpilers. Right now, you can use javascript with some awesome projects like:
+
+* [virtual-dom](https://github.com/Matt-Esch/virtual-dom) with [jsx-transform](https://github.com/alexmingoia/jsx-transform/)
+* [IncrementalDOM](https://github.com/google/incremental-dom) with [babel-plugin-transform-incremental-dom](https://github.com/jridgewell/babel-plugin-transform-incremental-dom)
+* [Handlebars](https://github.com/wycats/handlebars.js/) with [babel-plugin-jsx-to-handlebars](https://github.com/sinnerschrader/babel-plugin-jsx-to-handlebars)
+* [Snabbdom](https://github.com/snabbdom/snabbdom) with [snabbdom-jsx](https://github.com/yelouafi/snabbdom-jsx)
+
+If you care about interoperability but you can not give up with a powerful syntax, JSX could help you to write reusable templates that work in applications which are using different virtual dom implementations. What you need is just am adapter DNA mixin ([@dnajs/idom](https://www.npmjs.com/package/@dnajs/idom) and [@dnajs/react](https://www.npmjs.com/package/@dnajs/react) already have their own).
+
+### Usage with [@dnajs/idom](https://www.npmjs.com/package/@dnajs/idom)
+
+The DNA IncrementalDOM package exports a wrapper around IDOM api that can be used by JSX transpiled code.
+
+You need to install the [babel-plugin-transform-react-jsx](https://www.npmjs.com/package/babel-plugin-transform-react-jsx) plugin:
+```sh
+npm install babel-plugin-transform-react-jsx --save-dev
+```
+and configure your `.babelrc` in something like this:
+```js
+...
+"plugins": [
+    ...,
+    ["transform-react-jsx", { "pragma": "IDOM.h" }],
+    ...,
+],
+...
+```
+
+`IDOM` is the IncrementalDOM wrapper exported by DNA, while its `h` method takes care of handle custom elements. Now you can define your component using JSX:
+```js
+import { BaseComponent, IDOM, define } from '@dnajs/idom';
+
+class MyComponent extends BaseComponent {
+    get template() {
+        return <div class="hello">Hello world!</div>;
+    }
+}
+
+define('my-component', MyComponent);
+```
