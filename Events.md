@@ -4,7 +4,7 @@ Using the `events` getter you can define a set of listeners for the component it
 ```js
 import { BaseComponent, define } from '@dnajs/core';
 
-class MyComponent extend BaseComponent {
+class MyComponent extends BaseComponent {
     get events() {
         return {
             'click': 'onClick',

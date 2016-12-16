@@ -3,7 +3,7 @@ Templates are a vital feature for components, but they are complex too. DNA does
 ```js
 import { BaseComponent, DOM, define } from '@dnajs/core';
 
-class MyComponent extend BaseComponent {
+class MyComponent extends BaseComponent {
     get properties() {
         return {
             firstName: String,

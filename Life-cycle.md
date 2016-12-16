@@ -7,7 +7,7 @@ As well as any other Class, the `constructor` is the initialization method for a
 ```js
 import { BaseComponent } from '@dnajs/core';
 
-class MyComponent extend BaseComponent {
+class MyComponent extends BaseComponent {
     constructor() {
         // BaseComponent initialization
         super();
@@ -24,7 +24,7 @@ Fires when the component has been appended to the any DOM tree. At this point, i
 ```js
 import { BaseComponent } from '@dnajs/core';
 
-class MyComponent extend BaseComponent {
+class MyComponent extends BaseComponent {
     connectedCallback() {
         // exec all BaseComponent callbacks
         super.connectedCallback();
@@ -42,7 +42,7 @@ Fires when the component has been detached from a DOM tree. It could mean that i
 ```js
 import { BaseComponent } from '@dnajs/core';
 
-class MyComponent extend BaseComponent {
+class MyComponent extends BaseComponent {
     connectedCallback() {
         super.connectedCallback();
         this._onClick = () => alert('hello!');
@@ -64,7 +64,7 @@ Fires when a component DOM attribute changes. This is a very useful callback for
 ```js
 import { BaseComponent } from '@dnajs/core';
 
-class MyComponent extend BaseComponent {
+class MyComponent extends BaseComponent {
     static get observedAttributes() {
         return ['hidden', 'active'];
     }

@@ -6,7 +6,7 @@ With the [`prop`](DNA#static-propctrs--property) helper and [`PropertiesMixin`](
 ```js
 import { prop, BaseComponent, define } from '@dnajs/core';
 
-export class MyComponent extend BaseComponent {
+export class MyComponent extends BaseComponent {
     get properties() {
         return {
              firstName: String,
