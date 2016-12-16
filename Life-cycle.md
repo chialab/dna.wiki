@@ -1,3 +1,5 @@
+# Life cycle
+
 Custom Element specifications define, as well as the `constructor` behavior, three life cycle callbacks for components: `connectedCallback`, `disconnectedCallback` and `attributeChangedCallback`.
 
 ### `constructor`
