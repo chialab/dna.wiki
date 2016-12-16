@@ -181,7 +181,7 @@ export class MySuperClass {
 ```
 ```js
 // mixin.js
-export const Mixin = (superClass) => class extends superClass {
+export const Mixin = (superClass) => class extend superClass {
     constructor() {
         super();
         // do something else

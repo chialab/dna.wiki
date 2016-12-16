@@ -5,7 +5,7 @@
   },
   "opts": {
     "template": "./template",
-    "destination": "./api",
+    "destination": ".",
     "recurse": true
   }
 }
