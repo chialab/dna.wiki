@@ -1,3 +1,5 @@
+# Using with ShadowDOM
+
 ShadowDOM is a great spec for Web Components, but it is [not widely supported](http://caniuse.com/#feat=shadowdomv1) yet.
 
 Btw, some core mixins such as [`TemplateMixin`](DNA.MIXINS.TemplateMixin) and [`StyleMixin`](DNA.MIXINS.StyleMixin) will switch to use ShadowDOM API when the bound node has a shadow root. How to setup the shadow root can be different depending to the implementation in use. For [@dnajs/core](https://www.npmjs.com/package/@dnajs/core) implementation could be something like this:

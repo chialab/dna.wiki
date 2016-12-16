@@ -1,3 +1,5 @@
+# Events
+
 There are many ways to declare event listeners in a components library. The [`EventsMixin`](DNA.MIXINS.EventsMixin) opts for a declarative system in the component definition rather than using a template engine (`template` and `render` are concepts of the [`TemplateMixin`](DNA.MIXINS.TemplateMixin)).
 
 Using the `events` getter you can define a set of listeners for the component itself or for its children through event delegation.

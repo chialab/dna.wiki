@@ -1,3 +1,5 @@
+# Properties
+
 Properties are source of truth for component state. They differ from DOM `attributes` because can accept any sort of object (not only strings or numbers) and let DNA to achieve the abstraction it requires for interoperability.
 
 But defining class properties as getters and setters can be redundant just without implementing validation and observers, that are two primary features for building great components.

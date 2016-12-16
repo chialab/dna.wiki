@@ -1,3 +1,5 @@
+# Styles
+
 Many components need to be stylized, of course. The best practice is to use a scoped set of CSS rules, but cross-browser native support for ShadowDOM is lacking and polyfills are heavy. [`StyleMixin`](DNA.MIXINS.StyleMixin) is a sort of temporary alternative (we hope to remove this mixin once the ShadowDOM support is stable) which adds a scoping CSS class to the component and transpiles ShadowDOM CSS rules.
 
 ```js

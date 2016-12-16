@@ -1,3 +1,5 @@
+# JSX Templates
+
 JSX is an addon of standard JavaScript with XML syntax support. It was developed by Facebook for its components library React as a sort of template engine but it has been adopted rapidly by other projects. Because its addon nature, JSX requires a transpiling step, usually with babel, that can transform the XML syntax in common javascript, interpretable by (ideally) any other library, so a lot of projects started to make their own transpilers. Right now, you can use javascript with some awesome projects like:
 
 * [virtual-dom](https://github.com/Matt-Esch/virtual-dom) with [jsx-transform](https://github.com/alexmingoia/jsx-transform/)

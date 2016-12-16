@@ -1,3 +1,5 @@
+# Mixins
+
 Mixins are a core feature of DNA. Aiming to define components as a simple and augmentable ES2015 classes, they are function that can enrich the component's prototype with properties, features, methods and configurations. The `BaseComponent` class is built using core mixins too.
 
 Implementing a lite version of [Justin Fagnani](https://github.com/justinfagnani)'s [mixwith](https://github.com/justinfagnani/mixwith.js) library, DNA components are completely modular and it is easy to reuse code or plug-in features like Drag&Drop, Form validation and more.
