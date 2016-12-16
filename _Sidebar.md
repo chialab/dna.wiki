@@ -1,5 +1,3 @@
-# DNA
-
 * [Home](Home)
 
 ## Documentation
