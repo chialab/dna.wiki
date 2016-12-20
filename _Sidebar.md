@@ -4,17 +4,17 @@
 
 * [Get started](Getting-started-with-DNA)
 * [Life cycle](Life-cycle)
-* [Mixins](mixins)
-* [Properties](properties)
-* [Rendering](rendering)
-* [Events](events)
-* [Styles](styles)
+* [Mixins](Mixins)
+* [Properties](Properties)
+* [Rendering](Rendering)
+* [Events](Events)
+* [Styles](Styles)
 
 ## Advanced
 
-* [Working with DOM](working-with-dom)
-* [Using ShadowDOM](using-shadowdom)
-* [JSX templates](jsx-templates)
+* [Working with DOM](Working-with-DOM)
+* [Using ShadowDOM](Using-ShadowDOM)
+* [JSX templates](JSX-Templates)
 
 ## Api
 
