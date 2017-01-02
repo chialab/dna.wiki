@@ -181,7 +181,7 @@ export class MySuperClass {
 ```
 ```js
 // mixin.js
-export const Mixin = (superClass) => class extend superClass {
+export const Mixin = (superClass) => class extends superClass {
     constructor() {
         super();
         // do something else
@@ -285,7 +285,7 @@ The new property.
 
 **Source:**
 
-> [src/lib/property.js](src_lib_property.js), [line 216](src_lib_property.js#line216)
+> [src/lib/property.js](src_lib_property.js), [line 219](src_lib_property.js#line219)
 
 ---
 

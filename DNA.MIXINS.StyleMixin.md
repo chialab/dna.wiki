@@ -77,7 +77,7 @@ Inherit all css properties.
 
 **Source:**
 
-> [src/mixins/style-component.js](src_mixins_style-component.js), [line 111](src_mixins_style-component.js#line111)
+> [src/mixins/style-component.js](src_mixins_style-component.js), [line 123](src_mixins_style-component.js#line123)
 
 ---
 
@@ -119,7 +119,7 @@ Create or update a style element for a component.
 
 **Source:**
 
-> [src/mixins/style-component.js](src_mixins_style-component.js), [line 124](src_mixins_style-component.js#line124)
+> [src/mixins/style-component.js](src_mixins_style-component.js), [line 138](src_mixins_style-component.js#line138)
 
 ---
 
@@ -129,4 +129,4 @@ Create or update a style element for a component.
 
 **Source:**
 
-> [src/mixins/style-component.js](src_mixins_style-component.js), [line 83](src_mixins_style-component.js#line83)
+> [src/mixins/style-component.js](src_mixins_style-component.js), [line 95](src_mixins_style-component.js#line95)

@@ -141,7 +141,7 @@ Update Component child nodes.
 
 | Name |Type | Description |
 |---|---|---|
-|`tpl` |*`function`*, *`string`* |A template to use instead of `this.template`.|
+|`tpl` |*`function`*, *`any`* |A template to use instead of `this.template`.|
 
 
 
@@ -149,14 +149,6 @@ Update Component child nodes.
 
 
 
-#### Throws
-
-
-
-**Type:** *`TypeError`*
-Will throw if the template type is not supported.
-
-    
 
 
 
