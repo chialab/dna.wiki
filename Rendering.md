@@ -1,6 +1,71 @@
 # Rendering
 
-Templates are a vital feature for components, but they are complex too.
+Templates are a vital feature for components, but they are complex too. Moreover, in order to have good performance and a correct behavior, DNA components should implements a Virtual DOM strategy. Both Custom Elements implementations and the IDOM one use [IncrementalDOM](https://github.com/google/incremental-dom) for this scope.
+
+### Using the IDOM helper
+
+An IncrementalDOM patch function can be defined as a `template` property for the Component.
+
+```js
+import { BaseComponent, IDOM, define } from '@dnajs/idom';
+
+class MyComponent extends BaseComponent {
+    get properties() {
+        return {
+            firstName: String,
+            lastName: String,
+        };
+    }
+    get template() {
+        return () => {
+            IDOM.h('div', { 'class': 'card-wrapper' }, [
+                 IDOM.h('span', { 'class': 'card-name' }, this.firstName),
+                 IDOM.h('span', { 'class': 'card-last-name' }, this.lastName),
+            ]);
+        };
+    }
+}
+
+define('my-component', MyComponent);
+```
+
+This will render as:
+```html
+<my-component>
+    <div class="card-wrapper">
+        <span class="card-name">Alan</span>
+        <span class="card-last-name">Turing</span>
+    </div>
+</my-component>
+```
+
+### Using JSX
+Write Virtual DOM templates can be a boring and a repetitive work. [JSX](http://facebook.github.io/jsx/) (with a transpiler) can save a lot of time to the developer with the benefit of a clearer syntax.
+
+```js
+import { BaseComponent, IDOM, define } from '@dnajs/idom';
+
+const template = function() {
+    return <div class="card-wrapper">
+        <span class="card-name">{this.firstName}</span>
+        <span class="card-last-name">{this.lastName}</span>
+    </div>;
+}
+
+class MyComponent extends BaseComponent {
+    get properties() {
+        return {
+            firstName: String,
+            lastName: String,
+        };
+    }
+    get template() {
+        return template;
+    }
+}
+
+define('my-component', MyComponent);
+```
 
 ## Template as strings.
 
@@ -32,15 +97,6 @@ let elem = new MyComponent();
 elem.firstName = 'Alan';
 elem.lastName = 'Turing';
 DOM.appendChild(document.body, elem);
-```
-will render as:
-```html
-<my-component>
-    <div class="card-wrapper">
-        <span class="card-name">Alan</span>
-        <span class="card-last-name">Turing</span>
-    </div>
-</my-component>
 ```
 
 By default, [`TemplateMixin`](DNA.MIXINS.TemplateMixin) observes for state changes with the [`PropertiesMixin`](DNA.MIXINS.PropertiesMixin)'s `propertyChangedCallback` to trigger re-rendering.
