@@ -50,7 +50,7 @@ The `render` method handles different `template` return values:
 * `String`: set the `innerHTML` property for the component's `node`.
 * `Element`: append the element to the component's `node`.
 
-## Template engines
+### Template engines
 To extend the `render` method can add support for different template engines. For example, in the [`dnajs/idom`](https://www.npmjs.com/package/@dnajs/idom) package the `template` function is passed to the IncrementalDOM `patch` method.
 
 This is a lite component with [Handlebars](http://handlebarsjs.com/) implementation as template engine:
