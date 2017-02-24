@@ -15,6 +15,8 @@ Thanks to ES2015 classes and a [smart mixins implementation](https://github.com/
 ### 🍻 Interoperability
 Moving away DOM strategies and focusing on the pattern, components can work with different implementations like Custom Elements, React, Incremental DOM and, ideally, any other javascript library.
 
+[**Get started!**](Getting-started-with-DNA)
+
 ## How it works
 
 DNA is an abstraction of Web Components and aims to separate the components instances from the DOM, so it can be more flexible in many environments. It also means that is a good practice to not rely on DOM until the component is in a tree.
