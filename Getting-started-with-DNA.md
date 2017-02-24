@@ -133,6 +133,8 @@ define('hello-world', HelloWorld);
 ```js
 import { HelloWorld } from './components/hello-world/hello-world';
 import { render } from '@dnajs/idom';
+// import DNA idom implementation
+import '@dnajs/idom/observer';
 
 // render a HelloWorld instance into the document body.
 render(document.body, HelloWorld);
