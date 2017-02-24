@@ -9,7 +9,7 @@ Thanks to this strategy, mixins act on the prototype chain of the class, without
 ## Define a mixin
 Mixins are function which receive a class to augment param and returns a new class with extended prototype.
 ```js
-export default function(SuperClass) => class extends SuperClass {
+export default (SuperClass) => class extends SuperClass {
     get myCustomProperty() {
         return ...;
     }
