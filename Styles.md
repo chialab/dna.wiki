@@ -8,13 +8,13 @@ import { BaseComponent, DOM, define } from '@dnajs/core';
 class MyComponent extends BaseComponent {
     get css() {
         return `
-:host {
-    display: block;
-}
+            :host {
+                display: block;
+            }
 
-p {
-    color red;
-}
+            p {
+                color red;
+            }
         `;
     }
 }
@@ -27,12 +27,12 @@ DOM.appendChild(document.body, elem);
 will generate:
 ```html
 <style id="style-my-component">
-.my-component {
-    display: block;
-}
-.my-component p {
-    colore: red;
-}
+    .my-component {
+        display: block;
+    }
+    .my-component p {
+        color: red;
+    }
 </style>
 <my-component class="my-component"></my-component>
 ```
