@@ -1,8 +1,8 @@
 * [Home](Home)
+* [Get started](Getting-started-with-DNA)
 
 ## Documentation
 
-* [Get started](Getting-started-with-DNA)
 * [Life cycle](Life-cycle)
 * [Mixins](Mixins)
 * [Properties](Properties)
