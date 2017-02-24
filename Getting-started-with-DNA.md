@@ -36,9 +36,7 @@ module.exports = {
         rules: [
             {
                 test: /\.js$/,
-                use: [
-                    'babel-loader',
-                ],
+                loader: 'babel-loader',
                 query: {
                     presets: ['es2015']
                 },
