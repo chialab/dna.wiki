@@ -47,7 +47,7 @@ import { BaseComponent } from '@dnajs/core';
 class MyComponent extends BaseComponent {
     get events() {
         return {
-            'custom': function() {
+            'custom': function(ev) {
                 console.log(ev.details);
             }
         };
