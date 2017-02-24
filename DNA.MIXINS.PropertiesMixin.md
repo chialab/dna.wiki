@@ -77,7 +77,7 @@ Attach properties on component creation.
 
 **Source:**
 
-> [src/mixins/properties-component.js](src_mixins_properties-component.js), [line 80](src_mixins_properties-component.js#line80)
+> [src/mixins/properties-component.js](src_mixins_properties-component.js), [line 79](src_mixins_properties-component.js#line79)
 
 ---
 
@@ -119,7 +119,7 @@ Sync initial attributes with properties.
 
 **Source:**
 
-> [src/mixins/properties-component.js](src_mixins_properties-component.js), [line 124](src_mixins_properties-component.js#line124)
+> [src/mixins/properties-component.js](src_mixins_properties-component.js), [line 119](src_mixins_properties-component.js#line119)
 
 ---
 
@@ -170,7 +170,7 @@ Sync attributes with properties.
 
 **Source:**
 
-> [src/mixins/properties-component.js](src_mixins_properties-component.js), [line 147](src_mixins_properties-component.js#line147)
+> [src/mixins/properties-component.js](src_mixins_properties-component.js), [line 143](src_mixins_properties-component.js#line143)
 
 ---
 
@@ -222,7 +222,7 @@ Callback for property changes.
 
 **Source:**
 
-> [src/mixins/properties-component.js](src_mixins_properties-component.js), [line 168](src_mixins_properties-component.js#line168)
+> [src/mixins/properties-component.js](src_mixins_properties-component.js), [line 164](src_mixins_properties-component.js#line164)
 
 ---
 
@@ -277,7 +277,7 @@ An object with `cancel` method.
 
 **Source:**
 
-> [src/mixins/properties-component.js](src_mixins_properties-component.js), [line 182](src_mixins_properties-component.js#line182)
+> [src/mixins/properties-component.js](src_mixins_properties-component.js), [line 176](src_mixins_properties-component.js#line176)
 
 ---
 
@@ -327,7 +327,7 @@ Remove a listener for node's property changes.
 
 **Source:**
 
-> [src/mixins/properties-component.js](src_mixins_properties-component.js), [line 195](src_mixins_properties-component.js#line195)
+> [src/mixins/properties-component.js](src_mixins_properties-component.js), [line 189](src_mixins_properties-component.js#line189)
 
 ---
 
@@ -337,4 +337,4 @@ Remove a listener for node's property changes.
 
 **Source:**
 
-> [src/mixins/properties-component.js](src_mixins_properties-component.js), [line 52](src_mixins_properties-component.js#line52)
+> [src/mixins/properties-component.js](src_mixins_properties-component.js), [line 51](src_mixins_properties-component.js#line51)

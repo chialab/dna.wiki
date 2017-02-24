@@ -1,33 +1,10 @@
 ```js
-import { define } from '../lib/obj-define.js';
+import { define } from '../helpers/obj-define.js';
 import { reduceProperty } from '../lib/reduce.js';
 import { isString } from '../lib/typeof.js';
+import { convertShadowCSS } from '../lib/shadow-css.js';
 import { STYLE_SYMBOL } from '../lib/symbols.js';
 
-/**
- * A regex to match css `:host` selector.
- * @type {RegExp}
- * @private
- */
-const HOST_REGEX = /(\:host)(\([^)]*\))?/g;
-/**
- * A regex to match css blocks.
- * @type {RegExp}
- * @private
- */
-const CSS_BLOCKS = /(#|\.|\@|\[|[a-zA-Z]|\:)([^{\;\}]*)({({(.|\n)*?}|.|\n)*?})/g;
-/**
- * A regex to match css rules in block.
- * @type {RegExp}
- * @private
- */
-const CSS_RULES = /[^{]*{/;
-/**
- * A regex to split css rules.
- * @type {RegExp}
- * @private
- */
-const SEPARATOR_REGEX = /\,\s*/;
 /**
  * The root document element.
  * @type {DocumentFragment}
@@ -56,41 +33,6 @@ function createStyle(component) {
     let styleElem = ownerDocument(component.node).createElement('style');
     styleElem.id = `style-${component.is}`;
     return styleElem;
-}
-/**
- * Convert a shadowDOM css string into a normal scoped css.
- * @private
- *
- * @param {String} css The css string to convert.
- * @param {String} is The component name for scoping.
- * @return {String} The converted string.
- */
-function convertShadowCSS(css, is) {
-    const scope = `.${is}`;
-    return css
-        // split blocks
-        .replace(CSS_BLOCKS, (fullMatch) =>
-            fullMatch
-                // get rules
-                .replace(CSS_RULES, (chunk) => {
-                    if (chunk[0] === '@') {
-                        return chunk;
-                    }
-                    // split rules
-                    return chunk.split(SEPARATOR_REGEX)
-                        .map((rule) => {
-                            if (rule.indexOf(':host') === 0) {
-                                return rule.replace(HOST_REGEX, (fullMatch, host, state) => {
-                                    state = state ? state.slice(1, -1) : '';
-                                    return `${scope}${state}`;
-                                });
-                            } else {
-                                return `${scope} ${rule}`;
-                            }
-                        })
-                        .join(', ');
-                })
-        );
 }
 
 /**
@@ -127,8 +69,8 @@ export const StyleMixin = (SuperClass) => class extends SuperClass {
      * @memberof DNA.MIXINS.StyleMixin
      * @instance
      */
-    constructor() {
-        super();
+    constructor(node) {
+        super(node);
         let css = reduceProperty(this, 'css')
             .filter((protoCSS) => isString(protoCSS))
             .join('\n');
@@ -145,19 +87,20 @@ export const StyleMixin = (SuperClass) => class extends SuperClass {
     connectedCallback() {
         super.connectedCallback();
         if (isString(this.css)) {
-            if (this.node.shadowRoot) {
+            if (this.shadowRoot) {
                 if (!this[STYLE_SYMBOL]) {
                     let style = this[STYLE_SYMBOL] = createStyle(this);
-                    this.node.shadowRoot.appendChild(style);
                     style.textContent = this.css;
+                    this.shadowRoot.appendChild(style);
                 }
             } else if (!this.constructor[STYLE_SYMBOL]) {
                 let style = this.constructor[STYLE_SYMBOL] = createStyle(this);
+                style.textContent = this.css;
                 ownerDocument(this.node).head.appendChild(style);
-                style.textContent = convertShadowCSS(this.css, this.is);
+                convertShadowCSS(style, this.is);
             }
         }
-        this.node.classList.add(this.is);
+        this.classList.add(this.is);
     }
 };
 

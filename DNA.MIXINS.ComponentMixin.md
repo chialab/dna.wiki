@@ -58,48 +58,6 @@ The base custom component mixins. Just add life cycles callback and `is` getter.
 
 
 
-#### constructor()
-
-
-
-Fires on component creation.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Source:**
-
-> [src/mixins/component.js](src_mixins_component.js), [line 31](src_mixins_component.js#line31)
-
----
-
-
-
-
 #### connectedCallback()
 
 
@@ -135,7 +93,7 @@ Fires when an instance was inserted into the document.
 
 **Source:**
 
-> [src/mixins/component.js](src_mixins_component.js), [line 41](src_mixins_component.js#line41)
+> [src/mixins/component.js](src_mixins_component.js), [line 31](src_mixins_component.js#line31)
 
 ---
 
@@ -177,7 +135,7 @@ Fires when an instance was detached from the document.
 
 **Source:**
 
-> [src/mixins/component.js](src_mixins_component.js), [line 51](src_mixins_component.js#line51)
+> [src/mixins/component.js](src_mixins_component.js), [line 40](src_mixins_component.js#line40)
 
 ---
 
@@ -228,7 +186,7 @@ Fires when an attribute was added, removed, or updated.
 
 **Source:**
 
-> [src/mixins/component.js](src_mixins_component.js), [line 60](src_mixins_component.js#line60)
+> [src/mixins/component.js](src_mixins_component.js), [line 47](src_mixins_component.js#line47)
 
 ---
 
@@ -238,4 +196,4 @@ Fires when an attribute was added, removed, or updated.
 
 **Source:**
 
-> [src/mixins/component.js](src_mixins_component.js), [line 4](src_mixins_component.js#line4)
+> [src/mixins/component.js](src_mixins_component.js), [line 3](src_mixins_component.js#line3)

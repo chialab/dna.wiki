@@ -63,7 +63,7 @@ export class MyComponent extends BaseComponent {
 
 **Source:**
 
-> [index.js](index.js), [line 51](index.js#line51)
+> [index.js](index.js), [line 25](index.js#line25)
 
 ---
 
@@ -76,4 +76,4 @@ export class MyComponent extends BaseComponent {
 
 **Source:**
 
-> [index.js](index.js), [line 51](index.js#line51)
+> [index.js](index.js), [line 25](index.js#line25)

@@ -24,8 +24,6 @@
 
 **[MIXINS](DNA.MIXINS)**
 
-**[notifications](DNA.notifications)**
-
 **[registry](DNA.registry)**
 
 
@@ -77,63 +75,7 @@ Register a new component.
 
 **Source:**
 
-> [index.js](index.js), [line 18](index.js#line18)
-
----
-
-
-
-
-#### *(static)* .render(node, Component, props) *&rarr; {HTMLElement}*
-
-
-
-Create and append a new component instance.
-
-
-
-
-
-**Parameters:**
-
-| Name |Type | Description |
-|---|---|---|
-|`node` |*`HTMLElement`* |The parent node.|
-|`Component` |*`function`* |The component constructor.|
-|`props` |*`Object`* |Optional set of properties to set to the component.|
-
-
-
-
-
-
-
-
-**Returns**:
-
-
-**Type**: *`HTMLElement`*
-The new component instance.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-**Source:**
-
-> [index.js](index.js), [line 31](index.js#line31)
+> [src/lib/define.js](src_lib_define.js), [line 3](src_lib_define.js#line3)
 
 ---
 
@@ -285,7 +227,117 @@ The new property.
 
 **Source:**
 
-> [src/lib/property.js](src_lib_property.js), [line 219](src_lib_property.js#line219)
+> [src/lib/property.js](src_lib_property.js), [line 221](src_lib_property.js#line221)
+
+---
+
+
+
+
+#### *(static)* proxy(Component) *&rarr; {function}*
+
+
+
+Add HTMLElement properties and methods proxies to a prototype.
+
+
+
+
+
+**Parameters:**
+
+| Name |Type | Description |
+|---|---|---|
+|`Component` |*`function`* |The component class to proxy.|
+
+
+
+
+
+
+
+
+**Returns**:
+
+
+**Type**: *`function`*
+The updated class.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**Source:**
+
+> [src/lib/proxy.js](src_lib_proxy.js), [line 65](src_lib_proxy.js#line65)
+
+---
+
+
+
+
+#### *(static)* .render(node, Component, props) *&rarr; {HTMLElement}*
+
+
+
+Create and append a new component instance.
+
+
+
+
+
+**Parameters:**
+
+| Name |Type | Description |
+|---|---|---|
+|`node` |*`HTMLElement`* |The parent node.|
+|`Component` |*`function`* |The component constructor.|
+|`props` |*`Object`* |Optional set of properties to set to the component.|
+
+
+
+
+
+
+
+
+**Returns**:
+
+
+**Type**: *`HTMLElement`*
+The new component instance.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**Source:**
+
+> [src/lib/render.js](src_lib_render.js), [line 3](src_lib_render.js#line3)
 
 ---
 
@@ -295,4 +347,4 @@ The new property.
 
 **Source:**
 
-> [index.js](index.js), [line 12](index.js#line12)
+> [index.js](index.js), [line 13](index.js#line13)

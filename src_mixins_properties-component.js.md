@@ -1,10 +1,9 @@
 ```js
-import { define } from '../lib/obj-define.js';
+import { define } from '../helpers/obj-define.js';
 import { reduceObjectProperty } from '../lib/reduce.js';
 import { isFalsy, isUndefined } from '../lib/typeof.js';
 import { dispatch } from '../lib/dispatch.js';
 import { prop, Property } from '../lib/property.js';
-import { notifications } from '../lib/notifications.js';
 
 /**
  * Try to parse attribute value checking the property validation types.
@@ -32,7 +31,7 @@ function getValue(property, attrVal) {
  * Set an attribute value checking its type.
  * @private
  *
- * @param {HTMLElement} context The node to update.
+ * @param {Object} component The component to update.
  * @param {String} attr The attribute name to update.
  * @param {*} value The value to set.
  */
@@ -84,19 +83,15 @@ export const PropertiesMixin = (SuperClass) => class extends SuperClass {
      * @memberof DNA.MIXINS.PropertiesMixin
      * @instance
      */
-    constructor() {
-        super();
+    constructor(node) {
+        super(node);
         let props = reduceObjectProperty(this, 'properties');
         for (let k in props) {
             if (!(props[k] instanceof Property)) {
                 props[k] = prop(props[k]);
             }
         }
-        define(this, 'properties', {
-            value: props,
-            writable: false,
-            configurable: true,
-        });
+        define(this, 'properties', { value: props });
         let observed = this.constructor.observedAttributes || [];
         for (let k in props) {
             let prop = props[k];
@@ -113,10 +108,10 @@ export const PropertiesMixin = (SuperClass) => class extends SuperClass {
             if (attrName || eventName) {
                 prop.observe(() => {
                     if (attrName) {
-                        setAttribute(this.node, attrName, this[prop.name]);
+                        setAttribute(this, attrName, this[prop.name]);
                     }
                     if (eventName) {
-                        dispatch(this.node, eventName);
+                        dispatch(this, eventName);
                     }
                 });
             }
@@ -134,14 +129,15 @@ export const PropertiesMixin = (SuperClass) => class extends SuperClass {
         for (let k in props) {
             let prop = props[k];
             let { attrName, name } = prop;
-            if (isUndefined(this[name])) {
-                if (this.node.hasAttribute(attrName || name)) {
-                    this[name] = getValue(prop, this.node.getAttribute(attrName || name));
+            if (isUndefined(this[name]) || prop.defaultSet) {
+                if (this.hasAttribute(attrName || name)) {
+                    this[name] = getValue(prop, this.getAttribute(attrName || name));
                 } else if (!isUndefined(this.node[name])) {
                     this[name] = this.node[name];
                 }
-            } else if (attrName) {
-                setAttribute(this.node, attrName, this[name]);
+            }
+            if (attrName) {
+                setAttribute(this, attrName, this[name]);
             }
         }
     }
@@ -177,9 +173,7 @@ export const PropertiesMixin = (SuperClass) => class extends SuperClass {
      * @param {String} oldVal The value of the property before the change.
      * @param {String} newVal The value of the property after the change.
      */
-    propertyChangedCallback(propName, oldVal, newVal) {
-        notifications.trigger('updated', this, propName, oldVal, newVal);
-    }
+    propertyChangedCallback() {}
     /**
      * Create a listener for node's property changes.
      * @method observeProperty

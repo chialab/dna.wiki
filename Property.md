@@ -201,7 +201,7 @@ Check if a property accepts a given type as value.
 
 **Source:**
 
-> [src/lib/property.js](src_lib_property.js), [line 87](src_lib_property.js#line87)
+> [src/lib/property.js](src_lib_property.js), [line 88](src_lib_property.js#line88)
 
 ---
 
@@ -257,7 +257,7 @@ The property instance for chaining.
 
 **Source:**
 
-> [src/lib/property.js](src_lib_property.js), [line 97](src_lib_property.js#line97)
+> [src/lib/property.js](src_lib_property.js), [line 98](src_lib_property.js#line98)
 
 ---
 
@@ -311,7 +311,7 @@ The property instance for chaining.
 
 **Source:**
 
-> [src/lib/property.js](src_lib_property.js), [line 109](src_lib_property.js#line109)
+> [src/lib/property.js](src_lib_property.js), [line 110](src_lib_property.js#line110)
 
 ---
 
@@ -366,7 +366,7 @@ The property instance for chaining.
 
 **Source:**
 
-> [src/lib/property.js](src_lib_property.js), [line 121](src_lib_property.js#line121)
+> [src/lib/property.js](src_lib_property.js), [line 122](src_lib_property.js#line122)
 
 ---
 
@@ -420,7 +420,7 @@ The property instance for chaining.
 
 **Source:**
 
-> [src/lib/property.js](src_lib_property.js), [line 136](src_lib_property.js#line136)
+> [src/lib/property.js](src_lib_property.js), [line 137](src_lib_property.js#line137)
 
 ---
 
@@ -475,7 +475,7 @@ The property instance for chaining.
 
 **Source:**
 
-> [src/lib/property.js](src_lib_property.js), [line 146](src_lib_property.js#line146)
+> [src/lib/property.js](src_lib_property.js), [line 147](src_lib_property.js#line147)
 
 ---
 
@@ -531,7 +531,7 @@ The property instance for chaining.
 
 **Source:**
 
-> [src/lib/property.js](src_lib_property.js), [line 159](src_lib_property.js#line159)
+> [src/lib/property.js](src_lib_property.js), [line 160](src_lib_property.js#line160)
 
 ---
 
@@ -587,7 +587,7 @@ The property instance for chaining.
 
 **Source:**
 
-> [src/lib/property.js](src_lib_property.js), [line 172](src_lib_property.js#line172)
+> [src/lib/property.js](src_lib_property.js), [line 173](src_lib_property.js#line173)
 
 ---
 
@@ -637,7 +637,7 @@ Set the default value if provided.
 
 **Source:**
 
-> [src/lib/property.js](src_lib_property.js), [line 205](src_lib_property.js#line205)
+> [src/lib/property.js](src_lib_property.js), [line 206](src_lib_property.js#line206)
 
 ---
 
@@ -865,7 +865,7 @@ Check if a property accepts a given type as value.
 
 **Source:**
 
-> [src/lib/property.js](src_lib_property.js), [line 87](src_lib_property.js#line87)
+> [src/lib/property.js](src_lib_property.js), [line 88](src_lib_property.js#line88)
 
 ---
 
@@ -921,7 +921,7 @@ The property instance for chaining.
 
 **Source:**
 
-> [src/lib/property.js](src_lib_property.js), [line 97](src_lib_property.js#line97)
+> [src/lib/property.js](src_lib_property.js), [line 98](src_lib_property.js#line98)
 
 ---
 
@@ -975,7 +975,7 @@ The property instance for chaining.
 
 **Source:**
 
-> [src/lib/property.js](src_lib_property.js), [line 109](src_lib_property.js#line109)
+> [src/lib/property.js](src_lib_property.js), [line 110](src_lib_property.js#line110)
 
 ---
 
@@ -1030,7 +1030,7 @@ The property instance for chaining.
 
 **Source:**
 
-> [src/lib/property.js](src_lib_property.js), [line 121](src_lib_property.js#line121)
+> [src/lib/property.js](src_lib_property.js), [line 122](src_lib_property.js#line122)
 
 ---
 
@@ -1084,7 +1084,7 @@ The property instance for chaining.
 
 **Source:**
 
-> [src/lib/property.js](src_lib_property.js), [line 136](src_lib_property.js#line136)
+> [src/lib/property.js](src_lib_property.js), [line 137](src_lib_property.js#line137)
 
 ---
 
@@ -1139,7 +1139,7 @@ The property instance for chaining.
 
 **Source:**
 
-> [src/lib/property.js](src_lib_property.js), [line 146](src_lib_property.js#line146)
+> [src/lib/property.js](src_lib_property.js), [line 147](src_lib_property.js#line147)
 
 ---
 
@@ -1195,7 +1195,7 @@ The property instance for chaining.
 
 **Source:**
 
-> [src/lib/property.js](src_lib_property.js), [line 159](src_lib_property.js#line159)
+> [src/lib/property.js](src_lib_property.js), [line 160](src_lib_property.js#line160)
 
 ---
 
@@ -1251,7 +1251,7 @@ The property instance for chaining.
 
 **Source:**
 
-> [src/lib/property.js](src_lib_property.js), [line 172](src_lib_property.js#line172)
+> [src/lib/property.js](src_lib_property.js), [line 173](src_lib_property.js#line173)
 
 ---
 
@@ -1301,7 +1301,7 @@ Set the default value if provided.
 
 **Source:**
 
-> [src/lib/property.js](src_lib_property.js), [line 205](src_lib_property.js#line205)
+> [src/lib/property.js](src_lib_property.js), [line 206](src_lib_property.js#line206)
 
 ---
 

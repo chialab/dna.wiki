@@ -1,6 +1,6 @@
 ```js
 import { isUndefined, isFunction, isArray, isObject, isString } from './typeof.js';
-import { define } from './obj-define.js';
+import { define } from '../helpers/obj-define.js';
 
 /**
  * Power to the component's properties.
@@ -71,6 +71,7 @@ export class Property {
      * @param {*} oldValue The previous property value.
      */
     changed(newValue, oldValue) {
+        this.defaultSet = false;
         for (let i = 0, len = this._.length; i &lt; len; i++) {
             let clb = this._[i];
             if (isString(clb)) {
@@ -212,6 +213,7 @@ export class Property {
         });
         if (!isUndefined(this.defaultValue)) {
             scope[this.name] = this.defaultValue;
+            this.defaultSet = true;
         }
         this.initialized = true;
     }

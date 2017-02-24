@@ -1,8 +1,8 @@
 ```js
-import { define } from '../lib/obj-define.js';
+import { define } from '../helpers/obj-define.js';
 import { reduceObjectProperty } from '../lib/reduce.js';
 import { isString, isFunction } from '../lib/typeof.js';
-import { matches } from '../lib/matches.js';
+import { matches } from '../helpers/matches.js';
 import { dispatch } from '../lib/dispatch.js';
 
 /**
@@ -79,16 +79,28 @@ function delegateCallback(selector, callback) {
  * ```
  */
 export const EventsMixin = (SuperClass) => class extends SuperClass {
-    constructor() {
-        super();
+    /**
+     * Iterate `events` properties.
+     * @method constructor
+     * @memberof DNA.MIXINS.EventsMixin
+     * @instance
+     */
+    constructor(node) {
+        super(node);
         let events = reduceObjectProperty(this, 'events');
         for (let k in events) {
             let callback = isString(events[k]) ?
                 this[events[k]] :
                 events[k];
             if (isFunction(callback)) {
-                let selector = k.split(' ').slice(1).join(' ').trim();
-                events[k] = delegateCallback.call(this, selector, callback);
+                let ev = k.trim().split(' ');
+                let name = ev.shift();
+                let selector = ev.join(' ');
+                events[k] = {
+                    name,
+                    selector,
+                    callback: delegateCallback.call(this, selector, callback),
+                };
             } else {
                 throw new TypeError('Invalid callback for event.');
             }
@@ -106,8 +118,7 @@ export const EventsMixin = (SuperClass) => class extends SuperClass {
         // bind events
         let events = this.events;
         for (let k in events) {
-            let evName = k.split(' ').shift();
-            this.node.addEventListener(evName, events[k]);
+            this.addEventListener(events[k].name, events[k].callback);
         }
     }
     /**
@@ -119,8 +130,7 @@ export const EventsMixin = (SuperClass) => class extends SuperClass {
     disconnectedCallback() {
         let events = this.events;
         for (let k in events) {
-            let evName = k.split(' ').shift();
-            this.node.removeEventListener(evName, events[k]);
+            this.removeEventListener(events[k].name, events[k].callback);
         }
         super.disconnectedCallback();
     }
@@ -136,7 +146,7 @@ export const EventsMixin = (SuperClass) => class extends SuperClass {
      */
     delegate(evName, selector, callback) {
         let wrapCallback = delegateCallback.call(this, selector, callback);
-        this.node.addEventListener(evName, wrapCallback);
+        return this.addEventListener(evName, wrapCallback);
     }
     /**
      * `Node.prototype.dispatchEvent` wrapper.
@@ -151,7 +161,7 @@ export const EventsMixin = (SuperClass) => class extends SuperClass {
      * @return {Boolean} True if event propagation has not be stopped.
      */
     trigger(evName, data, bubbles = true, cancelable = true) {
-        return dispatch(this.node, evName, data, bubbles, cancelable);
+        return dispatch(this, evName, data, bubbles, cancelable);
     }
 };
 

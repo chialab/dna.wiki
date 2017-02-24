@@ -49,6 +49,48 @@ button.click(); // logs "button clicked"
 
 
 
+#### constructor()
+
+
+
+Iterate `events` properties.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**Source:**
+
+> [src/mixins/events-component.js](src_mixins_events-component.js), [line 81](src_mixins_events-component.js#line81)
+
+---
+
+
+
+
 #### connectedCallback()
 
 
@@ -84,7 +126,7 @@ Attach and delegate events to the component.
 
 **Source:**
 
-> [src/mixins/events-component.js](src_mixins_events-component.js), [line 97](src_mixins_events-component.js#line97)
+> [src/mixins/events-component.js](src_mixins_events-component.js), [line 109](src_mixins_events-component.js#line109)
 
 ---
 
@@ -126,7 +168,7 @@ Detach and undelegate events from the component.
 
 **Source:**
 
-> [src/mixins/events-component.js](src_mixins_events-component.js), [line 112](src_mixins_events-component.js#line112)
+> [src/mixins/events-component.js](src_mixins_events-component.js), [line 123](src_mixins_events-component.js#line123)
 
 ---
 
@@ -177,7 +219,7 @@ Delegate events to the component descendents.
 
 **Source:**
 
-> [src/mixins/events-component.js](src_mixins_events-component.js), [line 126](src_mixins_events-component.js#line126)
+> [src/mixins/events-component.js](src_mixins_events-component.js), [line 136](src_mixins_events-component.js#line136)
 
 ---
 
@@ -234,7 +276,7 @@ True if event propagation has not be stopped.
 
 **Source:**
 
-> [src/mixins/events-component.js](src_mixins_events-component.js), [line 140](src_mixins_events-component.js#line140)
+> [src/mixins/events-component.js](src_mixins_events-component.js), [line 150](src_mixins_events-component.js#line150)
 
 ---
 
