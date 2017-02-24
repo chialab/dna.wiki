@@ -105,7 +105,7 @@ You can also use DNA components in your [React](https://facebook.github.io/react
 
 Now we are ready to write our first DNA component and the shell where it will be rendered.
 ```sh
-mkdir app/components/hello-world
+mkdir app/components && mkdir app/components/hello-world
 touch app/components/hello-world/hello-world.js
 touch app/index.js
 touch dist/index.html
