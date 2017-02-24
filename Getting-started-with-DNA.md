@@ -1,6 +1,59 @@
 # Getting started with DNA
 
-## Installation
+## Setup a project
+
+Although DNA works well used via CDN as a global object of the browser page, in order to build a large scale application you may need a project with bundlers, dev tools, preprocessors and more. In this guide we will use npm and [Webpack 2](https://webpack.js.org/) for all of this needs (by the way, DNA still be compatible with other tools like RollupJS, Babel CLI, Browserify...).
+
+### Create the project
+```sh
+# Create project structure
+mkdir dna-sample && cd dna-sample
+mkdir app && mkdir dist
+# Install dev dependencies
+npm init -y
+npm install webpack -D
+```
+
+### Config webpack
+Webpack is a powerful tool that can do a lot of thing, so we have to configure it with our needs:
+* The Babel ES2015 transpiler in order to use classes in not modern browsers.
+* A module resolver in order to import script installed via NPM.
+
+```sh
+# Install dependencies
+npm install -D babel-loader babel-core babel-preset-es2015
+# Create config files
+touch webpack.config.js
+```
+**webpack.config.js**
+```js
+const path = require('path');
+const webpack = require('webpack');
+
+module.exports = {
+    context: path.join(__dirname, 'app'),
+    module: {
+        rules: [
+            {
+                test: /\.js$/,
+                use: [
+                    'babel-loader',
+                ],
+                query: {
+                    presets: ['es2015']
+                },
+            },
+        ],
+    },
+    resolve: {
+        modules: [
+            path.join(__dirname, 'node_modules'),
+        ],
+    },
+};
+```
+
+## Install DNA
 
 The DNA project is composed by a pattern library (built on the top of [Custom Elements v1 specs](https://www.w3.org/TR/custom-elements/)) and a custom implementation. The pattern library, alias [`@dnajs/core`](https://www.npmjs.com/package/@dnajs/core), defines mixins and helpers for components creation and initialization. You can directly use this package if you want to manage yourself the component life cycle, but a set of ready-to-use implementation is provided too.
 
@@ -8,16 +61,22 @@ The DNA project is composed by a pattern library (built on the top of [Custom El
 
 Official implementations of the DNA pattern library are:
 
+### [Incremental DOM](https://www.npmjs.com/package/@dnajs/idom)
+
+[![NPM](https://img.shields.io/npm/v/@dnajs/idom.svg)](https://www.npmjs.com/package/@dnajs/idom)
+
+```sh
+npm install @dnajs/idom
+```
+
+This package uses [Incremental DOM library](https://github.com/google/incremental-dom) api and notifications to trigger component life cycle, so every component set up by an IDOM patch works as well the native Custom Element implementation, but without requiring a polyfill and with a large browser support. IDOM can really speed up your component rendering too if used  for templating thanks to its fast DOM diffing algorithm.
+
 ### [Custom Elements v1](https://www.npmjs.com/package/@dnajs/custom-elements-v1)
 
 [![NPM](https://img.shields.io/npm/v/@dnajs/custom-elements-v1.svg)](https://www.npmjs.com/package/@dnajs/custom-elements-v1)
 
 ```sh
 npm install @dnajs/custom-elements-v1
-```
-**CDN**
-```html
-<script src="https://unpkg.com/@dnajs/custom-elements-v1@latest/dist/dna-custom-elements-v1.js"></script>
 ```
 
 Simply define DNA components as Custom Elements and let the browser to handle components life cycle. This is the easiest way to get started with DNA, but browser support is still not complete, unless you are using a polyfill. Components are fully compatible with Polymer 2 components or any other CE implementation.
@@ -29,26 +88,8 @@ Simply define DNA components as Custom Elements and let the browser to handle co
 ```sh
 npm install @dnajs/custom-elements-v0
 ```
-**CDN**
-```html
-<script src="https://unpkg.com/@dnajs/custom-elements-v0@latest/dist/dna-custom-elements-v0.js"></script>
-```
 
 Similar to the v1 implementation, but with Custom Elements v0 specs support.
-
-### [Incremental DOM](https://www.npmjs.com/package/@dnajs/idom)
-
-[![NPM](https://img.shields.io/npm/v/@dnajs/idom.svg)](https://www.npmjs.com/package/@dnajs/idom)
-
-```sh
-npm install @dnajs/idom
-```
-**CDN**
-```html
-<script src="https://unpkg.com/@dnajs/idom@latest/dist/dna-idom.js"></script>
-```
-
-This package uses [Incremental DOM library](https://github.com/google/incremental-dom) api and notifications to trigger component life cycle, so every component set up by an IDOM patch works as well the native Custom Element implementation, but without requiring a polyfill and with a large browser support. IDOM can really speed up your component rendering too if used  for templating thanks to its fast DOM diffing algorithm.
 
 ### [React](https://www.npmjs.com/package/@dnajs/react)
 
@@ -57,44 +98,60 @@ This package uses [Incremental DOM library](https://github.com/google/incrementa
 ```sh
 npm install @dnajs/react
 ```
-**CDN**
-```html
-<script src="https://unpkg.com/@dnajs/react@latest/dist/dna-react.js"></script>
-```
 
 You can also use DNA components in your [React](https://facebook.github.io/react/) application thanks to this package, which provides an adapter for React components.
 
 ## Import and usage
 
-In order to build components with DNA, you have to import the library, create the component class and then define the component.
-
-#### ES6 Modules
-```js
-import { BaseComponent, define, ... } from '@dnajs/idom';
+Now we are ready to write our first DNA component and the shell where it will be rendered.
+```sh
+mkdir app/components/hello-world
+touch app/components/hello-world/hello-world.js
+touch app/index.js
+touch dist/index.html
 ```
 
-#### CJS Modules
+**app/components/hello-world/hello-world.js**
 ```js
-const BaseComponent = require('@dnajs/idom/dist/dna-idom.js').BaseComponent;
-const define = require('@dnajs/idom/dist/dna-idom.js').define;
-```
+import { BaseComponent, define } from '@dnajs/idom';
 
-#### CDN
-
-Use the global `DNA` namespace.
-```js
-const BaseComponent = DNA.BaseComponent;
-const define = DNA.define;
-```
-
-#### Create component class
-```js
-class SampleComponent extends BaseComponent {
-    ...
+// define and export our component class extending the DNA's BaseComponent.
+export class HelloWorld extends BaseComponent {
+     // the component is in the DOM.
+     connectedCallback() {
+         // call the super `BaseComponent` callback.
+         super.connectedCallback();
+         console.log('Hello!');
+     }
 }
+
+// define the component:
+define('hello-world', HelloWorld);
 ```
 
-#### Define a component
+**app/index.js**
 ```js
-define('sample-component', SampleComponent);
+import { HelloWorld } from './components/hello-world/hello-world';
+import { render } from '@dnajs/idom';
+
+// render a HelloWorld instance into the document body.
+render(document.body, HelloWorld);
+```
+**dist/index.html**
+```html
+<html>
+    <head>
+        <title>My sample DNA app</title>
+        <script src="bundle.js"></script>
+    </head>
+    <body>
+    </body>
+</html>
+```
+
+## GoGoGo!
+Now it is all set. Just build our simple application and navigate it in your browser:
+```sh
+./node_modules/.bin/webpack app/index.js dist/bundle.js
+open dist/index.html
 ```
