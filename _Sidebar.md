@@ -4,11 +4,20 @@
 ## Documentation
 
 * [Life cycle](Life-cycle)
+    * [constructor](Life-cycle#constructor)
+    * [connectedCallback](Life-cycle#connectedCallback)
+    * [disconnectedCallback](Life-cycle#disconnectedCallback)
+    * [attributeChangedCallback](Life-cycle#attributeChangedCallback)
 * [Mixins](Mixins)
 * [Properties](Properties)
+    * [propertyChangedCallback](Properties#propertychangedcallback)
+    * [Definition](Properties#property-definition)
 * [Rendering](Rendering)
+    * [IncrementalDOM helper](Rendering#using-the-incrementaldom-helper)
+    * [Template as strings](Rendering#template-as-strings)
 * [Events](Events)
 * [Styles](Styles)
+    * [Supported ShadowDOM rules](Styles#supported-shadowdom-css-rules)
 
 ## Advanced
 
