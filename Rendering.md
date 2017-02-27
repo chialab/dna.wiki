@@ -69,7 +69,7 @@ define('my-component', MyComponent);
 
 Take a look [here](JSX-templates) for more JSX templates resources.
 
-## Template as strings.
+## Template as strings
 
 For simple components, a Virtual DOM strategy can be ignored using string templates. DNA does not include any template engine (btw, ES2015 String Literals can be a good native choice) but provides a rendering pattern through the [`TemplateMixin`](DNA.MIXINS.TemplateMixin): a `template` getter defines the component template, while the `render` method sets the strategy for rendering in a DOM tree.
 
