@@ -85,7 +85,3 @@ class MyComponent extends BaseComponent {
     }
 }
 ```
-
-## Extra callbacks
-
-All DNA implementation are exporting a [`BaseComponent`](DNA.BaseComponent) which implements the [`PropertiesMixin`](DNA.MIXINS.PropertiesMixin). This particular mixin let you to control component properties with type checking, observers, auto update on `attributeChangedCallback` and more. In addition, it also triggers the custom `propertyChangedCallback` when a component property has been updated.
