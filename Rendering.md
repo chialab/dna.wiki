@@ -2,7 +2,7 @@
 
 Templates are a vital feature for components, but they are complex too. Moreover, in order to have good performance and a correct behavior, DNA components should implements a Virtual DOM strategy. Both Custom Elements implementations and the IDOM one use [IncrementalDOM](https://github.com/google/incremental-dom) for this scope.
 
-### Using the IDOM helper
+### Using the IncrementalDOM helper
 
 An IncrementalDOM patch function can be defined as a `template` property for the Component.
 
