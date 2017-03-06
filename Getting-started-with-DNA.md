@@ -144,9 +144,9 @@ render(document.body, HelloWorld);
 <html>
     <head>
         <title>My sample DNA app</title>
-        <script src="bundle.js"></script>
     </head>
     <body>
+        <script src="bundle.js"></script>
     </body>
 </html>
 ```
