@@ -1,5 +1,4 @@
-* [Home](Home)
-* [Get started](Getting-started-with-DNA)
+* [Getting started](Getting-started)
 
 ## Documentation
 
