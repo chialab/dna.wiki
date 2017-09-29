@@ -1,6 +1,6 @@
-Just another components pattern.
+In a world rich of technological challenges, frameworks wars and complex UX, we just needed a simple tool for fast evolutions.
 
-Yes, really.
+That's why we developed DNA.
 
 The DNA core includes a set of mixins for components definitions and a lot of utilities for building interoperable custom implementations.
 
