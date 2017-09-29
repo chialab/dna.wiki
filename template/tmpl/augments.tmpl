@@ -1,7 +1,0 @@
-<?js
-    var data = obj;
-    var self = this;
-?><?js if (data.augments && data.augments.length) {
-?><?js data.augments.forEach(function(a, index) {
-?><?js= self.linkto(a, a) ?><?js if (index < data.augments.length - 1) { ?>, <?js } ?>
-<?js }) ?><?js } ?>
