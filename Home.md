@@ -10,12 +10,10 @@ The DNA core includes a set of mixins for components definitions and a lot of ut
 Components are built using the same syntax of W3C Custom Elements specifications.
 
 ### 🍔 Modular system
-Thanks to ES2015 classes and a [smart mixins implementation](https://github.com/justinfagnani/mixwith.js), it is easy to combine features and reuse code.
+Thanks to ES2015 classes and a smart mixins implementation, it is easy to combine features and reuse code.
 
 ### 🍻 Interoperability
 Moving away DOM strategies and focusing on the pattern, components can work with different implementations like Custom Elements, React, Incremental DOM and, ideally, any other javascript library.
-
-[**Get started!**](Getting-started-with-DNA)
 
 ## How it works
 
