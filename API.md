@@ -2,72 +2,109 @@
 
 ### Table of Contents
 
--   [getComponentNode](#getcomponentnode)
--   [getNodeComponent](#getnodecomponent)
--   [connect](#connect)
--   [disconnect](#disconnect)
--   [update](#update)
--   [createElement](#createelement)
--   [appendChild](#appendchild)
--   [removeChild](#removechild)
--   [insertBefore](#insertbefore)
--   [replaceChild](#replacechild)
--   [setAttribute](#setattribute)
--   [removeAttribute](#removeattribute)
--   [define](#define)
--   [get](#get)
--   [ComponentMixin](#componentmixin)
-    -   [node](#node)
-    -   [connectedCallback](#connectedcallback)
-    -   [disconnectedCallback](#disconnectedcallback)
-    -   [attributeChangedCallback](#attributechangedcallback)
--   [PropertiesMixin](#propertiesmixin)
-    -   [constructor](#constructor)
-    -   [connectedCallback](#connectedcallback-1)
-    -   [attributeChangedCallback](#attributechangedcallback-1)
-    -   [propertyChangedCallback](#propertychangedcallback)
-    -   [observeProperty](#observeproperty)
-    -   [unobserveProperty](#unobserveproperty)
--   [EventsMixin](#eventsmixin)
--   [constructor](#constructor-1)
--   [connectedCallback](#connectedcallback-2)
--   [disconnectedCallback](#disconnectedcallback-1)
--   [delegate](#delegate)
--   [trigger](#trigger)
--   [StyleMixin](#stylemixin)
-    -   [constructor](#constructor-2)
-    -   [connectedCallback](#connectedcallback-3)
--   [TemplateMixin](#templatemixin)
-    -   [connectedCallback](#connectedcallback-4)
-    -   [propertyChangedCallback](#propertychangedcallback-1)
-    -   [render](#render)
--   [BaseComponent](#basecomponent)
 -   [DNA](#dna)
-    -   [DNA.DOM](#dnadom)
-    -   [DNA.MIXINS](#dnamixins)
-    -   [DNA.registry](#dnaregistry)
+    -   [BaseComponent](#basecomponent)
+    -   [DOM](#dom)
+        -   [getComponentNode](#getcomponentnode)
+        -   [getNodeComponent](#getnodecomponent)
+        -   [connect](#connect)
+        -   [disconnect](#disconnect)
+        -   [update](#update)
+        -   [createElement](#createelement)
+        -   [appendChild](#appendchild)
+        -   [removeChild](#removechild)
+        -   [insertBefore](#insertbefore)
+        -   [replaceChild](#replacechild)
+        -   [setAttribute](#setattribute)
+        -   [removeAttribute](#removeattribute)
+    -   [MIXINS](#mixins)
+        -   [ComponentMixin](#componentmixin)
+            -   [node](#node)
+            -   [connectedCallback](#connectedcallback)
+            -   [disconnectedCallback](#disconnectedcallback)
+            -   [attributeChangedCallback](#attributechangedcallback)
+        -   [PropertiesMixin](#propertiesmixin)
+            -   [constructor](#constructor)
+            -   [connectedCallback](#connectedcallback-1)
+            -   [attributeChangedCallback](#attributechangedcallback-1)
+            -   [propertyChangedCallback](#propertychangedcallback)
+            -   [observeProperty](#observeproperty)
+            -   [unobserveProperty](#unobserveproperty)
+        -   [EventsMixin](#eventsmixin)
+            -   [constructor](#constructor-1)
+            -   [connectedCallback](#connectedcallback-2)
+            -   [disconnectedCallback](#disconnectedcallback-1)
+            -   [delegate](#delegate)
+            -   [trigger](#trigger)
+        -   [StyleMixin](#stylemixin)
+            -   [constructor](#constructor-2)
+            -   [connectedCallback](#connectedcallback-3)
+        -   [TemplateMixin](#templatemixin)
+            -   [connectedCallback](#connectedcallback-4)
+            -   [propertyChangedCallback](#propertychangedcallback-1)
+            -   [render](#render)
+    -   [mix](#mix)
+    -   [Property](#property)
+        -   [observe](#observe)
+        -   [unobserve](#unobserve)
+        -   [accepts](#accepts)
+        -   [named](#named)
+        -   [default](#default)
+        -   [attribute](#attribute)
+        -   [dispatch](#dispatch)
+        -   [getter](#getter)
+        -   [setter](#setter)
+        -   [validate](#validate)
+        -   [init](#init)
+    -   [prop](#prop)
+    -   [bootstrap](#bootstrap)
+    -   [define](#define)
+    -   [render](#render-1)
+    -   [registry](#registry)
+        -   [define](#define-1)
+        -   [get](#get)
     -   [proxy](#proxy)
--   [Mixin](#mixin)
--   [prop](#prop)
--   [render](#render-1)
--   [define](#define-1)
--   [Property](#property)
-    -   [observe](#observe)
-    -   [unobserve](#unobserve)
-    -   [accepts](#accepts)
-    -   [named](#named)
-    -   [default](#default)
-    -   [attribute](#attribute)
-    -   [dispatch](#dispatch)
-    -   [getter](#getter)
-    -   [setter](#setter)
-    -   [validate](#validate)
-    -   [init](#init)
--   [MIXINS](#mixins)
--   [CustomEvent](#customevent)
--   [bootstrap](#bootstrap)
 
-## getComponentNode
+## DNA
+
+### BaseComponent
+
+Simple Custom Component with some behaviors.
+
+**Examples**
+
+````javascript
+    ```js
+    // my-component.js
+    import { BaseComponent } from '@dnajs/core';
+    export class MyComponent extends BaseComponent {
+      static get observedAttributes() {
+        return ['...', '...'];
+      }
+      get css() {
+        return '...';
+      }
+      get events() {
+        return {
+          '...': '...'
+        };
+      }
+      get template() {
+        return '...';
+      }
+      get properties() {
+        return { ... };
+      }
+    }
+    ```
+````
+
+### DOM
+
+A set of DOM helpers for callbacks trigger when Custom Elements
+are not supported by the browser.
+
+#### getComponentNode
 
 Retrieve a HTMLElement instance from a component instance.
 
@@ -77,7 +114,7 @@ Retrieve a HTMLElement instance from a component instance.
 
 Returns **[HTMLElement](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)** The node for the component instance.
 
-## getNodeComponent
+#### getNodeComponent
 
 Retrieve a component instance from a HTMLElement instance.
 
@@ -87,7 +124,7 @@ Retrieve a component instance from a HTMLElement instance.
 
 Returns **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** The component for the node instance.
 
-## connect
+#### connect
 
 An helper for dynamically trigger the `connectedCallback` reaction on components.
 
@@ -97,7 +134,7 @@ An helper for dynamically trigger the `connectedCallback` reaction on components
 
 Returns **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** The callback has been triggered.
 
-## disconnect
+#### disconnect
 
 An helper for dynamically trigger the `disconnectedCallback` reaction on components.
 
@@ -107,7 +144,7 @@ An helper for dynamically trigger the `disconnectedCallback` reaction on compone
 
 Returns **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** The callback has been triggered.
 
-## update
+#### update
 
 An helper for dynamically trigger the `attributeChangedCallback` reaction on components.
 
@@ -117,7 +154,7 @@ An helper for dynamically trigger the `attributeChangedCallback` reaction on com
 
 Returns **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** The callback has been triggered.
 
-## createElement
+#### createElement
 
 Create a component instance.
 
@@ -127,7 +164,7 @@ Create a component instance.
 
 Returns **[HTMLElement](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)** The component instance.
 
-## appendChild
+#### appendChild
 
 Dynamically append a node and call the `connectedCallback`.
 
@@ -141,7 +178,7 @@ Dynamically append a node and call the `connectedCallback`.
 
 Returns **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** The node has been appended.
 
-## removeChild
+#### removeChild
 
 Dynamically remove a node and call the `disconnectedCallback`.
 
@@ -152,7 +189,7 @@ Dynamically remove a node and call the `disconnectedCallback`.
 
 Returns **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** The node has been removed.
 
-## insertBefore
+#### insertBefore
 
 Dynamically insert a node before another and call all the reactions.
 
@@ -167,7 +204,7 @@ Dynamically insert a node before another and call all the reactions.
 
 Returns **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** The node has been appended.
 
-## replaceChild
+#### replaceChild
 
 Dynamically replace a node with another and call all the reactions.
 
@@ -183,7 +220,7 @@ Dynamically replace a node with another and call all the reactions.
 
 Returns **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** The node has been appended.
 
-## setAttribute
+#### setAttribute
 
 Dynamically update a node attribute and call all the reactions.
 
@@ -195,7 +232,7 @@ Dynamically update a node attribute and call all the reactions.
 
 Returns **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** The node has been updated.
 
-## removeAttribute
+#### removeAttribute
 
 Dynamically remove a node attribute and call all the reactions.
 
@@ -206,46 +243,35 @@ Dynamically remove a node attribute and call all the reactions.
 
 Returns **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** The node has been updated.
 
-## define
+### MIXINS
 
-Register a new component.
+A set of core mixins.
 
-**Parameters**
-
--   `name` **[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** The id of the component.
--   `Ctr` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The component constructor.
--   `config` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Optional component configuration. (optional, default `{}`)
-
-## get
-
-Retrieve a component constructor by id.
-
-**Parameters**
-
--   `name` **[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** The component id.
--   `full` **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** Get the full component descriptor.
-
-Returns **([Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function) \| [Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object))** The component constructor or a component descriptor.
-
-## ComponentMixin
+#### ComponentMixin
 
 The base custom component mixins. Just add life cycles callback and `is` getter.
 
-### node
+**Parameters**
+
+-   `SuperClass` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The class to extend.
+
+Returns **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The extended class.
+
+##### node
 
 **Properties**
 
 -   `node` **[HTMLElement](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)** Get component node reference.
 
-### connectedCallback
+##### connectedCallback
 
 Fires when an instance was inserted into the document.
 
-### disconnectedCallback
+##### disconnectedCallback
 
 Fires when an instance was detached from the document.
 
-### attributeChangedCallback
+##### attributeChangedCallback
 
 Fires when an attribute was added, removed, or updated.
 
@@ -255,9 +281,13 @@ Fires when an attribute was added, removed, or updated.
 -   `oldVal` **[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** The value of the attribute before the change.
 -   `newVal` **[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** The value of the attribute after the change.
 
-## PropertiesMixin
+#### PropertiesMixin
 
 Simple Custom Component for properties initialization via attributes.
+
+**Parameters**
+
+-   `SuperClass` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The class to extend.
 
 **Examples**
 
@@ -283,15 +313,17 @@ Simple Custom Component for properties initialization via attributes.
     ```
 ````
 
-### constructor
+Returns **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The extended class.
+
+##### constructor
 
 Attach properties on component creation.
 
-### connectedCallback
+##### connectedCallback
 
 Sync initial attributes with properties.
 
-### attributeChangedCallback
+##### attributeChangedCallback
 
 Sync attributes with properties.
 
@@ -301,7 +333,7 @@ Sync attributes with properties.
 -   `oldVal` **[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** The value of the attribute before the change.
 -   `newVal` **[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** The value of the attribute after the change.
 
-### propertyChangedCallback
+##### propertyChangedCallback
 
 Callback for property changes.
 
@@ -313,7 +345,7 @@ Callback for property changes.
 -   `oldVal` **[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** The value of the property before the change.
 -   `newVal` **[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** The value of the property after the change.
 
-### observeProperty
+##### observeProperty
 
 Create a listener for node's property changes.
 
@@ -324,7 +356,7 @@ Create a listener for node's property changes.
 
 Returns **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** An object with `cancel` method.
 
-### unobserveProperty
+##### unobserveProperty
 
 Remove a listener for node's property changes.
 
@@ -333,10 +365,14 @@ Remove a listener for node's property changes.
 -   `propName` **[string](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** The property name to unobserve.
 -   `callback` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The callback to remove.
 
-## EventsMixin
+#### EventsMixin
 
 Simple Custom Component with events delegation,
 It also implement a `dispatchEvent` wrapper named `trigger`.
+
+**Parameters**
+
+-   `SuperClass` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The class to extend.
 
 **Examples**
 
@@ -368,19 +404,21 @@ It also implement a `dispatchEvent` wrapper named `trigger`.
     ```
 ````
 
-## constructor
+Returns **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The extended class.
+
+##### constructor
 
 Iterate `events` properties.
 
-## connectedCallback
+##### connectedCallback
 
 Attach and delegate events to the component.
 
-## disconnectedCallback
+##### disconnectedCallback
 
 Detach and undelegate events from the component.
 
-## delegate
+##### delegate
 
 Delegate events to the component descendents.
 
@@ -390,7 +428,7 @@ Delegate events to the component descendents.
 -   `selector` **[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** A CSS selector for descendents.
 -   `callback` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The callback to fire.
 
-## trigger
+##### trigger
 
 `Node.prototype.dispatchEvent` wrapper.
 
@@ -403,9 +441,13 @@ Delegate events to the component descendents.
 
 Returns **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** True if event propagation has not be stopped.
 
-## StyleMixin
+#### StyleMixin
 
 Simple Custom Component with css style handling using the `css` property.
+
+**Parameters**
+
+-   `SuperClass` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The class to extend.
 
 **Examples**
 
@@ -431,15 +473,17 @@ Simple Custom Component with css style handling using the `css` property.
     ```
 ````
 
-### constructor
+Returns **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The extended class.
+
+##### constructor
 
 Inherit all css properties.
 
-### connectedCallback
+##### connectedCallback
 
 Create or update a style element for a component.
 
-## TemplateMixin
+#### TemplateMixin
 
 Simple Custom Component with template handling using the `template` property.
 
@@ -474,15 +518,15 @@ Simple Custom Component with template handling using the `template` property.
 
 Returns **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The extended class.
 
-### connectedCallback
+##### connectedCallback
 
 Render the component when connected.
 
-### propertyChangedCallback
+##### propertyChangedCallback
 
 Trigger rerender on property changes.
 
-### render
+##### render
 
 Update Component child nodes.
 
@@ -490,71 +534,12 @@ Update Component child nodes.
 
 -   `tpl` **([Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function) | any)** A template to use instead of `this.template`.
 
-## BaseComponent
-
-Simple Custom Component with some behaviors.
-
-**Examples**
-
-````javascript
-    ```js
-    // my-component.js
-    import { BaseComponent } from '@dnajs/core';
-    export class MyComponent extends BaseComponent {
-      static get observedAttributes() {
-        return ['...', '...'];
-      }
-      get css() {
-        return '...';
-      }
-      get events() {
-        return {
-          '...': '...'
-        };
-      }
-      get template() {
-        return '...';
-      }
-      get properties() {
-        return { ... };
-      }
-    }
-    ```
-````
-
-## DNA
-
-### DNA.DOM
-
-A set of DOM helpers for callbacks trigger when Custom Elements
-are not supported by the browser.
-
-### DNA.MIXINS
-
-A set of core mixins.
-
-### DNA.registry
-
-A custom components registry.
-It replicates the [CustomElementRegistry interface](https://www.w3.org/TR/custom-elements/#custom-elements-api).
-
-### proxy
-
-Add HTMLElement properties and methods proxies to a prototype.
-
-**Parameters**
-
--   `Component` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The component class to proxy.
-
-Returns **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The updated class.
-
-## Mixin
+### mix
 
 Mix a class with a mixin.
 
 **Parameters**
 
--   `superclass`  
 -   `superClass` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The class to extend.
 
 **Examples**
@@ -594,7 +579,133 @@ Returns **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Ref
 
 -   **author**: Justin Fagnani (https&#x3A;//github.com/justinfagnani)
 
-## prop
+### Property
+
+Power to the component's properties.
+Type checking, validation, callbacks, events and attribute syncing.
+
+**Parameters**
+
+-   `ctrs`  
+
+#### observe
+
+Add a callback when the property changes.
+
+**Parameters**
+
+-   `callback` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The callback to trigger.
+
+Returns **Property** The property instance for chaining.
+
+#### unobserve
+
+Remove a callback on property changes.
+
+**Parameters**
+
+-   `callback` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The callback to remove.
+
+Returns **Property** The property instance for chaining.
+
+#### accepts
+
+Check if a property accepts a given type as value.
+
+**Parameters**
+
+-   `Ctr` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The constructor for the given type.
+
+Returns **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** 
+
+#### named
+
+Set the property name.
+It also set the attrName if `.attribute` method as been previously
+invoked without arguments.
+
+**Parameters**
+
+-   `name` **[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** The property name.
+
+Returns **Property** The property instance for chaining.
+
+#### default
+
+Set the property initial value.
+
+**Parameters**
+
+-   `initValue` **any** The property initial value.
+
+Returns **Property** The property instance for chaining.
+
+#### attribute
+
+Set the attribute name to sync.
+Invoked without arguments, it retrieve the name of the property.
+
+**Parameters**
+
+-   `attrName` **[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** The attribute name. (optional, default `true`)
+
+Returns **Property** The property instance for chaining.
+
+#### dispatch
+
+Add a DOM event name to dispatch on changes.
+
+**Parameters**
+
+-   `evName` **[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** The event name.
+
+Returns **Property** The property instance for chaining.
+
+#### getter
+
+Set a getter function for the property.
+By default, the property value will be return.
+
+**Parameters**
+
+-   `callback` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The property getter.
+
+Returns **Property** The property instance for chaining.
+
+#### setter
+
+Set a setter function for the property.
+By default, the property value will be updated with given value
+without any modification.
+
+**Parameters**
+
+-   `callback` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The property setter.
+
+Returns **Property** The property instance for chaining.
+
+#### validate
+
+Set the property validator.
+A validator should return `true` if the value is acceptable
+or `false` if unaccaptable.
+
+**Parameters**
+
+-   `callback` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The property validtor.
+
+Returns **Property** The property instance for chaining.
+
+#### init
+
+Attach the property to a scope (a component instance).
+Set the default value if provided.
+
+**Parameters**
+
+-   `scope` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** The scope which needs to be bound with the property.
+
+### prop
 
 Helper method for Property creation.
 
@@ -604,14 +715,34 @@ Helper method for Property creation.
 
 **Properties**
 
--   `ANY` **[Property](#property)** A property without type validation.
--   `STRING` **[Property](#property)** A property which accepts only strings.
--   `BOOLEAN` **[Property](#property)** A property which accepts only booleans.
--   `NUMBER` **[Property](#property)** A property which accepts only numbers.
+-   `ANY` **Property** A property without type validation.
+-   `STRING` **Property** A property which accepts only strings.
+-   `BOOLEAN` **Property** A property which accepts only booleans.
+-   `NUMBER` **Property** A property which accepts only numbers.
 
-Returns **[Property](#property)** The new property.
+Returns **Property** The new property.
 
-## render
+### bootstrap
+
+Instantiate all defined components in a DOM tree.
+
+**Parameters**
+
+-   `root` **[HTMLElement](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)** The root Node of the tree.
+
+### define
+
+Register a new component.
+
+**Parameters**
+
+-   `tagName`  
+-   `Component`  
+-   `config` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Optional component configuration.
+-   `name` **[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** The id of the component.
+-   `Ctr` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The component constructor.
+
+### render
 
 Create and append a new component instance.
 
@@ -623,7 +754,12 @@ Create and append a new component instance.
 
 Returns **[HTMLElement](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)** The new component instance.
 
-## define
+### registry
+
+A custom components registry.
+It replicates the [CustomElementRegistry interface](https://www.w3.org/TR/custom-elements/#custom-elements-api).
+
+#### define
 
 Register a new component.
 
@@ -631,150 +767,33 @@ Register a new component.
 
 -   `name` **[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** The id of the component.
 -   `Ctr` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The component constructor.
--   `config` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Optional component configuration.
+-   `config` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** Optional component configuration. (optional, default `{}`)
 
-## Property
+#### get
 
-Power to the component's properties.
-Type checking, validation, callbacks, events and attribute syncing.
-
-**Parameters**
-
--   `ctrs`  
-
-### observe
-
-Add a callback when the property changes.
+Retrieve a component constructor by id.
 
 **Parameters**
 
--   `callback` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The callback to trigger.
+-   `name` **[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** The component id.
+-   `full` **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** Get the full component descriptor.
 
-Returns **[Property](#property)** The property instance for chaining.
+Returns **([Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function) \| [Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object))** The component constructor or a component descriptor.
 
-### unobserve
+### proxy
 
-Remove a callback on property changes.
-
-**Parameters**
-
--   `callback` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The callback to remove.
-
-Returns **[Property](#property)** The property instance for chaining.
-
-### accepts
-
-Check if a property accepts a given type as value.
+Add HTMLElement properties and methods proxies to a prototype.
 
 **Parameters**
 
--   `Ctr` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The constructor for the given type.
+-   `Component` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The component class to proxy.
 
-Returns **[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** 
+Returns **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The updated class.
 
-### named
-
-Set the property name.
-It also set the attrName if `.attribute` method as been previously
-invoked without arguments.
-
-**Parameters**
-
--   `name` **[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** The property name.
-
-Returns **[Property](#property)** The property instance for chaining.
-
-### default
-
-Set the property initial value.
-
-**Parameters**
-
--   `initValue` **any** The property initial value.
-
-Returns **[Property](#property)** The property instance for chaining.
-
-### attribute
-
-Set the attribute name to sync.
-Invoked without arguments, it retrieve the name of the property.
-
-**Parameters**
-
--   `attrName` **[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** The attribute name. (optional, default `true`)
-
-Returns **[Property](#property)** The property instance for chaining.
-
-### dispatch
-
-Add a DOM event name to dispatch on changes.
-
-**Parameters**
-
--   `evName` **[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)** The event name.
-
-Returns **[Property](#property)** The property instance for chaining.
-
-### getter
-
-Set a getter function for the property.
-By default, the property value will be return.
-
-**Parameters**
-
--   `callback` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The property getter.
-
-Returns **[Property](#property)** The property instance for chaining.
-
-### setter
-
-Set a setter function for the property.
-By default, the property value will be updated with given value
-without any modification.
-
-**Parameters**
-
--   `callback` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The property setter.
-
-Returns **[Property](#property)** The property instance for chaining.
-
-### validate
-
-Set the property validator.
-A validator should return `true` if the value is acceptable
-or `false` if unaccaptable.
-
-**Parameters**
-
--   `callback` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** The property validtor.
-
-Returns **[Property](#property)** The property instance for chaining.
-
-### init
-
-Attach the property to a scope (a component instance).
-Set the default value if provided.
-
-**Parameters**
-
--   `scope` **[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)** The scope which needs to be bound with the property.
-
-## MIXINS
+## 
 
 DNA
 (c) 2015-2017 Chialab (<http://www.chialab.it>) <mailto:dev@chialab.io>
 <http://dna.chialab.io>
 
 Evolution-based components.
-
-## CustomEvent
-
-Polyfill for CustomEvent constructor.
-
-## bootstrap
-
-Instantiate all defined components in a DOM tree.
-
-**Parameters**
-
--   `root` **[HTMLElement](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)** The root Node of the tree.
