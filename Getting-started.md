@@ -10,8 +10,8 @@ Although DNA works well used via CDN as a global object of the browser page, in 
 mkdir dna-sample && cd dna-sample
 mkdir app && mkdir dist
 # Install dev dependencies
+npm install webpack -g
 npm init -y
-npm install webpack -D
 ```
 
 ### Config webpack
@@ -154,6 +154,6 @@ render(document.body, HelloWorld);
 ## GoGoGo!
 Now it is all set. Just build our simple application and navigate it in your browser:
 ```sh
-./node_modules/.bin/webpack app/index.js dist/bundle.js
+webpack app/index.js dist/bundle.js
 open dist/index.html
 ```
