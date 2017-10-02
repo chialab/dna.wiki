@@ -1,4 +1,4 @@
-In a world rich of technological challenges, frameworks wars and complex UX, we just needed a simple tool for fast evolutions.
+In a world rich of technological challenges, frameworks wars and complex UX, we just needed a simple tool for fast code evolutions.
 
 That's why we developed DNA.
 
