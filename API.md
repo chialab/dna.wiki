@@ -729,6 +729,9 @@ Instantiate all defined components in a DOM tree.
 **Parameters**
 
 -   `root` **[HTMLElement](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)** The root Node of the tree.
+-   `beforeConnectCallback` **[Function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)** A callback called before connecting every component
+
+Returns **void** 
 
 ### define
 
