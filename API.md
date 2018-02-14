@@ -74,29 +74,29 @@ Simple Custom Component with some behaviors.
 **Examples**
 
 ````javascript
-    ```js
-    // my-component.js
-    import { BaseComponent } from '@dnajs/core';
-    export class MyComponent extends BaseComponent {
-      static get observedAttributes() {
-        return ['...', '...'];
-      }
-      get css() {
-        return '...';
-      }
-      get events() {
-        return {
-          '...': '...'
-        };
-      }
-      get template() {
-        return '...';
-      }
-      get properties() {
-        return { ... };
-      }
-    }
-    ```
+```js
+// my-component.js
+import { BaseComponent } from '@dnajs/core';
+export class MyComponent extends BaseComponent {
+  static get observedAttributes() {
+    return ['...', '...'];
+  }
+  get css() {
+    return '...';
+  }
+  get events() {
+    return {
+      '...': '...'
+    };
+  }
+  get template() {
+    return '...';
+  }
+  get properties() {
+    return { ... };
+  }
+}
+```
 ````
 
 ### DOM
@@ -292,25 +292,25 @@ Simple Custom Component for properties initialization via attributes.
 **Examples**
 
 ````javascript
-    ```js
-    // my-component.js
-    import { BaseComponent } from '@dnajs/core';
-    export class MyComponent extends BaseComponent {
-      get properties() {
-        return { name: String };
-      }
-    }
-    ```
-    ```js
-    // app.js
-    import { define } from '@dnajs/core';
-    import { MyComponent } from './my-component.js';
-    define('my-component', MyComponent);
-    var temp = document.createElement('div');
-    temp.innerHTML = '<my-component name="Albert"></my-component>';
-    var element = temp.firstChild;
-    console.log(element.name); // logs "Albert"
-    ```
+```js
+// my-component.js
+import { BaseComponent } from '@dnajs/core';
+export class MyComponent extends BaseComponent {
+  get properties() {
+    return { name: String };
+  }
+}
+```
+```js
+// app.js
+import { define } from '@dnajs/core';
+import { MyComponent } from './my-component.js';
+define('my-component', MyComponent);
+var temp = document.createElement('div');
+temp.innerHTML = '<my-component name="Albert"></my-component>';
+var element = temp.firstChild;
+console.log(element.name); // logs "Albert"
+```
 ````
 
 Returns **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The extended class.
@@ -377,31 +377,31 @@ It also implement a `dispatchEvent` wrapper named `trigger`.
 **Examples**
 
 ````javascript
-    ```js
-    // my-component.js
-    import { BaseComponent } from '@dnajs/core';
-    export class MyComponent extends BaseComponent {
-      get events() {
-        return {
-          'click button': 'onButtonClick'
-        }
-      }
-      onButtonClick() {
-        console.log('button clicked');
-      }
+```js
+// my-component.js
+import { BaseComponent } from '@dnajs/core';
+export class MyComponent extends BaseComponent {
+  get events() {
+    return {
+      'click button': 'onButtonClick'
     }
-    ```
-    ```js
-    // app.js
-    import { define } from '@dnajs/core';
-    import { MyComponent } from './my-component.js';
-    define('my-component', MyComponent);
-    var element = new MyComponent();
-    var button = document.createElement('button');
-    button.innerText = 'Click me';
-    element.appendChild(button);
-    button.click(); // logs "button clicked"
-    ```
+  }
+  onButtonClick() {
+    console.log('button clicked');
+  }
+}
+```
+```js
+// app.js
+import { define } from '@dnajs/core';
+import { MyComponent } from './my-component.js';
+define('my-component', MyComponent);
+var element = new MyComponent();
+var button = document.createElement('button');
+button.innerText = 'Click me';
+element.appendChild(button);
+button.click(); // logs "button clicked"
+```
 ````
 
 Returns **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The extended class.
@@ -452,25 +452,25 @@ Simple Custom Component with css style handling using the `css` property.
 **Examples**
 
 ````javascript
-    ```js
-    // my-component.js
-    import { BaseComponent } from '@dnajs/core';
-    export class MyComponent extends BaseComponent {
-      get css() {
-        return 'p { color: red; }'
-      }
-    }
-    ```
-    ```js
-    // app.js
-    import { define } from '@dnajs/core';
-    import { MyComponent } from './my-component.js';
-    define('my-component', MyComponent);
-    var element = new MyComponent();
-    var p = document.createElement('p');
-    p.innerText = 'Paragraph';
-    element.appendChild(p); // text inside `p` gets the red color
-    ```
+```js
+// my-component.js
+import { BaseComponent } from '@dnajs/core';
+export class MyComponent extends BaseComponent {
+  get css() {
+    return 'p { color: red; }'
+  }
+}
+```
+```js
+// app.js
+import { define } from '@dnajs/core';
+import { MyComponent } from './my-component.js';
+define('my-component', MyComponent);
+var element = new MyComponent();
+var p = document.createElement('p');
+p.innerText = 'Paragraph';
+element.appendChild(p); // text inside `p` gets the red color
+```
 ````
 
 Returns **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The extended class.
@@ -494,26 +494,26 @@ Simple Custom Component with template handling using the `template` property.
 **Examples**
 
 ````javascript
-    ```js
-    // my-component.js
-    import { BaseComponent } from '@dnajs/core';
-    export class MyComponent extends BaseComponent {
-      get template() {
-        return `<h1>${this.name}</h1>`;
-      }
-      get name() {
-        return 'Newton';
-      }
-    }
-    ```
-    ```js
-    // app.js
-    import { define } from '@dnajs/core';
-    import { MyComponent } from './my-component.js';
-    define('my-component', MyComponent);
-    var element = new MyComponent();
-    console.log(element.innerHTML); // logs "<h1>Newton</h1>"
-    ```
+```js
+// my-component.js
+import { BaseComponent } from '@dnajs/core';
+export class MyComponent extends BaseComponent {
+  get template() {
+    return `<h1>${this.name}</h1>`;
+  }
+  get name() {
+    return 'Newton';
+  }
+}
+```
+```js
+// app.js
+import { define } from '@dnajs/core';
+import { MyComponent } from './my-component.js';
+define('my-component', MyComponent);
+var element = new MyComponent();
+console.log(element.innerHTML); // logs "<h1>Newton</h1>"
+```
 ````
 
 Returns **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The extended class.
@@ -545,32 +545,32 @@ Mix a class with a mixin.
 **Examples**
 
 ````javascript
-    ```js
-    // my-super.js
-    export class MySuperClass {
-        constructor() {
-            // do something
-        }
+```js
+// my-super.js
+export class MySuperClass {
+    constructor() {
+        // do something
     }
-    ```
-    ```js
-    // mixin.js
-    export const Mixin = (superClass) => class extends superClass {
-        constructor() {
-            super();
-            // do something else
-        }
-    };
-    ```
-    ```js
-    import { mix } from '@dnajs/core';
-    import { MySuperClass } from './my-super.js';
-    import { Mixin } from './mixin.js';
+}
+```
+```js
+// mixin.js
+export const Mixin = (superClass) => class extends superClass {
+    constructor() {
+        super();
+        // do something else
+    }
+};
+```
+```js
+import { mix } from '@dnajs/core';
+import { MySuperClass } from './my-super.js';
+import { Mixin } from './mixin.js';
 
-    export class MixedClass extends mix(MySuperClass).with(Mixin) {
-        ...
-    }
-    ```
+export class MixedClass extends mix(MySuperClass).with(Mixin) {
+    ...
+}
+```
 ````
 
 Returns **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** A mixed class.
@@ -587,6 +587,7 @@ Type checking, validation, callbacks, events and attribute syncing.
 **Parameters**
 
 -   `ctrs`  
+-   `A` **([Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function) \| [Array](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array))** single or a list of valid constructors for the property value.
 
 #### observe
 
