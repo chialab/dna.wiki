@@ -2,68 +2,68 @@
 
 ### Table of Contents
 
--   [DNA](#dna)
-    -   [BaseComponent](#basecomponent)
-    -   [DOM](#dom)
-        -   [getComponentNode](#getcomponentnode)
-        -   [getNodeComponent](#getnodecomponent)
-        -   [connect](#connect)
-        -   [disconnect](#disconnect)
-        -   [update](#update)
-        -   [createElement](#createelement)
-        -   [appendChild](#appendchild)
-        -   [removeChild](#removechild)
-        -   [insertBefore](#insertbefore)
-        -   [replaceChild](#replacechild)
-        -   [setAttribute](#setattribute)
-        -   [removeAttribute](#removeattribute)
-    -   [MIXINS](#mixins)
-        -   [ComponentMixin](#componentmixin)
-            -   [node](#node)
-            -   [connectedCallback](#connectedcallback)
-            -   [disconnectedCallback](#disconnectedcallback)
-            -   [attributeChangedCallback](#attributechangedcallback)
-        -   [PropertiesMixin](#propertiesmixin)
-            -   [constructor](#constructor)
-            -   [connectedCallback](#connectedcallback-1)
-            -   [attributeChangedCallback](#attributechangedcallback-1)
-            -   [propertyChangedCallback](#propertychangedcallback)
-            -   [observeProperty](#observeproperty)
-            -   [unobserveProperty](#unobserveproperty)
-        -   [EventsMixin](#eventsmixin)
-            -   [constructor](#constructor-1)
-            -   [connectedCallback](#connectedcallback-2)
-            -   [disconnectedCallback](#disconnectedcallback-1)
-            -   [delegate](#delegate)
-            -   [trigger](#trigger)
-        -   [StyleMixin](#stylemixin)
-            -   [constructor](#constructor-2)
-            -   [connectedCallback](#connectedcallback-3)
-        -   [TemplateMixin](#templatemixin)
-            -   [connectedCallback](#connectedcallback-4)
-            -   [propertyChangedCallback](#propertychangedcallback-1)
-            -   [render](#render)
-    -   [mix](#mix)
-    -   [Property](#property)
-        -   [observe](#observe)
-        -   [unobserve](#unobserve)
-        -   [accepts](#accepts)
-        -   [named](#named)
-        -   [default](#default)
-        -   [attribute](#attribute)
-        -   [dispatch](#dispatch)
-        -   [getter](#getter)
-        -   [setter](#setter)
-        -   [validate](#validate)
-        -   [init](#init)
-    -   [prop](#prop)
-    -   [bootstrap](#bootstrap)
-    -   [define](#define)
-    -   [render](#render-1)
-    -   [registry](#registry)
-        -   [define](#define-1)
-        -   [get](#get)
-    -   [proxy](#proxy)
+-   [DNA][1]
+    -   [BaseComponent][2]
+    -   [DOM][3]
+        -   [getComponentNode][4]
+        -   [getNodeComponent][5]
+        -   [connect][6]
+        -   [disconnect][7]
+        -   [update][8]
+        -   [createElement][9]
+        -   [appendChild][10]
+        -   [removeChild][11]
+        -   [insertBefore][12]
+        -   [replaceChild][13]
+        -   [setAttribute][14]
+        -   [removeAttribute][15]
+    -   [MIXINS][16]
+        -   [ComponentMixin][17]
+            -   [node][18]
+            -   [connectedCallback][19]
+            -   [disconnectedCallback][20]
+            -   [attributeChangedCallback][21]
+        -   [PropertiesMixin][22]
+            -   [constructor][23]
+            -   [connectedCallback][24]
+            -   [attributeChangedCallback][25]
+            -   [propertyChangedCallback][26]
+            -   [observeProperty][27]
+            -   [unobserveProperty][28]
+        -   [EventsMixin][29]
+            -   [constructor][30]
+            -   [connectedCallback][31]
+            -   [disconnectedCallback][32]
+            -   [delegate][33]
+            -   [trigger][34]
+        -   [StyleMixin][35]
+            -   [constructor][36]
+            -   [connectedCallback][37]
+        -   [TemplateMixin][38]
+            -   [connectedCallback][39]
+            -   [propertyChangedCallback][40]
+            -   [render][41]
+    -   [mix][42]
+    -   [Property][43]
+        -   [observe][44]
+        -   [unobserve][45]
+        -   [accepts][46]
+        -   [named][47]
+        -   [default][48]
+        -   [attribute][49]
+        -   [dispatch][50]
+        -   [getter][51]
+        -   [setter][52]
+        -   [validate][53]
+        -   [init][54]
+    -   [prop][55]
+    -   [bootstrap][56]
+    -   [define][57]
+    -   [render][58]
+    -   [registry][59]
+        -   [define][60]
+        -   [get][61]
+    -   [proxy][62]
 
 ## DNA
 
@@ -110,9 +110,9 @@ Retrieve a HTMLElement instance from a component instance.
 
 **Parameters**
 
--   `elem` **[Object](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object)** The component instance.
+-   `elem` **[Object][63]** The component instance.
 
-Returns **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** The node for the component instance.
+Returns **[HTMLElement][64]** The node for the component instance.
 
 #### getNodeComponent
 
@@ -120,9 +120,9 @@ Retrieve a component instance from a HTMLElement instance.
 
 **Parameters**
 
--   `elem` **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** The node instance.
+-   `elem` **[HTMLElement][64]** The node instance.
 
-Returns **[Object](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object)** The component for the node instance.
+Returns **[Object][63]** The component for the node instance.
 
 #### connect
 
@@ -130,9 +130,9 @@ An helper for dynamically trigger the `connectedCallback` reaction on components
 
 **Parameters**
 
--   `element` **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** The attached node.
+-   `element` **[HTMLElement][64]** The attached node.
 
-Returns **[Boolean](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** The callback has been triggered.
+Returns **[Boolean][65]** The callback has been triggered.
 
 #### disconnect
 
@@ -140,9 +140,9 @@ An helper for dynamically trigger the `disconnectedCallback` reaction on compone
 
 **Parameters**
 
--   `element` **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** The detached node.
+-   `element` **[HTMLElement][64]** The detached node.
 
-Returns **[Boolean](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** The callback has been triggered.
+Returns **[Boolean][65]** The callback has been triggered.
 
 #### update
 
@@ -150,9 +150,9 @@ An helper for dynamically trigger the `attributeChangedCallback` reaction on com
 
 **Parameters**
 
--   `element` **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** The updated element.
+-   `element` **[HTMLElement][64]** The updated element.
 
-Returns **[Boolean](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** The callback has been triggered.
+Returns **[Boolean][65]** The callback has been triggered.
 
 #### createElement
 
@@ -160,9 +160,9 @@ Create a component instance.
 
 **Parameters**
 
--   `Ctr` **([Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function) \| [String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String))** The component constructor or tag name.
+-   `Ctr` **([Function][66] \| [String][67])** The component constructor or tag name.
 
-Returns **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** The component instance.
+Returns **[HTMLElement][64]** The component instance.
 
 #### appendChild
 
@@ -173,10 +173,10 @@ Dynamically append a node and call the `connectedCallback`.
 
 **Parameters**
 
--   `parent` **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** The parent element.
--   `element` **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** The element to append.
+-   `parent` **[HTMLElement][64]** The parent element.
+-   `element` **[HTMLElement][64]** The element to append.
 
-Returns **[Boolean](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** The node has been appended.
+Returns **[Boolean][65]** The node has been appended.
 
 #### removeChild
 
@@ -184,10 +184,10 @@ Dynamically remove a node and call the `disconnectedCallback`.
 
 **Parameters**
 
--   `parent` **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** The parent element.
--   `element` **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** The element to remove.
+-   `parent` **[HTMLElement][64]** The parent element.
+-   `element` **[HTMLElement][64]** The element to remove.
 
-Returns **[Boolean](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** The node has been removed.
+Returns **[Boolean][65]** The node has been removed.
 
 #### insertBefore
 
@@ -198,11 +198,11 @@ Dynamically insert a node before another and call all the reactions.
 
 **Parameters**
 
--   `parent` **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** The parent element.
--   `element` **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** The element to insert.
--   `refNode` **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** The node for positioning.
+-   `parent` **[HTMLElement][64]** The parent element.
+-   `element` **[HTMLElement][64]** The element to insert.
+-   `refNode` **[HTMLElement][64]** The node for positioning.
 
-Returns **[Boolean](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** The node has been appended.
+Returns **[Boolean][65]** The node has been appended.
 
 #### replaceChild
 
@@ -214,11 +214,11 @@ Dynamically replace a node with another and call all the reactions.
 
 **Parameters**
 
--   `parent` **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** The parent element.
--   `element` **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** The element to insert.
--   `refNode` **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** The node to replace.
+-   `parent` **[HTMLElement][64]** The parent element.
+-   `element` **[HTMLElement][64]** The element to insert.
+-   `refNode` **[HTMLElement][64]** The node to replace.
 
-Returns **[Boolean](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** The node has been appended.
+Returns **[Boolean][65]** The node has been appended.
 
 #### setAttribute
 
@@ -226,11 +226,11 @@ Dynamically update a node attribute and call all the reactions.
 
 **Parameters**
 
--   `element` **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** The element to update.
--   `name` **[String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The attribute name.
--   `value` **[String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The attribute value.
+-   `element` **[HTMLElement][64]** The element to update.
+-   `name` **[String][67]** The attribute name.
+-   `value` **[String][67]** The attribute value.
 
-Returns **[Boolean](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** The node has been updated.
+Returns **[Boolean][65]** The node has been updated.
 
 #### removeAttribute
 
@@ -238,10 +238,10 @@ Dynamically remove a node attribute and call all the reactions.
 
 **Parameters**
 
--   `element` **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** The element to update.
--   `name` **[String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The attribute name.
+-   `element` **[HTMLElement][64]** The element to update.
+-   `name` **[String][67]** The attribute name.
 
-Returns **[Boolean](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** The node has been updated.
+Returns **[Boolean][65]** The node has been updated.
 
 ### MIXINS
 
@@ -253,15 +253,17 @@ The base custom component mixins. Just add life cycles callback and `is` getter.
 
 **Parameters**
 
--   `SuperClass` **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The class to extend.
+-   `SuperClass` **[Function][66]** The class to extend.
 
-Returns **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The extended class.
+Returns **[Function][66]** The extended class.
 
 ##### node
 
+Type: [HTMLElement][64]
+
 **Properties**
 
--   `node` **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** Get component node reference.
+-   `node` **[HTMLElement][64]** Get component node reference.
 
 ##### connectedCallback
 
@@ -277,9 +279,9 @@ Fires when an attribute was added, removed, or updated.
 
 **Parameters**
 
--   `attrName` **[String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The changed attribute name.
--   `oldVal` **[String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The value of the attribute before the change.
--   `newVal` **[String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The value of the attribute after the change.
+-   `attrName` **[String][67]** The changed attribute name.
+-   `oldVal` **[String][67]** The value of the attribute before the change.
+-   `newVal` **[String][67]** The value of the attribute after the change.
 
 #### PropertiesMixin
 
@@ -287,7 +289,7 @@ Simple Custom Component for properties initialization via attributes.
 
 **Parameters**
 
--   `SuperClass` **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The class to extend.
+-   `SuperClass` **[Function][66]** The class to extend.
 
 **Examples**
 
@@ -313,7 +315,7 @@ console.log(element.name); // logs "Albert"
 ```
 ````
 
-Returns **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The extended class.
+Returns **[Function][66]** The extended class.
 
 ##### constructor
 
@@ -329,9 +331,9 @@ Sync attributes with properties.
 
 **Parameters**
 
--   `attrName` **[String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The changed attribute name.
--   `oldVal` **[String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The value of the attribute before the change.
--   `newVal` **[String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The value of the attribute after the change.
+-   `attrName` **[String][67]** The changed attribute name.
+-   `oldVal` **[String][67]** The value of the attribute before the change.
+-   `newVal` **[String][67]** The value of the attribute after the change.
 
 ##### propertyChangedCallback
 
@@ -341,9 +343,9 @@ Callback for property changes.
 
 **Parameters**
 
--   `propName` **[String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The changed property name.
--   `oldVal` **[String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The value of the property before the change.
--   `newVal` **[String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The value of the property after the change.
+-   `propName` **[String][67]** The changed property name.
+-   `oldVal` **[String][67]** The value of the property before the change.
+-   `newVal` **[String][67]** The value of the property after the change.
 
 ##### observeProperty
 
@@ -351,10 +353,10 @@ Create a listener for node's property changes.
 
 **Parameters**
 
--   `propName` **[string](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The property name to observe.
--   `callback` **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The callback to fire.
+-   `propName` **[string][67]** The property name to observe.
+-   `callback` **[Function][66]** The callback to fire.
 
-Returns **[Object](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object)** An object with `cancel` method.
+Returns **[Object][63]** An object with `cancel` method.
 
 ##### unobserveProperty
 
@@ -362,8 +364,8 @@ Remove a listener for node's property changes.
 
 **Parameters**
 
--   `propName` **[string](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The property name to unobserve.
--   `callback` **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The callback to remove.
+-   `propName` **[string][67]** The property name to unobserve.
+-   `callback` **[Function][66]** The callback to remove.
 
 #### EventsMixin
 
@@ -372,7 +374,7 @@ It also implement a `dispatchEvent` wrapper named `trigger`.
 
 **Parameters**
 
--   `SuperClass` **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The class to extend.
+-   `SuperClass` **[Function][66]** The class to extend.
 
 **Examples**
 
@@ -404,7 +406,7 @@ button.click(); // logs "button clicked"
 ```
 ````
 
-Returns **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The extended class.
+Returns **[Function][66]** The extended class.
 
 ##### constructor
 
@@ -424,9 +426,9 @@ Delegate events to the component descendents.
 
 **Parameters**
 
--   `evName` **[String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The name of the event to delegate.
--   `selector` **[String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** A CSS selector for descendents.
--   `callback` **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The callback to fire.
+-   `evName` **[String][67]** The name of the event to delegate.
+-   `selector` **[String][67]** A CSS selector for descendents.
+-   `callback` **[Function][66]** The callback to fire.
 
 ##### trigger
 
@@ -434,12 +436,12 @@ Delegate events to the component descendents.
 
 **Parameters**
 
--   `evName` **[String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The name of the event to fire.
--   `data` **[Object](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object)** A set of custom data to pass to the event.
--   `bubbles` **[Boolean](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** Should the event bubble throw the DOM tree.
--   `cancelable` **[Boolean](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** Can be the event cancel by a callback.
+-   `evName` **[String][67]** The name of the event to fire.
+-   `data` **[Object][63]** A set of custom data to pass to the event.
+-   `bubbles` **[Boolean][65]** Should the event bubble throw the DOM tree.
+-   `cancelable` **[Boolean][65]** Can be the event cancel by a callback.
 
-Returns **[Boolean](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** True if event propagation has not be stopped.
+Returns **[Boolean][65]** True if event propagation has not be stopped.
 
 #### StyleMixin
 
@@ -447,7 +449,7 @@ Simple Custom Component with css style handling using the `css` property.
 
 **Parameters**
 
--   `SuperClass` **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The class to extend.
+-   `SuperClass` **[Function][66]** The class to extend.
 
 **Examples**
 
@@ -473,7 +475,7 @@ element.appendChild(p); // text inside `p` gets the red color
 ```
 ````
 
-Returns **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The extended class.
+Returns **[Function][66]** The extended class.
 
 ##### constructor
 
@@ -489,7 +491,7 @@ Simple Custom Component with template handling using the `template` property.
 
 **Parameters**
 
--   `SuperClass` **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The class to extend.
+-   `SuperClass` **[Function][66]** The class to extend.
 
 **Examples**
 
@@ -516,7 +518,7 @@ console.log(element.innerHTML); // logs "<h1>Newton</h1>"
 ```
 ````
 
-Returns **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The extended class.
+Returns **[Function][66]** The extended class.
 
 ##### connectedCallback
 
@@ -532,7 +534,7 @@ Update Component child nodes.
 
 **Parameters**
 
--   `tpl` **([Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function) | any)** A template to use instead of `this.template`.
+-   `tpl` **([Function][66] | any)** A template to use instead of `this.template`.
 
 ### mix
 
@@ -540,7 +542,7 @@ Mix a class with a mixin.
 
 **Parameters**
 
--   `superClass` **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The class to extend.
+-   `superClass` **[Function][66]** The class to extend.
 
 **Examples**
 
@@ -573,7 +575,7 @@ export class MixedClass extends mix(MySuperClass).with(Mixin) {
 ```
 ````
 
-Returns **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** A mixed class.
+Returns **[Function][66]** A mixed class.
 
 **Meta**
 
@@ -587,7 +589,7 @@ Type checking, validation, callbacks, events and attribute syncing.
 **Parameters**
 
 -   `ctrs`  
--   `A` **([Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function) \| [Array](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array))** single or a list of valid constructors for the property value.
+-   `A` **([Function][66] \| [Array][68])** single or a list of valid constructors for the property value.
 
 #### observe
 
@@ -595,7 +597,7 @@ Add a callback when the property changes.
 
 **Parameters**
 
--   `callback` **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The callback to trigger.
+-   `callback` **[Function][66]** The callback to trigger.
 
 Returns **Property** The property instance for chaining.
 
@@ -605,7 +607,7 @@ Remove a callback on property changes.
 
 **Parameters**
 
--   `callback` **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The callback to remove.
+-   `callback` **[Function][66]** The callback to remove.
 
 Returns **Property** The property instance for chaining.
 
@@ -615,9 +617,9 @@ Check if a property accepts a given type as value.
 
 **Parameters**
 
--   `Ctr` **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The constructor for the given type.
+-   `Ctr` **[Function][66]** The constructor for the given type.
 
-Returns **[Boolean](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** 
+Returns **[Boolean][65]** 
 
 #### named
 
@@ -627,7 +629,7 @@ invoked without arguments.
 
 **Parameters**
 
--   `name` **[String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The property name.
+-   `name` **[String][67]** The property name.
 
 Returns **Property** The property instance for chaining.
 
@@ -648,7 +650,7 @@ Invoked without arguments, it retrieve the name of the property.
 
 **Parameters**
 
--   `attrName` **[String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The attribute name. (optional, default `true`)
+-   `attrName` **[String][67]** The attribute name. (optional, default `true`)
 
 Returns **Property** The property instance for chaining.
 
@@ -658,7 +660,7 @@ Add a DOM event name to dispatch on changes.
 
 **Parameters**
 
--   `evName` **[String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The event name.
+-   `evName` **[String][67]** The event name.
 
 Returns **Property** The property instance for chaining.
 
@@ -669,7 +671,7 @@ By default, the property value will be return.
 
 **Parameters**
 
--   `callback` **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The property getter.
+-   `callback` **[Function][66]** The property getter.
 
 Returns **Property** The property instance for chaining.
 
@@ -681,7 +683,7 @@ without any modification.
 
 **Parameters**
 
--   `callback` **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The property setter.
+-   `callback` **[Function][66]** The property setter.
 
 Returns **Property** The property instance for chaining.
 
@@ -693,7 +695,7 @@ or `false` if unaccaptable.
 
 **Parameters**
 
--   `callback` **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The property validtor.
+-   `callback` **[Function][66]** The property validtor.
 
 Returns **Property** The property instance for chaining.
 
@@ -704,7 +706,7 @@ Set the default value if provided.
 
 **Parameters**
 
--   `scope` **[Object](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object)** The scope which needs to be bound with the property.
+-   `scope` **[Object][63]** The scope which needs to be bound with the property.
 
 ### prop
 
@@ -712,7 +714,7 @@ Helper method for Property creation.
 
 **Parameters**
 
--   `ctrs` **([Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function) \| [Array](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array))** A single or a list of valid constructors for the property value.
+-   `ctrs` **([Function][66] \| [Array][68])** A single or a list of valid constructors for the property value.
 
 **Properties**
 
@@ -729,8 +731,8 @@ Instantiate all defined components in a DOM tree.
 
 **Parameters**
 
--   `root` **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** The root Node of the tree.
--   `beforeConnectCallback` **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** A callback called before connecting every component
+-   `root` **[HTMLElement][64]** The root Node of the tree.
+-   `beforeConnectCallback` **[Function][66]** A callback called before connecting every component
 
 Returns **void** 
 
@@ -742,9 +744,9 @@ Register a new component.
 
 -   `tagName`  
 -   `Component`  
--   `config` **[Object](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object)** Optional component configuration.
--   `name` **[String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The id of the component.
--   `Ctr` **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The component constructor.
+-   `config` **[Object][63]** Optional component configuration.
+-   `name` **[String][67]** The id of the component.
+-   `Ctr` **[Function][66]** The component constructor.
 
 ### render
 
@@ -752,16 +754,16 @@ Create and append a new component instance.
 
 **Parameters**
 
--   `node` **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** The parent node.
--   `Component` **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The component constructor.
--   `props` **[Object](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object)** Optional set of properties to set to the component.
+-   `node` **[HTMLElement][64]** The parent node.
+-   `Component` **[Function][66]** The component constructor.
+-   `props` **[Object][63]** Optional set of properties to set to the component.
 
-Returns **[HTMLElement](https://developer.mozilla.org/docs/Web/HTML/Element)** The new component instance.
+Returns **[HTMLElement][64]** The new component instance.
 
 ### registry
 
 A custom components registry.
-It replicates the [CustomElementRegistry interface](https://www.w3.org/TR/custom-elements/#custom-elements-api).
+It replicates the [CustomElementRegistry interface][69].
 
 #### define
 
@@ -769,9 +771,9 @@ Register a new component.
 
 **Parameters**
 
--   `name` **[String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The id of the component.
--   `Ctr` **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The component constructor.
--   `config` **[Object](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object)** Optional component configuration. (optional, default `{}`)
+-   `name` **[String][67]** The id of the component.
+-   `Ctr` **[Function][66]** The component constructor.
+-   `config` **[Object][63]** Optional component configuration. (optional, default `{}`)
 
 #### get
 
@@ -779,10 +781,10 @@ Retrieve a component constructor by id.
 
 **Parameters**
 
--   `name` **[String](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The component id.
--   `full` **[Boolean](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean)** Get the full component descriptor.
+-   `name` **[String][67]** The component id.
+-   `full` **[Boolean][65]** Get the full component descriptor.
 
-Returns **([Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function) \| [Object](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object))** The component constructor or a component descriptor.
+Returns **([Function][66] \| [Object][63])** The component constructor or a component descriptor.
 
 ### proxy
 
@@ -790,14 +792,158 @@ Add HTMLElement properties and methods proxies to a prototype.
 
 **Parameters**
 
--   `Component` **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The component class to proxy.
+-   `Component` **[Function][66]** The component class to proxy.
 
-Returns **[Function](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function)** The updated class.
+Returns **[Function][66]** The updated class.
 
 ## 
 
 DNA
-(c) 2015-2017 Chialab (<http://www.chialab.it>) <mailto:dev@chialab.io>
-<http://dna.chialab.io>
+(c) 2015-2017 Chialab ([http://www.chialab.it][70]) [dev@chialab.io][71]
+[http://dna.chialab.io][72]
 
 Evolution-based components.
+
+[1]: #dna
+
+[2]: #basecomponent
+
+[3]: #dom
+
+[4]: #getcomponentnode
+
+[5]: #getnodecomponent
+
+[6]: #connect
+
+[7]: #disconnect
+
+[8]: #update
+
+[9]: #createelement
+
+[10]: #appendchild
+
+[11]: #removechild
+
+[12]: #insertbefore
+
+[13]: #replacechild
+
+[14]: #setattribute
+
+[15]: #removeattribute
+
+[16]: #mixins
+
+[17]: #componentmixin
+
+[18]: #node
+
+[19]: #connectedcallback
+
+[20]: #disconnectedcallback
+
+[21]: #attributechangedcallback
+
+[22]: #propertiesmixin
+
+[23]: #constructor
+
+[24]: #connectedcallback-1
+
+[25]: #attributechangedcallback-1
+
+[26]: #propertychangedcallback
+
+[27]: #observeproperty
+
+[28]: #unobserveproperty
+
+[29]: #eventsmixin
+
+[30]: #constructor-1
+
+[31]: #connectedcallback-2
+
+[32]: #disconnectedcallback-1
+
+[33]: #delegate
+
+[34]: #trigger
+
+[35]: #stylemixin
+
+[36]: #constructor-2
+
+[37]: #connectedcallback-3
+
+[38]: #templatemixin
+
+[39]: #connectedcallback-4
+
+[40]: #propertychangedcallback-1
+
+[41]: #render
+
+[42]: #mix
+
+[43]: #property
+
+[44]: #observe
+
+[45]: #unobserve
+
+[46]: #accepts
+
+[47]: #named
+
+[48]: #default
+
+[49]: #attribute
+
+[50]: #dispatch
+
+[51]: #getter
+
+[52]: #setter
+
+[53]: #validate
+
+[54]: #init
+
+[55]: #prop
+
+[56]: #bootstrap
+
+[57]: #define
+
+[58]: #render-1
+
+[59]: #registry
+
+[60]: #define-1
+
+[61]: #get
+
+[62]: #proxy
+
+[63]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object
+
+[64]: https://developer.mozilla.org/docs/Web/HTML/Element
+
+[65]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Boolean
+
+[66]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function
+
+[67]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String
+
+[68]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
+
+[69]: https://www.w3.org/TR/custom-elements/#custom-elements-api
+
+[70]: http://www.chialab.it
+
+[71]: mailto:dev@chialab.io
+
+[72]: http://dna.chialab.io
