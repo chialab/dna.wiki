@@ -57,15 +57,15 @@ console.log(elem.fullname);
 The [`prop`](DNA#static-propctrs--property) helper instantiate a private Property class with some methods for definition. All methods return the instance, so a definition chain can be built.
 
 ```js
-prop([String, Number]) // prop helper param is a constructor or a list of constructor for value validation
-    .named('prop') // define the property name
-    .validate((val) => val}) // define a custom validation property
-    .default(2) // define a default value for the property
-    .attribute('data-prop') // define an attribute to sync (blank: the property name)
+prop([String, Number])                     // prop helper param is a constructor or a list of constructor for value validation
+    .named('prop')                         // define the property name
+    .validate((val) => val})               // define a custom validation property
+    .default(2)                            // define a default value for the property
+    .attribute('data-prop')                // define an attribute to sync (blank: the property name)
     .observe((prop, oldVal, newVal) => {}) // define an observer for the property
-    .dispatch('prop-changed') // define a DOM event to trigger on property changed
-    .getter((prop) => prop.value) // define a custom getter
-    .setter((val) => val) // define a custom setter
+    .dispatch('prop-changed')              // define a DOM event to trigger on property changed
+    .getter((prop) => prop.value)          // define a custom getter
+    .setter((val) => val)                  // define a custom setter
 ```
 
 On creation, DNA auto set the property name using the relative key in the `properties` getter.
