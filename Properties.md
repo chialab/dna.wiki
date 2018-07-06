@@ -6,6 +6,7 @@ But defining class properties as getters and setters can be redundant just witho
 
 With the [`prop`](DNA#static-propctrs--property) helper and [`PropertiesMixin`](DNA.MIXINS.PropertiesMixin), DNA can set up a strong property system: during the initialization it will search for `properties` member in all the prototype chain (so you can inherit properties from super classes or other mixins) and define instance's getters and setters through the [`prop`](DNA#static-propctrs--property) helper.
 ```js
+// component.js
 import { prop, BaseComponent, define } from '@dnajs/core';
 
 export class MyComponent extends BaseComponent {
@@ -34,8 +35,11 @@ export class MyComponent extends BaseComponent {
 }
 
 define('my-component', MyComponent);
+```
 
-// ---
+```js
+// index.js
+import { MyComponent } from './component.js';
 
 let elem = new MyComponent();
 elem.firstName = 'Alan';
