@@ -47,14 +47,18 @@ import { BaseComponent } from '@dnajs/core';
 class MyComponent extends BaseComponent {
     connectedCallback() {
         super.connectedCallback();
-        this._onClick = () => alert('hello!');
-        this.node.addEventListener('click', this._onClick);
+        this.node.addEventListener('click', this.onClick);
     }
+
+    onClick() {
+         alert('hello!')
+    }
+
     disconnectedCallback() {
         // exec all BaseComponent callbacks
         super.disconnectedCallback();
 
-        this.node.removeEventListener('click', this._onClick);
+        this.node.removeEventListener('click', this.onClick);
     }
 }
 ```
@@ -70,7 +74,10 @@ class MyComponent extends BaseComponent {
     static get observedAttributes() {
         return ['hidden', 'active'];
     }
+
     attributeChangedCallback(attrName, oldValue, newValue) {
+        // exec all BaseComponent callbacks
+        super.attributeChangedCallback(attrName, oldValue, newValue);
         // custom attribute handling
         if (attrName === 'hidden') {
             if (newValue === '') {
@@ -78,9 +85,6 @@ class MyComponent extends BaseComponent {
             } else {
                 this.style.display = 'block';
             }
-        } else {
-            // exec all BaseComponent callbacks
-            super.attributeChangedCallback(attrName, oldValue, newValue);
         }
     }
 }
