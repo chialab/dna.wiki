@@ -7,7 +7,7 @@ Although DNA works well used via CDN as a global object of the browser page, in 
 ### Create the project
 ```sh
 # Create project structure
-mkdir dna-sample && cd dna-sample
+mkdir sample && cd sample
 mkdir app && mkdir dist
 # Install dev dependencies
 npm install webpack -g
@@ -21,7 +21,7 @@ Webpack is a powerful tool that can do a lot of thing, so we have to configure i
 
 ```sh
 # Install dependencies
-npm install -D babel-loader babel-core babel-preset-es2015
+npm install -D babel-loader babel-core babel-preset-env
 # Create config files
 touch webpack.config.js
 ```
@@ -39,7 +39,7 @@ module.exports = {
                 loader: 'babel-loader',
                 query: {
                     presets: [
-                        ['es2015', { modules: false }],
+                        ['env', { modules: false }],
                     ],
                 },
             },
@@ -133,8 +133,6 @@ define('hello-world', HelloWorld);
 ```js
 import { HelloWorld } from './components/hello-world/hello-world';
 import { render } from '@dnajs/idom';
-// import DNA idom implementation
-import '@dnajs/idom/observer';
 
 // render a HelloWorld instance into the document body.
 render(document.body, HelloWorld);
