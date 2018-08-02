@@ -43,21 +43,54 @@ define('my-component', MyComponent);
 ### Use external JSX template
 
 It is possible to import an external JSX template in a DNA component class.
-In order to do that, we have to first install a babel preset able to handle external JSX files, like [@chialab/babel-preset](https://github.com/Chialab/babel-preset):
-```sh
-npm install @chialab/babel-preset -D
+In order to do that, we have to first install a babel preset able to handle external JSX files, and babel packages above version 7. Our `package.json` will look like this:
+
+**package.json**
+```json
+{
+  "name": "dna-sample",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@babel/core": "^7.0.0-beta.55",
+    "@babel/plugin-transform-react-jsx": "^7.0.0-beta.55",
+    "@babel/preset-env": "^7.0.0-beta.55",
+    "@chialab/babel-preset": "^1.0.1",
+    "babel-loader": "^8.0.0-beta.4",
+    "webpack": "^4.16.3",
+    "webpack-cli": "^3.1.0"
+  },
+  "dependencies": {
+    "@dnajs/idom": "^2.7.9"
+  }
+}
+
 ```
 
-And add to the `.babelrc` file the preset. Our `.babel.rc` will look like this:
+Install the dependencies.
+```sh
+npm install
+```
+
+And modify the `.babelrc` in order to add the preset
+**.babelrc**
 ```js
 {
-    "presets": [
-        ["@chialab/babel-preset"]
-    ],
-    "plugins": [
-        ["transform-react-jsx", { "pragma": "IDOM.h" }]
-    ]
+    "presets": [[
+        "module:@chialab/babel-preset", {
+            "pragma": "IDOM.h",
+            "pragmaModule": "@dnajs/idom"
+        }
+    ]]
 }
+
 ```
 
 Then we create the template:
@@ -71,7 +104,20 @@ Then we create the template:
 
 And we can import it and use it as the Component template:
 ```js
-WIP
+import { BaseComponent, define, IDOM } from '@dnajs/idom';
+import template from './hello-world.jsx';
+
+export class HelloWorld extends BaseComponent {
+    connectedCallback() {
+        super.connectedCallback();
+    }
+
+    get template() {
+        return template;
+    }
+}
+define('hello-world', HelloWorld);
+
 ```
 
 
