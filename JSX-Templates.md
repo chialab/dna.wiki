@@ -39,3 +39,41 @@ class MyComponent extends BaseComponent {
 
 define('my-component', MyComponent);
 ```
+
+### Use external JSX template
+
+It is possible to import an external JSX template in a DNA component class.
+In order to do that, we have to first install a babel preset able to handle external JSX files, like [@chialab/babel-preset](https://github.com/Chialab/babel-preset):
+```sh
+npm install @chialab/babel-preset -D
+```
+
+And add to the `.babelrc` file the preset. Our `.babel.rc` will look like this:
+```js
+{
+    "presets": [
+        ["@chialab/babel-preset"]
+    ],
+    "plugins": [
+        ["transform-react-jsx", { "pragma": "IDOM.h" }]
+    ]
+}
+```
+
+Then we create the template:
+
+**hello-world.jsx**
+```js
+<div>
+    <h1> Hello World! </h1>
+</div>
+```
+
+And we can import it and use it as the Component template:
+```js
+WIP
+```
+
+
+
+
