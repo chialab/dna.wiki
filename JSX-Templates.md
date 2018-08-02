@@ -130,11 +130,12 @@ Then we create the template:
 ```
 
 And we can import it and use it as the Component template:
+
+**hello-world.js**
 ```js
 import { BaseComponent, define, IDOM } from '@dnajs/idom';
 import template from './hello-world.jsx';
 
-**hello-world.js**
 export class HelloWorld extends BaseComponent {
     connectedCallback() {
         super.connectedCallback();
@@ -145,6 +146,51 @@ export class HelloWorld extends BaseComponent {
     }
 }
 define('hello-world', HelloWorld);
+
+```
+
+### Conditions and loops in JSX
+
+It is common to use conditions or loops inside JSX templates in order to create dynamic views based on variables.
+We can define some properties..
+
+**hello-world.js**
+```js
+import { BaseComponent, define, IDOM, prop } from '@dnajs/idom';
+import template from './hello-world.jsx';
+
+export class HelloWorld extends BaseComponent {
+    connectedCallback() {
+        super.connectedCallback();
+    }
+
+    get properties() {
+        return {
+            elements: prop(Array).default(['Hello', 'World']),
+            hasToShowHelloWorld: prop(Boolean).default(true),
+            sayMyName: prop(Boolean).default(true),
+        };
+    }
+
+    get template() {
+        return template;
+    }
+}
+define('hello-world', HelloWorld);
+
+```
+
+.. that we can access from the JSX through the `this` keyword. We can also access every method of the component class.
+
+**hello-world.jsx**
+```
+[
+    this.hasToShowHelloWorld ?
+        this.elements.map(element => <h1> {element} </h1>)
+        :
+        <div> I don't wanna show an Hello World! </div>,
+    this.sayMyName && <h2> I'm a DNA component </h2>,
+];
 
 ```
 
