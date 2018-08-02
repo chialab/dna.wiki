@@ -60,7 +60,6 @@ In order to do that, we have to first install a babel preset able to handle exte
   "license": "ISC",
   "devDependencies": {
     "@babel/core": "^7.0.0-beta.55",
-    "@babel/plugin-transform-react-jsx": "^7.0.0-beta.55",
     "@babel/preset-env": "^7.0.0-beta.55",
     "@chialab/babel-preset": "^1.0.1",
     "babel-loader": "^8.0.0-beta.4",
@@ -80,16 +79,44 @@ npm install
 ```
 
 And modify the `.babelrc` in order to add the preset
+
 **.babelrc**
 ```js
 {
     "presets": [[
         "module:@chialab/babel-preset", {
             "pragma": "IDOM.h",
-            "pragmaModule": "@dnajs/idom"
+            "pragmaModule": "@dnajs/idom",
+            "targets": { "node": "current" }
         }
     ]]
 }
+
+```
+
+Also we have to modify our Webpack configuration file in order to admit `.jsx` files:
+
+**webpack.config.js**
+```js
+const path = require('path');
+const webpack = require('webpack');
+
+module.exports = {
+    context: path.join(__dirname, 'app'),
+    module: {
+        rules: [
+            {
+                test: /\.jsx?$/,
+                loader: 'babel-loader',
+            },
+        ],
+    },
+    resolve: {
+        modules: [
+            path.join(__dirname, 'node_modules'),
+        ],
+    },
+};
 
 ```
 
