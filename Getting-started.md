@@ -2,7 +2,7 @@
 
 ## Setup a project
 
-Although DNA works well used via CDN as a global object of the browser page, in order to build a large scale application you may need a project with bundlers, dev tools, preprocessors and more. In this guide we will use npm and [Webpack 2](https://webpack.js.org/) for all of this needs (by the way, DNA still be compatible with other tools like RollupJS, Babel CLI, Browserify...).
+Although DNA works well used via CDN as a global object of the browser page, in order to build a large scale application you may need a project with bundlers, dev tools, preprocessors and more. In this guide we will use npm and [Webpack](https://webpack.js.org/) for all of this needs (by the way, DNA still be compatible with other tools like RollupJS, Babel CLI, Browserify...).
 
 ### Create the project
 ```sh
