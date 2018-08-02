@@ -107,6 +107,7 @@ And we can import it and use it as the Component template:
 import { BaseComponent, define, IDOM } from '@dnajs/idom';
 import template from './hello-world.jsx';
 
+**hello-world.js**
 export class HelloWorld extends BaseComponent {
     connectedCallback() {
         super.connectedCallback();
