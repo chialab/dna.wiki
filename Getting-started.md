@@ -127,7 +127,6 @@ export class HelloWorld extends BaseComponent {
 
 // now we define our component.
 define('hello-world', HelloWorld);
-// then we can render an <hello-world/> component on HTML/JSX or use his class name 'HelloWorld' in JS.
 ```
 
 **app/index.js**
@@ -151,9 +150,11 @@ render(document.body, HelloWorld);
 ```
 
 ## GoGoGo!
-Now it is all set. Just build our simple application and navigate it in your browser:
+Now it is all set. Just build our simple application..
 ```sh
 webpack app/index.js -o dist/bundle.js
-// opening index.html we can see the 'Hello' log in the console. Our component has been successfully loaded!
+```
+..and navigating index.html we can see the 'Hello' log in the console. Our component has been successfully loaded!
+```sh
 open dist/index.html
 ```
