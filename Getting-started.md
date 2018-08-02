@@ -117,12 +117,12 @@ import { BaseComponent, define } from '@dnajs/idom';
 
 // define and export our component class extending the DNA's BaseComponent.
 export class HelloWorld extends BaseComponent {
-     // the component is in the DOM.
-     connectedCallback() {
-         // call the super `BaseComponent` callback.
-         super.connectedCallback();
-         console.log('Hello!');
-     }
+    // the component is in the DOM.
+    connectedCallback() {
+        // call the super `BaseComponent` callback.
+        super.connectedCallback();
+        console.log('Hello!');
+    }
 }
 
 // define the component:
