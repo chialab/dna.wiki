@@ -152,7 +152,7 @@ define('hello-world', HelloWorld);
 ### Conditions and loops in JSX
 
 It is common to use conditions or loops inside JSX templates so we can create amazing dynamic views based on variables.
-We can define some properties..
+We can define some properties...
 
 **hello-world.js**
 ```js
@@ -184,7 +184,7 @@ define('hello-world', HelloWorld);
 
 ```
 
-.. that we can access from the JSX through the `this` keyword. We can also access every method of the component class.
+...that we can access from the JSX through the `this` keyword. We can also access every method of the component class.
 
 **hello-world.jsx**
 ```jsx
