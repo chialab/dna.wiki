@@ -150,11 +150,9 @@ render(document.body, HelloWorld);
 ```
 
 ## GoGoGo!
-Now it is all set. Just build our simple application..
+Now it is all set. Just build our simple application and open index.html.
 ```sh
 webpack app/index.js -o dist/bundle.js
-```
-..and navigating index.html we can see the 'Hello' log in the console. Our component has been successfully loaded!
-```sh
 open dist/index.html
 ```
+We can see the 'Hello' log in the console. Our component has been successfully loaded!
