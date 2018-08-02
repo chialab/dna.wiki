@@ -125,7 +125,8 @@ export class HelloWorld extends BaseComponent {
     }
 }
 
-// define the component:
+// define the component.
+// 'hello-world' is the component 'element' name (<hello-world/>), while 'HelloWorld' is the component class name
 define('hello-world', HelloWorld);
 ```
 
