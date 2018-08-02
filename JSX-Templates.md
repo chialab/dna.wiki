@@ -123,7 +123,7 @@ module.exports = {
 Then we create the template:
 
 **hello-world.jsx**
-```js
+```jsx
 <div>
     <h1> Hello World! </h1>
 </div>
@@ -183,7 +183,7 @@ define('hello-world', HelloWorld);
 .. that we can access from the JSX through the `this` keyword. We can also access every method of the component class.
 
 **hello-world.jsx**
-```
+```jsx
 [
     this.hasToShowHelloWorld ?
         this.elements.map(element => <h1> {element} </h1>)
