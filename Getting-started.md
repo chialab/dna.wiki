@@ -10,7 +10,7 @@ Although DNA works well used via CDN as a global object of the browser page, in 
 mkdir sample && cd sample
 mkdir app && mkdir dist
 # Install dev dependencies
-npm install webpack -g
+npm install webpack webpack-cli --save-dev
 npm init -y
 ```
 
@@ -125,9 +125,9 @@ export class HelloWorld extends BaseComponent {
     }
 }
 
-// define the component.
-// 'hello-world' is the component 'element' name (<hello-world/>), while 'HelloWorld' is the component class name
+// now we define our component.
 define('hello-world', HelloWorld);
+// then we can render an <hello-world/> component on HTML/JSX or use his class name 'HelloWorld' in JS.
 ```
 
 **app/index.js**
@@ -153,6 +153,7 @@ render(document.body, HelloWorld);
 ## GoGoGo!
 Now it is all set. Just build our simple application and navigate it in your browser:
 ```sh
-webpack app/index.js dist/bundle.js
+webpack app/index.js -o dist/bundle.js
+// opening index.html we can see the 'Hello' log in the console. Our component has been successfully loaded!
 open dist/index.html
 ```
