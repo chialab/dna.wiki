@@ -172,6 +172,10 @@ export class HelloWorld extends BaseComponent {
         };
     }
 
+    getCurrentTimeString() {
+        return `Current Time is:${Date.now()}`;   
+    }
+
     get template() {
         return template;
     }
@@ -190,6 +194,7 @@ define('hello-world', HelloWorld);
         :
         <div> I don't wanna show an Hello World! </div>,
     this.sayMyName && <h2> I'm a DNA component </h2>,
+    <h3> {this.getCurrentTimeString()} </h3>,
 ];
 
 ```
