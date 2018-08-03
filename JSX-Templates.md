@@ -43,7 +43,7 @@ define('my-component', MyComponent);
 ### Use external JSX template
 
 For a better code organization and reusability, it is possible to use external JSX templates in a DNA component class.
-In order to do that, we have to first have a JSX files transpiler, like `babel` above version 7. Our `package.json` will look like this:
+In order to do that, we have to first have a JSX transpiler, like `babel`. Our `package.json` will look like this:
 
 **package.json**
 ```json
