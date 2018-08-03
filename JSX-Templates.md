@@ -43,7 +43,7 @@ define('my-component', MyComponent);
 ### Use external JSX template
 
 For a better code organization and reusability, it is possible to use external JSX templates in a DNA component class.
-In order to do that, we have to first have a JSX transpiler, like `babel`. Our `package.json` will look like this:
+In order to do that, we have to first have a JSX transpiler, like `babel`, and use specific babel presets that we collect in [this custom preset](https://github.com/Chialab/babel-preset). Our `package.json` will look like this:
 
 **package.json**
 ```json
@@ -78,7 +78,7 @@ Install the dependencies.
 npm install
 ```
 
-And modify the `.babelrc` in order to add the preset
+And modify the `.babelrc` in order to add our preset.
 
 **.babelrc**
 ```js
@@ -94,7 +94,7 @@ And modify the `.babelrc` in order to add the preset
 
 ```
 
-Also we have to modify our Webpack configuration file in order to admit `.jsx` files:
+Also we have to modify our Webpack configuration file in order to use `.jsx` files:
 
 **webpack.config.js**
 ```js
@@ -129,7 +129,7 @@ Then we create the template:
 </div>
 ```
 
-And we can import it and use it as the Component template:
+We can finally import it and use it as the component's template:
 
 **hello-world.js**
 ```js
@@ -151,8 +151,8 @@ define('hello-world', HelloWorld);
 
 ### Conditions and loops in JSX
 
-It is common to use conditions or loops inside JSX templates so we can create amazing dynamic views based on variables.
-We can define some properties...
+It is common to use conditions or loops inside JSX templates so we can create amazing dynamic views.
+In the component we define some properties.
 
 **hello-world.js**
 ```js
@@ -183,8 +183,7 @@ export class HelloWorld extends BaseComponent {
 define('hello-world', HelloWorld);
 
 ```
-
-...that we can access from the JSX through the `this` keyword. We can also access every method of the component class.
+That we can access from the external template through the `this` keyword. We can also access every method of the component class in the same way.
 
 **hello-world.jsx**
 ```jsx
