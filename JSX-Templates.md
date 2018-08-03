@@ -42,8 +42,8 @@ define('my-component', MyComponent);
 
 ### Use external JSX template
 
-It is possible to import an external JSX template in a DNA component class.
-In order to do that, we have to first install a babel preset able to handle external JSX files, and babel packages above version 7. Our `package.json` will look like this:
+For a better code organization and reusability, it is possible to use external JSX templates in a DNA component class.
+In order to do that, we have to first have a JSX files transpiler, like `babel` above version 7. Our `package.json` will look like this:
 
 **package.json**
 ```json
