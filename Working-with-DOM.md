@@ -69,11 +69,11 @@ define('my-component', MyComponent);
 import { MyComponent } from './components/hello-world/hello-world';
 import { render, DOM } from '@dnajs/idom';
 
-// render a HelloWorld instance into the document body.
 render(document.body, MyComponent);
 
 document.addEventListener('click', () => {
     const myComponentElement = document.body.querySelector('my-component');
+    // access component instance from element's node
     const myComponent = DOM.getNodeComponent(myComponentElement);
     console.log('This is my component instance', myComponent);
 });
