@@ -47,11 +47,15 @@ export class MyComponent extends BaseComponent {
 
     get events() {
         return {
-            'change .my-component input': (ev) => {
-                const divElement = document.createElement('div');
+             'change .my-component input': (ev) => {
+                let divElement = document.querySelector('#string-div');
+                if (!divElement) {
+                    divElement = document.createElement('div');
+                    divElement.setAttribute('id', 'string-div');
+                    // this.node === DOM.getComponentNode(this)
+                    this.node.appendChild(divElement);
+                }
                 divElement.innerText = `You selected ${ev.target.value} date. Are you sure?`;
-                // this.node === DOM.getComponentNode(this)
-                this.node.appendChild(divElement);
             },
         };
     }
@@ -71,7 +75,7 @@ render(document.body, MyComponent);
 document.addEventListener('click', () => {
     const myComponentElement = document.body.querySelector('my-component');
     const myComponent = DOM.getNodeComponent(myComponentElement);
-    console.log(`This is my component instance: ${myComponent}`);
+    console.log('This is my component instance', myComponent);
 });
 ```
 
