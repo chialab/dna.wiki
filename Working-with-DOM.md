@@ -75,7 +75,7 @@ document.addEventListener('click', () => {
 });
 ```
 
-We can now run webpack and see the output at `dist/index.html`.
+Now we can run `webpack` and see the output at `dist/index.html`.
 
 ```sh
 npx webpack app/index.js -o dist/bundle.js
