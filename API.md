@@ -32,97 +32,102 @@
             -   [Parameters][28]
         -   [removeAttribute][29]
             -   [Parameters][30]
-    -   [MIXINS][31]
-        -   [ComponentMixin][32]
-            -   [Parameters][33]
-            -   [node][34]
-                -   [Properties][35]
-            -   [isConnected][36]
-                -   [Properties][37]
-            -   [connectedCallback][38]
-            -   [disconnectedCallback][39]
-            -   [attributeChangedCallback][40]
-                -   [Parameters][41]
-        -   [PropertiesMixin][42]
-            -   [Parameters][43]
-            -   [Examples][44]
-            -   [constructor][45]
-            -   [connectedCallback][46]
-            -   [attributeChangedCallback][47]
-                -   [Parameters][48]
-            -   [propertyChangedCallback][49]
-                -   [Parameters][50]
-            -   [observeProperty][51]
-                -   [Parameters][52]
-            -   [unobserveProperty][53]
-                -   [Parameters][54]
-        -   [EventsMixin][55]
-            -   [Parameters][56]
-            -   [Examples][57]
-            -   [constructor][58]
-            -   [connectedCallback][59]
-            -   [disconnectedCallback][60]
-            -   [delegate][61]
-                -   [Parameters][62]
-            -   [trigger][63]
-                -   [Parameters][64]
-        -   [StyleMixin][65]
+    -   [Property][31]
+        -   [Parameters][32]
+        -   [observe][33]
+            -   [Parameters][34]
+        -   [unobserve][35]
+            -   [Parameters][36]
+        -   [accepts][37]
+            -   [Parameters][38]
+        -   [named][39]
+            -   [Parameters][40]
+        -   [default][41]
+            -   [Parameters][42]
+        -   [attribute][43]
+            -   [Parameters][44]
+        -   [dispatch][45]
+            -   [Parameters][46]
+        -   [getter][47]
+            -   [Parameters][48]
+        -   [setter][49]
+            -   [Parameters][50]
+        -   [validate][51]
+            -   [Parameters][52]
+        -   [init][53]
+            -   [Parameters][54]
+    -   [prop][55]
+        -   [Parameters][56]
+        -   [Properties][57]
+    -   [bootstrap][58]
+        -   [Parameters][59]
+    -   [define][60]
+        -   [Parameters][61]
+    -   [render][62]
+        -   [Parameters][63]
+    -   [MIXINS][64]
+        -   [ComponentMixin][65]
             -   [Parameters][66]
-            -   [Examples][67]
-            -   [constructor][68]
-            -   [connectedCallback][69]
-        -   [TemplateMixin][70]
-            -   [Parameters][71]
-            -   [Examples][72]
-            -   [connectedCallback][73]
-            -   [propertyChangedCallback][74]
-            -   [render][75]
-                -   [Parameters][76]
-    -   [mix][77]
-        -   [Parameters][78]
-        -   [Examples][79]
-    -   [Property][80]
-        -   [Parameters][81]
-        -   [observe][82]
-            -   [Parameters][83]
-        -   [unobserve][84]
-            -   [Parameters][85]
-        -   [accepts][86]
-            -   [Parameters][87]
-        -   [named][88]
+            -   [node][67]
+                -   [Properties][68]
+            -   [isConnected][69]
+                -   [Properties][70]
+            -   [connectedCallback][71]
+            -   [disconnectedCallback][72]
+            -   [attributeChangedCallback][73]
+                -   [Parameters][74]
+        -   [PropertiesMixin][75]
+            -   [Parameters][76]
+            -   [Examples][77]
+            -   [constructor][78]
+            -   [connectedCallback][79]
+            -   [attributeChangedCallback][80]
+                -   [Parameters][81]
+            -   [propertyChangedCallback][82]
+                -   [Parameters][83]
+            -   [observeProperty][84]
+                -   [Parameters][85]
+            -   [unobserveProperty][86]
+                -   [Parameters][87]
+        -   [EventsMixin][88]
             -   [Parameters][89]
-        -   [default][90]
-            -   [Parameters][91]
-        -   [attribute][92]
-            -   [Parameters][93]
-        -   [dispatch][94]
-            -   [Parameters][95]
-        -   [getter][96]
-            -   [Parameters][97]
-        -   [setter][98]
+            -   [Examples][90]
+            -   [constructor][91]
+            -   [connectedCallback][92]
+            -   [disconnectedCallback][93]
+            -   [delegate][94]
+                -   [Parameters][95]
+            -   [trigger][96]
+                -   [Parameters][97]
+        -   [StyleMixin][98]
             -   [Parameters][99]
-        -   [validate][100]
-            -   [Parameters][101]
-        -   [init][102]
-            -   [Parameters][103]
-    -   [prop][104]
-        -   [Parameters][105]
-        -   [Properties][106]
-    -   [bootstrap][107]
-        -   [Parameters][108]
-    -   [define][109]
-        -   [Parameters][110]
-    -   [render][111]
-        -   [Parameters][112]
-    -   [registry][113]
-        -   [define][114]
-            -   [Parameters][115]
-        -   [get][116]
-            -   [Parameters][117]
-    -   [proxy][118]
-        -   [Parameters][119]
--   [lifeCycle][120]
-    -   [Parameters][121]
+            -   [Examples][100]
+            -   [constructor][101]
+            -   [connectedCallback][102]
+        -   [TemplateMixin][103]
+            -   [Parameters][104]
+            -   [Examples][105]
+            -   [connectedCallback][106]
+            -   [propertyChangedCallback][107]
+            -   [render][108]
+                -   [Parameters][109]
+    -   [registry][110]
+        -   [define][111]
+            -   [Parameters][112]
+        -   [get][113]
+            -   [Parameters][114]
+    -   [proxy][115]
+        -   [Parameters][116]
+-   [lifeCycle][117]
+    -   [Parameters][118]
+
+## 
+
+DNA
+(c) 2015-2017 Chialab ([http://www.chialab.it][119]) [dev@chialab.io][120]
+[http://dna.chialab.io][121]
+
+Evolution-based components.
 
 ## DNA
 
@@ -313,6 +318,185 @@ Dynamically remove a node attribute and call all the reactions.
 -   `name` **[String][126]** The attribute name.
 
 Returns **[Boolean][125]** The node has been updated.
+
+### Property
+
+Power to the component's properties.
+Type checking, validation, callbacks, events and attribute syncing.
+
+#### Parameters
+
+-   `ctrs`  
+-   `A` **([Function][122] \| [Array][128])** single or a list of valid constructors for the property value.
+
+#### observe
+
+Add a callback when the property changes.
+
+##### Parameters
+
+-   `callback` **[Function][122]** The callback to trigger.
+
+Returns **Property** The property instance for chaining.
+
+#### unobserve
+
+Remove a callback on property changes.
+
+##### Parameters
+
+-   `callback` **[Function][122]** The callback to remove.
+
+Returns **Property** The property instance for chaining.
+
+#### accepts
+
+Check if a property accepts a given type as value.
+
+##### Parameters
+
+-   `Ctr` **[Function][122]** The constructor for the given type.
+
+Returns **[Boolean][125]** 
+
+#### named
+
+Set the property name.
+It also set the attrName if `.attribute` method as been previously
+invoked without arguments.
+
+##### Parameters
+
+-   `name` **[String][126]** The property name.
+
+Returns **Property** The property instance for chaining.
+
+#### default
+
+Set the property initial value.
+
+##### Parameters
+
+-   `initValue` **any** The property initial value.
+
+Returns **Property** The property instance for chaining.
+
+#### attribute
+
+Set the attribute name to sync.
+Invoked without arguments, it retrieve the name of the property.
+
+##### Parameters
+
+-   `attrName` **[String][126]** The attribute name. (optional, default `true`)
+
+Returns **Property** The property instance for chaining.
+
+#### dispatch
+
+Add a DOM event name to dispatch on changes.
+
+##### Parameters
+
+-   `evName` **[String][126]** The event name.
+
+Returns **Property** The property instance for chaining.
+
+#### getter
+
+Set a getter function for the property.
+By default, the property value will be return.
+
+##### Parameters
+
+-   `callback` **[Function][122]** The property getter.
+
+Returns **Property** The property instance for chaining.
+
+#### setter
+
+Set a setter function for the property.
+By default, the property value will be updated with given value
+without any modification.
+
+##### Parameters
+
+-   `callback` **[Function][122]** The property setter.
+
+Returns **Property** The property instance for chaining.
+
+#### validate
+
+Set the property validator.
+A validator should return `true` if the value is acceptable
+or `false` if unaccaptable.
+
+##### Parameters
+
+-   `callback` **[Function][122]** The property validtor.
+
+Returns **Property** The property instance for chaining.
+
+#### init
+
+Attach the property to a scope (a component instance).
+Set the default value if provided.
+
+##### Parameters
+
+-   `scope` **[Object][123]** The scope which needs to be bound with the property.
+
+### prop
+
+Helper method for Property creation.
+
+#### Parameters
+
+-   `ctrs` **([Function][122] \| [Array][128])** A single or a list of valid constructors for the property value.
+
+#### Properties
+
+-   `ANY` **Property** A property without type validation.
+-   `STRING` **Property** A property which accepts only strings.
+-   `BOOLEAN` **Property** A property which accepts only booleans.
+-   `NUMBER` **Property** A property which accepts only numbers.
+
+Returns **Property** The new property.
+
+### bootstrap
+
+Instantiate all defined components in a DOM tree.
+
+#### Parameters
+
+-   `root` **[HTMLElement][124]** The root Node of the tree.
+-   `beforeConnectCallback` **[Function][122]** A callback called before connecting every component
+
+Returns **void** 
+
+### define
+
+Register a new component.
+
+#### Parameters
+
+-   `tagName`  
+-   `Component`  
+-   `config` **[Object][123]** Optional component configuration.
+-   `name` **[String][126]** The id of the component.
+-   `Ctr` **[Function][122]** The component constructor.
+
+### render
+
+Create and append a new component instance.
+
+#### Parameters
+
+-   `node` **[HTMLElement][124]** The parent node.
+-   `Component` **[Function][122]** The component constructor.
+-   `props` **[Object][123]** Optional set of properties to set to the component.
+
+Returns **[HTMLElement][124]** The new component instance.
 
 ### MIXINS
 
@@ -617,230 +801,6 @@ Update Component child nodes.
 
 -   `tpl` **([Function][122] | any)** A template to use instead of `this.template`.
 
-### mix
-
-Mix a class with a mixin.
-
-#### Parameters
-
--   `superClass` **[Function][122]** The class to extend.
-
-#### Examples
-
-````javascript
-```js
-// my-super.js
-export class MySuperClass {
-    constructor() {
-        // do something
-    }
-}
-```
-```js
-// mixin.js
-export const Mixin = (superClass) => class extends superClass {
-    constructor() {
-        super();
-        // do something else
-    }
-};
-```
-```js
-import { mix } from '@dnajs/core';
-import { MySuperClass } from './my-super.js';
-import { Mixin } from './mixin.js';
-
-export class MixedClass extends mix(MySuperClass).with(Mixin) {
-    ...
-}
-```
-````
-
-Returns **[Function][122]** A mixed class.
-
-**Meta**
-
--   **author**: Justin Fagnani (https&#x3A;//github.com/justinfagnani)
-
-### Property
-
-Power to the component's properties.
-Type checking, validation, callbacks, events and attribute syncing.
-
-#### Parameters
-
--   `ctrs`  
--   `A` **([Function][122] \| [Array][128])** single or a list of valid constructors for the property value.
-
-#### observe
-
-Add a callback when the property changes.
-
-##### Parameters
-
--   `callback` **[Function][122]** The callback to trigger.
-
-Returns **Property** The property instance for chaining.
-
-#### unobserve
-
-Remove a callback on property changes.
-
-##### Parameters
-
--   `callback` **[Function][122]** The callback to remove.
-
-Returns **Property** The property instance for chaining.
-
-#### accepts
-
-Check if a property accepts a given type as value.
-
-##### Parameters
-
--   `Ctr` **[Function][122]** The constructor for the given type.
-
-Returns **[Boolean][125]** 
-
-#### named
-
-Set the property name.
-It also set the attrName if `.attribute` method as been previously
-invoked without arguments.
-
-##### Parameters
-
--   `name` **[String][126]** The property name.
-
-Returns **Property** The property instance for chaining.
-
-#### default
-
-Set the property initial value.
-
-##### Parameters
-
--   `initValue` **any** The property initial value.
-
-Returns **Property** The property instance for chaining.
-
-#### attribute
-
-Set the attribute name to sync.
-Invoked without arguments, it retrieve the name of the property.
-
-##### Parameters
-
--   `attrName` **[String][126]** The attribute name. (optional, default `true`)
-
-Returns **Property** The property instance for chaining.
-
-#### dispatch
-
-Add a DOM event name to dispatch on changes.
-
-##### Parameters
-
--   `evName` **[String][126]** The event name.
-
-Returns **Property** The property instance for chaining.
-
-#### getter
-
-Set a getter function for the property.
-By default, the property value will be return.
-
-##### Parameters
-
--   `callback` **[Function][122]** The property getter.
-
-Returns **Property** The property instance for chaining.
-
-#### setter
-
-Set a setter function for the property.
-By default, the property value will be updated with given value
-without any modification.
-
-##### Parameters
-
--   `callback` **[Function][122]** The property setter.
-
-Returns **Property** The property instance for chaining.
-
-#### validate
-
-Set the property validator.
-A validator should return `true` if the value is acceptable
-or `false` if unaccaptable.
-
-##### Parameters
-
--   `callback` **[Function][122]** The property validtor.
-
-Returns **Property** The property instance for chaining.
-
-#### init
-
-Attach the property to a scope (a component instance).
-Set the default value if provided.
-
-##### Parameters
-
--   `scope` **[Object][123]** The scope which needs to be bound with the property.
-
-### prop
-
-Helper method for Property creation.
-
-#### Parameters
-
--   `ctrs` **([Function][122] \| [Array][128])** A single or a list of valid constructors for the property value.
-
-#### Properties
-
--   `ANY` **Property** A property without type validation.
--   `STRING` **Property** A property which accepts only strings.
--   `BOOLEAN` **Property** A property which accepts only booleans.
--   `NUMBER` **Property** A property which accepts only numbers.
-
-Returns **Property** The new property.
-
-### bootstrap
-
-Instantiate all defined components in a DOM tree.
-
-#### Parameters
-
--   `root` **[HTMLElement][124]** The root Node of the tree.
--   `beforeConnectCallback` **[Function][122]** A callback called before connecting every component
-
-Returns **void** 
-
-### define
-
-Register a new component.
-
-#### Parameters
-
--   `tagName`  
--   `Component`  
--   `config` **[Object][123]** Optional component configuration.
--   `name` **[String][126]** The id of the component.
--   `Ctr` **[Function][122]** The component constructor.
-
-### render
-
-Create and append a new component instance.
-
-#### Parameters
-
--   `node` **[HTMLElement][124]** The parent node.
--   `Component` **[Function][122]** The component constructor.
--   `props` **[Object][123]** Optional set of properties to set to the component.
-
-Returns **[HTMLElement][124]** The new component instance.
-
 ### registry
 
 A custom components registry.
@@ -876,14 +836,6 @@ Add HTMLElement properties and methods proxies to a prototype.
 -   `Component` **[Function][122]** The component class to proxy.
 
 Returns **[Function][122]** The updated class.
-
-## 
-
-DNA
-(c) 2015-2017 Chialab ([http://www.chialab.it][130]) [dev@chialab.io][131]
-[http://dna.chialab.io][132]
-
-Evolution-based components.
 
 ## lifeCycle
 
@@ -953,187 +905,187 @@ Enable or disable Component's programmatic life cycle.
 
 [30]: #parameters-11
 
-[31]: #mixins
+[31]: #property
 
-[32]: #componentmixin
+[32]: #parameters-12
 
-[33]: #parameters-12
+[33]: #observe
 
-[34]: #node-1
+[34]: #parameters-13
 
-[35]: #properties-1
+[35]: #unobserve
 
-[36]: #isconnected
+[36]: #parameters-14
 
-[37]: #properties-2
+[37]: #accepts
 
-[38]: #connectedcallback
+[38]: #parameters-15
 
-[39]: #disconnectedcallback
+[39]: #named
 
-[40]: #attributechangedcallback
+[40]: #parameters-16
 
-[41]: #parameters-13
+[41]: #default
 
-[42]: #propertiesmixin
+[42]: #parameters-17
 
-[43]: #parameters-14
+[43]: #attribute
 
-[44]: #examples-1
+[44]: #parameters-18
 
-[45]: #constructor
+[45]: #dispatch
 
-[46]: #connectedcallback-1
+[46]: #parameters-19
 
-[47]: #attributechangedcallback-1
+[47]: #getter
 
-[48]: #parameters-15
+[48]: #parameters-20
 
-[49]: #propertychangedcallback
+[49]: #setter
 
-[50]: #parameters-16
+[50]: #parameters-21
 
-[51]: #observeproperty
+[51]: #validate
 
-[52]: #parameters-17
+[52]: #parameters-22
 
-[53]: #unobserveproperty
+[53]: #init
 
-[54]: #parameters-18
+[54]: #parameters-23
 
-[55]: #eventsmixin
+[55]: #prop
 
-[56]: #parameters-19
+[56]: #parameters-24
 
-[57]: #examples-2
+[57]: #properties-1
 
-[58]: #constructor-1
+[58]: #bootstrap
 
-[59]: #connectedcallback-2
+[59]: #parameters-25
 
-[60]: #disconnectedcallback-1
+[60]: #define
 
-[61]: #delegate
+[61]: #parameters-26
 
-[62]: #parameters-20
+[62]: #render
 
-[63]: #trigger
+[63]: #parameters-27
 
-[64]: #parameters-21
+[64]: #mixins
 
-[65]: #stylemixin
+[65]: #componentmixin
 
-[66]: #parameters-22
+[66]: #parameters-28
 
-[67]: #examples-3
+[67]: #node-1
 
-[68]: #constructor-2
+[68]: #properties-2
 
-[69]: #connectedcallback-3
+[69]: #isconnected
 
-[70]: #templatemixin
+[70]: #properties-3
 
-[71]: #parameters-23
+[71]: #connectedcallback
 
-[72]: #examples-4
+[72]: #disconnectedcallback
 
-[73]: #connectedcallback-4
+[73]: #attributechangedcallback
 
-[74]: #propertychangedcallback-1
+[74]: #parameters-29
 
-[75]: #render
+[75]: #propertiesmixin
 
-[76]: #parameters-24
+[76]: #parameters-30
 
-[77]: #mix
+[77]: #examples-1
 
-[78]: #parameters-25
+[78]: #constructor
 
-[79]: #examples-5
+[79]: #connectedcallback-1
 
-[80]: #property
+[80]: #attributechangedcallback-1
 
-[81]: #parameters-26
+[81]: #parameters-31
 
-[82]: #observe
+[82]: #propertychangedcallback
 
-[83]: #parameters-27
+[83]: #parameters-32
 
-[84]: #unobserve
+[84]: #observeproperty
 
-[85]: #parameters-28
+[85]: #parameters-33
 
-[86]: #accepts
+[86]: #unobserveproperty
 
-[87]: #parameters-29
+[87]: #parameters-34
 
-[88]: #named
+[88]: #eventsmixin
 
-[89]: #parameters-30
+[89]: #parameters-35
 
-[90]: #default
+[90]: #examples-2
 
-[91]: #parameters-31
+[91]: #constructor-1
 
-[92]: #attribute
+[92]: #connectedcallback-2
 
-[93]: #parameters-32
+[93]: #disconnectedcallback-1
 
-[94]: #dispatch
+[94]: #delegate
 
-[95]: #parameters-33
+[95]: #parameters-36
 
-[96]: #getter
+[96]: #trigger
 
-[97]: #parameters-34
+[97]: #parameters-37
 
-[98]: #setter
+[98]: #stylemixin
 
-[99]: #parameters-35
+[99]: #parameters-38
 
-[100]: #validate
+[100]: #examples-3
 
-[101]: #parameters-36
+[101]: #constructor-2
 
-[102]: #init
+[102]: #connectedcallback-3
 
-[103]: #parameters-37
+[103]: #templatemixin
 
-[104]: #prop
+[104]: #parameters-39
 
-[105]: #parameters-38
+[105]: #examples-4
 
-[106]: #properties-3
+[106]: #connectedcallback-4
 
-[107]: #bootstrap
+[107]: #propertychangedcallback-1
 
-[108]: #parameters-39
+[108]: #render-1
 
-[109]: #define
+[109]: #parameters-40
 
-[110]: #parameters-40
+[110]: #registry
 
-[111]: #render-1
+[111]: #define-1
 
 [112]: #parameters-41
 
-[113]: #registry
+[113]: #get
 
-[114]: #define-1
+[114]: #parameters-42
 
-[115]: #parameters-42
+[115]: #proxy
 
-[116]: #get
+[116]: #parameters-43
 
-[117]: #parameters-43
+[117]: #lifecycle
 
-[118]: #proxy
+[118]: #parameters-44
 
-[119]: #parameters-44
+[119]: http://www.chialab.it
 
-[120]: #lifecycle
+[120]: mailto:dev@chialab.io
 
-[121]: #parameters-45
+[121]: http://dna.chialab.io
 
 [122]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/function
 
@@ -1150,9 +1102,3 @@ Enable or disable Component's programmatic life cycle.
 [128]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array
 
 [129]: https://www.w3.org/TR/custom-elements/#custom-elements-api
-
-[130]: http://www.chialab.it
-
-[131]: mailto:dev@chialab.io
-
-[132]: http://dna.chialab.io
