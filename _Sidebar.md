@@ -2,7 +2,7 @@
 
 ## Documentation
 
-* **[Define a Component]**(define-a-component)
+* **[Define a Component](define-a-component)**
 * **[Life cycle](life-cycle)**
 * [constructor](life-cycle#constructor)
 * [connectedCallback](life-cycle#connectedCallback)
