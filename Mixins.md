@@ -22,7 +22,7 @@ export default (SuperClass) => class extends SuperClass {
 ## Usage
 The better way to use those functions is the `mix` helper exported by DNA, which let you to extend the base class with a list of mixins.
 ```js
-import { mix, BaseComponent } from '@dnajs/core';
+import { mix, BaseComponent } from '@dnajs/idom';
 import myCustomMixin from './mixins/my-custom-mixin.js';
 import anotherMixin from './mixins/another-mixin.js';
 
