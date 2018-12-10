@@ -7,7 +7,7 @@ Custom Element specifications define, as well as the `constructor` behavior, thr
 As well as any other Class, the `constructor` is the initialization method for a component. It can handle instance properties and events, but it should not manipulate the DOM, so no rendering or attribute changes can be done during initialization. It just set up the component.
 
 ```js
-import { BaseComponent } from '@dnajs/core';
+import { BaseComponent } from '@dnajs/idom';
 
 class MyComponent extends BaseComponent {
     constructor() {
@@ -24,7 +24,7 @@ class MyComponent extends BaseComponent {
 Fires when the component has been appended to the any DOM tree. At this point, it can updated some custom attributes, interact with other elements and, most important, rendered for the first time.
 
 ```js
-import { BaseComponent } from '@dnajs/core';
+import { BaseComponent } from '@dnajs/idom';
 
 class MyComponent extends BaseComponent {
     connectedCallback() {
@@ -68,7 +68,7 @@ class MyComponent extends BaseComponent {
 Fires when a component DOM attribute changes. This is a very useful callback for setting initial values or trigger changes from an upper scope. It is where you can control the state of your component.
 
 ```js
-import { BaseComponent } from '@dnajs/core';
+import { BaseComponent } from '@dnajs/idom';
 
 class MyComponent extends BaseComponent {
     static get observedAttributes() {
