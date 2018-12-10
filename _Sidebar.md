@@ -2,6 +2,7 @@
 
 ## Documentation
 
+* **Define a Component**(define-a-component)
 * **[Life cycle](life-cycle)**
 * [constructor](life-cycle#constructor)
 * [connectedCallback](life-cycle#connectedCallback)
@@ -9,8 +10,7 @@
 * [attributeChangedCallback](life-cycle#attributeChangedCallback)
 * **[Mixins](mixins)**
 * **[Properties](properties)**
-* [propertyChangedCallback](properties#propertychangedcallback)
-* [Definition](properties#property-definition)
+* [Property definition](properties#property-definition)
 * **[Rendering](rendering)**
 * [IncrementalDOM helper](rendering#using-the-incrementaldom-helper)
 * [Template as strings](rendering#template-as-strings)
