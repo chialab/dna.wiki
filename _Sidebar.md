@@ -9,7 +9,6 @@
 * [connectedCallback](life-cycle#connectedCallback)
 * [disconnectedCallback](life-cycle#disconnectedCallback)
 * [attributeChangedCallback](life-cycle#attributeChangedCallback)
-* **[Mixins](mixins)**
 * **[Properties](properties)**
 * [Property definition](properties#property-definition)
 * **[Rendering](rendering)**
@@ -21,6 +20,7 @@
 
 ## Advanced
 
+* [Mixins](mixins)
 * [Working with DOM](working-with-dom)
 * [Using ShadowDOM](using-shadowdom)
 * [JSX templates](jsx-templates)
