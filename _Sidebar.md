@@ -24,6 +24,7 @@
 * [Working with DOM](working-with-dom)
 * [Using ShadowDOM](using-shadowdom)
 * [JSX templates](jsx-templates)
+* [HTML injection](html-injection)
 
 ## API
 -   [BaseComponent](api#basecomponent)
