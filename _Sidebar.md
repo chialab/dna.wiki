@@ -3,6 +3,7 @@
 ## Documentation
 
 * **[Define a Component](define-a-component)**
+* [Extending native elements](define-a-component#extending-native-elements)
 * **[Life cycle](life-cycle)**
 * [constructor](life-cycle#constructor)
 * [connectedCallback](life-cycle#connectedCallback)
