@@ -840,6 +840,8 @@ Add a scope to sheet selectors.
 -   `sheet` **(CSSStyleSheet | [HTMLStyleElement][129])** The sheet to convert.
 -   `scope` **[String][125]** The scope name to use.
 -   `scopeRegex`  
+-   `index`  
+-   `parent`  
 
 ## 
 
