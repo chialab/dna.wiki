@@ -1,91 +1,44 @@
-# Life cycle
+# Life cycle
 
-Custom Element specifications define, as well as the `constructor` behavior, three life cycle callbacks for components: `connectedCallback`, `disconnectedCallback` and `attributeChangedCallback`.
+DNA Components follow the Custom Element life cycle specification, with the addition of the `propertyChangedCallback` and `render` method. The complete list of methods is:
+* [connectedCallback](#connectedcallback)
+* [disconnectedCallback](#disconnectedcallback)
+* [attributeChangedCallback](#attributechangedcallback)
+* [propertyChangedCallback](#propertychangedcallback)
+* [render](#render)
 
-### `constructor`
+Life cycle methods are dispatched by the DNA Virtual DOM implementation by default. When you are not using templates to update the tree, always use the [`DOM`](./render-a-component#manipulating-the-dom) helper.
 
-As well as any other Class, the `constructor` is the initialization method for a component. It can handle instance properties and events, but it should not manipulate the DOM, so no rendering or attribute changes can be done during initialization. It just set up the component.
+<aside class="tip">
 
-```js
-import { BaseComponent } from '@dnajs/idom';
+You can disable this behavior and use native Custom Elements life cycle with the instruction `DOM.useLifeCycle(false)`.
 
-class MyComponent extends BaseComponent {
-    constructor() {
-        // BaseComponent initialization
-        super();
-        // Custom initialization
-        // ...
-    }
-}
-```
+</aside>
 
-### `connectedCallback`
 
-Fires when the component has been appended to the any DOM tree. At this point, it can updated some custom attributes, interact with other elements and, most important, rendered for the first time.
+### connectedCallback
 
-```js
-import { BaseComponent } from '@dnajs/idom';
+From [MDN](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements#Using_the_lifecycle_callbacks):
+> Invoked each time the custom element is appended into a document-connected element. This will happen each time the node is moved, and may happen before the element's contents have been fully parsed. `connectedCallback` may be called once your element is no longer connected, use `Node.isConnected` to make sure.
 
-class MyComponent extends BaseComponent {
-    connectedCallback() {
-        // exec all BaseComponent callbacks
-        super.connectedCallback();
-        // `node` property should be set now
-        this.node.classList.add('flex-layout');
-    }
-}
-```
+### disconnectedCallback
 
-### `disconnectedCallback`
+From [MDN](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements#Using_the_lifecycle_callbacks):
+> Invoked each time the custom element is disconnected from the document's DOM.
 
-Fires when the component has been detached from a DOM tree. It could mean that it has been moved to a different position (the `connectCallback` will fire again then) or definitively
- removed. Because of no general `destroyed` callback is provided, it is a good practice to treat this callback for listener remotion or generic cleaning operation.
+### attributeChangedCallback
 
-```js
-import { BaseComponent } from '@dnajs/core';
+From [MDN](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements#Using_the_lifecycle_callbacks):
+> Invoked each time one of the custom element's attributes is added, removed, or changed.
 
-class MyComponent extends BaseComponent {
-    connectedCallback() {
-        super.connectedCallback();
-        this.node.addEventListener('click', this.onClick);
-    }
+The method receives the attribute name as first argument, as well as the new value and the previous value (default `null`).
 
-    onClick() {
-         alert('hello!')
-    }
+### propertyChangedCallback
 
-    disconnectedCallback() {
-        // exec all BaseComponent callbacks
-        super.disconnectedCallback();
+This method is very similar to `attributeChangedCallback` and it is invoked each time one of the element's property is changed.
 
-        this.node.removeEventListener('click', this.onClick);
-    }
-}
-```
+The signature is equivalent too: it receives the property name as first argument, as well as the new value and the previous value (default `undefined`).
 
-### `attributeChangedCallback`
+### render
 
-Fires when a component DOM attribute changes. This is a very useful callback for setting initial values or trigger changes from an upper scope. It is where you can control the state of your component.
-
-```js
-import { BaseComponent } from '@dnajs/idom';
-
-class MyComponent extends BaseComponent {
-    static get observedAttributes() {
-        return ['hidden', 'active'];
-    }
-
-    attributeChangedCallback(attrName, oldValue, newValue) {
-        // exec all BaseComponent callbacks
-        super.attributeChangedCallback(attrName, oldValue, newValue);
-        // custom attribute handling
-        if (attrName === 'hidden') {
-            if (newValue === '') {
-                this.style.display = 'none';
-            } else {
-                this.style.display = 'block';
-            }
-        }
-    }
-}
-```
+The `render` method is invoked every time the component needs to refresh its tree: after the `connectedCallback` or on every property (state) change.
