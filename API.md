@@ -11,7 +11,7 @@
 
 **Methods**
 
-<a href="#shim">shim</a>, <a href="#render">render</a>, <a href="#define">define</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#css">css</a>, <a href="#interpolate">interpolate</a>, <a href="#bootstrap">bootstrap</a>, <a href="#property">property</a>, <a href="#delegate">delegate</a>, <a href="#undelegate">undelegate</a>
+<a href="#html">html</a>, <a href="#shim">shim</a>, <a href="#render">render</a>, <a href="#define">define</a>, <a href="#h">h</a>, <a href="#css">css</a>, <a href="#interpolate">interpolate</a>, <a href="#bootstrap">bootstrap</a>, <a href="#property">property</a>, <a href="#delegate">delegate</a>, <a href="#undelegate">undelegate</a>
 
 
 **Constants**
@@ -1066,6 +1066,54 @@ It proxies the DOM.Element class.
 
 <hr />
 
+<strong id="html"><code>method</code>  html</strong>
+
+
+
+<p>
+
+Compile a template element or a template string into virtual DOM template.
+
+</p>
+
+<details>
+<summary>
+<code>(template: string|HTMLTemplateElement): <a href="#template">Template</a></code>
+</summary><br />
+
+
+
+<strong>Params</strong>
+
+<table>
+    <thead>
+        <th align="left">Name</th>
+        <th align="left">Type</th>
+        <th align="center">Optional</th>
+        <th align="left">Description</th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>template</td>
+            <td><code>string|HTMLTemplateElement</code></td>
+            <td align="center"></td>
+            <td>The template to parse.</td>
+        </tr>
+    </tbody>
+</table>
+
+<strong>Returns</strong>: <code><a href="#template">Template</a></code> The virtual DOM template function.
+
+<br />
+</details>
+
+
+
+
+
+
+<hr />
+
 <strong id="shim"><code>method</code>  shim</strong>
 
 
@@ -1283,54 +1331,6 @@ HyperFunction factory to use as JSX pragma.
 </table>
 
 <strong>Returns</strong>: <code><a href="#hyperfunction">HyperFunction</a></code> 
-
-<br />
-</details>
-
-
-
-
-
-
-<hr />
-
-<strong id="html"><code>method</code>  html</strong>
-
-
-
-<p>
-
-Compile a template element or a template string into virtual DOM template.
-
-</p>
-
-<details>
-<summary>
-<code>(template: string|HTMLTemplateElement): <a href="#template">Template</a></code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>template</td>
-            <td><code>string|HTMLTemplateElement</code></td>
-            <td align="center"></td>
-            <td>The template to parse.</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code><a href="#template">Template</a></code> The virtual DOM template function.
 
 <br />
 </details>
@@ -1932,37 +1932,6 @@ It also handle element life cycle for custom elements unless otherwise specified
 
 <hr />
 
-<strong id="customelement"><code>type</code>  CustomElement</strong>
-
-<p>
-
-The interface of Custom Element, as described by the W3C.
-
-</p>
-
-
-
-<pre>HTMLElement & {
-    constructor(node?: HTMLElement, properties?: {
-        [key: string]: any;
-    }): <a href="#customelement">CustomElement</a>;
-    constructor(properties?: {
-        [key: string]: any;
-    }): <a href="#customelement">CustomElement</a>;
-    connectedCallback(): void;
-    disconnectedCallback(): void;
-    attributeChangedCallback(attributeName: string, oldValue: null|string, newValue: null|string): void;
-    propertyChangedCallback(propertyName: string, oldValue: any, newValue: any): void;
-    render(): void;
-}</pre>
-
-<strong>See also</strong>
-
-* [https://w3c.github.io/webcomponents/spec/custom/](https://w3c.github.io/webcomponents/spec/custom/) W3C specification.
-
-
-<hr />
-
 <strong id="template"><code>type</code>  Template</strong>
 
 <p>
@@ -2132,6 +2101,37 @@ A filter function signature for template items.
 }</pre>
 
 
+
+
+<hr />
+
+<strong id="customelement"><code>type</code>  CustomElement</strong>
+
+<p>
+
+The interface of Custom Element, as described by the W3C.
+
+</p>
+
+
+
+<pre>HTMLElement & {
+    constructor(node?: HTMLElement, properties?: {
+        [key: string]: any;
+    }): <a href="#customelement">CustomElement</a>;
+    constructor(properties?: {
+        [key: string]: any;
+    }): <a href="#customelement">CustomElement</a>;
+    connectedCallback(): void;
+    disconnectedCallback(): void;
+    attributeChangedCallback(attributeName: string, oldValue: null|string, newValue: null|string): void;
+    propertyChangedCallback(propertyName: string, oldValue: any, newValue: any): void;
+    render(): void;
+}</pre>
+
+<strong>See also</strong>
+
+* [https://w3c.github.io/webcomponents/spec/custom/](https://w3c.github.io/webcomponents/spec/custom/) W3C specification.
 
 
 <hr />
