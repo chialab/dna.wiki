@@ -6,7 +6,98 @@ DNA's templates are functions that returns HyperFunctions which generate or upda
 
 ### interpolation
 
-[TODO]
+#### Text interpolation
+
+```ts
+get template() {
+    return html`<span>${this.firstName} ${this.lastName}</span>`;
+}
+```
+
+<details>
+<summary>JSX</summary>
+<div>
+
+```ts
+get template() {
+    return <span>{this.firstName} {this.lastName}</span>;
+}
+```
+
+</div>
+</details>
+
+<details>
+<summary>Template tag</summary>
+<div>
+
+```html
+<template>
+    <span>{firstName} {lastName}</span>
+</template>
+```
+
+</div>
+</details>
+
+<details>
+<summary>Hyper</summary>
+<div>
+
+```ts
+get template() {
+    return h('span', null, this.firstName, ' ', this.lastName);
+}
+```
+</div>
+</details>
+
+#### Attribute interpolation
+
+```ts
+get template() {
+    return html`<input name=${this.name} disabled=${this.disabled} required />`;
+}
+```
+
+<details>
+<summary>JSX</summary>
+<div>
+
+```ts
+get template() {
+    return <input name={this.name} disabled={this.disabled} required />;
+}
+```
+
+</div>
+</details>
+
+<details>
+<summary>Template tag</summary>
+<div>
+
+```html
+<template>
+    <input name={name} disabled={disabled} required />
+</template>
+```
+
+</div>
+</details>
+
+<details>
+<summary>Hyper</summary>
+<div>
+
+
+```ts
+get template() {
+    return h('input', { name: this.name, disabled: this.disabled, required: true });
+}
+```
+</div>
+</details>
 
 ### loops
 

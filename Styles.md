@@ -29,7 +29,7 @@ It will result...
 ```html
 <div is="my-card" title="Alan Turing">
     <style scoped>
-        .my-card h1 { color: cadetblue; }
+        [is='my-card'] h1 { color: cadetblue; }
     </style>
     <h1>Alan Turing</h1>
 <div>
