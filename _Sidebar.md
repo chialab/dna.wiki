@@ -10,7 +10,7 @@
   * [attributeChangedCallback](./life-cycle#attributechangedcallback)
   * [propertyChangedCallback](./life-cycle#propertychangedcallback)
   * [render](./life-cycle#render)
-* [Templating](./templating)
+* [Templates](./templates)
 * [Properties and attributes](./properties-and-attributes)
   * [Declare a property](./properties-and-attributes#declare-a-property)
   * [Property descriptor](./properties-and-attributes#property-descriptor)

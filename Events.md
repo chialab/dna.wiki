@@ -47,13 +47,15 @@ Please refer to the [addEventListener](https://developer.mozilla.org/it/docs/Web
 
 Listeners can be added via a template attribute named as the event with the `on` perfix:
 
-```html
-<template name="my-dialog">
-    <h2>[[ title ]]</h2>
-    <nav>
-        <button onclick="[[ onNavClick ]]">Close</button>
-    </nav>
-</template>
+```ts
+get template() {
+    return html`
+        <h2>${this.title}</h2>
+        <nav>
+            <button onclick=${this.onNavClick}>Close</button>
+        </nav>
+    `;
+}
 ```
 
 ### Delegation

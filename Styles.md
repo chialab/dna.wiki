@@ -3,7 +3,7 @@
 DNA can render plain `<style>` tags in a template, but what about style encapsulation?
 
 One of the best practice for Web Components is to use the [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM) to render and stylize component's children.
-Shadow DOM is a good choice for encapsulating styles which affects only nodes in the local tree, but its cross browser [support is poor](https://caniuse.com/#feat=shadowdomv1). Using the Virtual DOM life cycle, DNA is able to [replicate Shadow DOM implementation](./templating#shadow-dom) as well as for styles.
+Shadow DOM is a good choice for encapsulating styles which affects only nodes in the local tree, but its cross browser [support is poor](https://caniuse.com/#feat=shadowdomv1). Using the Virtual DOM life cycle, DNA is able to [replicate Shadow DOM implementation](./templates#shadow-dom) as well as for styles.
 
 <aside class="tip">
 
@@ -13,27 +13,31 @@ You don't need to use DNA's scoped style if you are already using a styling stra
 
 ## Scoped styles
 
-In order to create scoped styles, you should add the `scoped` attribute to the tag style:
+In order to create scoped styles, you should add the `scoped` attribute to the tag style.
 
+```ts
+get template() {
+    return html`
+        <style scoped>
+            h1 { color: cadetblue; }
+        <style>
+        <h1>${this.title}</h1>
+    `;
+}
+```
+It will result...
 ```html
-<template name="my-card">
-    <style scoped>
-        h1 { color: cadetblue; }
-    <style>
-    <h1>[[ title ]]</h1>
-</template>
-
-<!-- RESULT -->
-<h1>Page title</h1>
 <div is="my-card" title="Alan Turing">
-    <style scoped>...</style>
+    <style scoped>
+        .my-card h1 { color: cadetblue; }
+    </style>
     <h1>Alan Turing</h1>
 <div>
 ```
 
 In the resulting HTML of the example above, the first `H1` color will not be affected by the scoped style declaration.
 
-### How does it work?
+### How does it work?
 
 DNA uses the component definition name to prefix all CSS rules with an unique selector for the element. For example, the rule
 

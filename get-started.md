@@ -1,8 +1,13 @@
 # Get started
 
+[TODO]
+
+## Install
+
 DNA is distribuited as UMD package, ES module and CommonJS (Node) module. Follow the [Github release](https://github.com/chialab/dna/releases) page for changelog, new features and bug fixes.
 
-Usage via [unpkg.com](https://unpkg.com/):
+### Usage via [unpkg.com](https://unpkg.com/):
+
 ```html
 <!-- As UMD package -->
 <script src="https://unpkg.com/@chialab/dna" type="text/javascript"></script>
@@ -19,7 +24,7 @@ Usage via [unpkg.com](https://unpkg.com/):
 </script>
 ```
 
-## NPM
+### NPM
 
 You can also install DNA using the NPM registry using the `npm` cli or `yarn`.
 
