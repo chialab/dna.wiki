@@ -35,16 +35,19 @@ The DNA environment is pretty simple and common (if you are familiar with other 
     $ npm i @chialab/dna
     ```
 
-## Define a Component
+## Create and define a Component
+
+DNA Components are classes which extends the base HTMLElement with accessors for [templating](./templates), [styling](./styles), [events delegation](./events) and [life cycle](./life-cycle).
 
 Defining a Component means to link a HTML tag with the element's constructor, as described by the Custom Elements specification.
 In this example we are going to use the `define` method to register the Component in the DNA registry:
 
 ```ts
-import { Component, define } from '@chialab/dna';
+import { Component, define, html } from '@chialab/dna';
 
 // create a Component class
 class HelloWorld extends Component {
+    // define a template
     get template() {
         return html`<h1>Hello!</h1>`;
     }
@@ -56,17 +59,18 @@ define('hello-world', HelloWorld);
 
 ### Extending native elements
 
-In the Custom Element specification it is possible to define an element using the `is` attribute instead of the tag (unfortunately, no browser vendor had implemented it at the moment). This is very useful when you want to extend a HTML tag, preserving its semanthic meaning. An example:
+In the Custom Element specification it is possible to define an element using the `is` attribute instead of the tag (unfortunately, no browser vendor had implemented it at the moment).
+This is very useful when you want to extend a HTML tag, preserving its semanthic meaning. An example:
 
 ```ts
-import { Component, define, render } from '@chialab/dna';
+import { Component, define, html, property } from '@chialab/dna';
 
 class BlogPost extends Component {
     get template() {
         return html`<h1>${this.title}</h1>`;
     }
 
-    @property
+    @property()
     title: null;
 }
 
@@ -89,13 +93,13 @@ It also preserve accessibility and usability features: extending the `BUTTON` el
 The `render` helper is used by DNA components to generate their templates, but it can be used to add a component or a template in a specific point of the DOM tree, for example to instantiate the root component of your application:
 
 ```ts
-import { render, define, Component } from '@chialab/dna';
+import { Component, define, render } from '@chialab/dna';
 
-class MyApp extends Component { ... }
+// 
+class MyElement extends Component { ... }
+define('my-element', MyElement);
 
-define('my-app', MyApp);
-const element = new MyApp();
-render(document.body, element);
+render(document.body, new MyElement());
 ```
 
 During the render cycle, DNA execs an in-place DOM diffing to update already existing nodes and remove the unused ones, so you can safely re-render a template.
@@ -109,19 +113,20 @@ Make sure to render the component in an empty root: at the end of the cycle, DNA
 This function accepts the render root node as first argument and a node or a template as second one. Another way to instantiate the `MyApp` component is:
 
 ```ts
-import { render, define, html, Component } from '@chialab/dna';
+import { Component, define, html, render } from '@chialab/dna';
 
-class MyApp extends Component { ... }
+class MyElement extends Component { ... }
+define('my-element', MyElement);
 
-define('my-app', MyApp);
-render(document.body, html`<my-app />`);
+render(document.body, html`<my-element />`);
 ```
 
 It also work for [native tag extensions](./define-a-component#extending-native-elements):
 
 ```ts
-define('my-app', MyApp, { extends: 'article' });
-render(document.body, html`<article is="my-app" />`);
+define('my-element', MyElement, { extends: 'article' });
+
+render(document.body, html`<article is="my-element" />`);
 ```
 
 You can use the `render` method to inject more complex templates too:
