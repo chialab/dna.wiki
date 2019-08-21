@@ -1,64 +1,39 @@
 # Get started
 
-[TODO]
+The recommended way to use DNA is to setup an ES7 project with Babel or TypeScript.
 
-## Install
+DNA can also work without transpilers and bundlers, but a lot of life saver features like modules, decorators and typechecking could not be available in the environment. Anyway, if you know what you are doing, DNA can be used directly in the browser thanks to the [CDN](https://unpkg.com/@chialab/dna) provided by [Unpkg](https://unpkg.com/) project.
 
-DNA is distribuited as UMD package, ES module and CommonJS (Node) module. Follow the [Github release](https://github.com/chialab/dna/releases) page for changelog, new features and bug fixes.
+## Setup
 
-### Usage via [unpkg.com](https://unpkg.com/):
+The DNA environment is pretty simple and common (if you are familiar with other libraries like React, Angular, LitElement etc.):
 
-```html
-<!-- As UMD package -->
-<script src="https://unpkg.com/@chialab/dna" type="text/javascript"></script>
-<script>
-    class MyComponent extends DNA.Component {}
-</script>
+1. Make sure you have a recent [Node.js](https://nodejs.org/en/) version installed
+2. Setup a bundler ([Rollup](https://rollupjs.org) is recommended, but [Webpack](https://webpack.js.org/) and [Parcel](https://parceljs.org/) are just as good choices)
+3. Setup Babel ([Rollup](https://github.com/rollup/rollup-plugin-babel), [Webpack](https://github.com/babel/babel-loader), [Parcel](https://parceljs.org/transforms.html#babel)) or TypeScript ([Rollup](https://github.com/rollup/rollup-plugin-typescript), [Webpack](https://webpack.js.org/guides/typescript/), [Parcel](https://parceljs.org/transforms.html#typescript)):
+    * if your choice is Babel, please make sure all this plugins are loaded in order to use all DNA features:
+        ```sh
+        $ npm i -D \
+            @babel/plugin-proposal-decorators \
+            @babel/plugin-proposal-class-properties
+        ```
 
-<!-- As module -->
-<script type="module">
-    import('https://unpkg.com/@chialab/dna?module')
-        .then(({ Component }) => {
-            class MyComponent extends Component {}
-        });
-</script>
-```
+        **.babelrc**
 
-### NPM
+        ```json
+        {
+            "plugins": [
+                "@babel/plugin-proposal-decorators",
+                "@babel/plugin-proposal-class-properties"
+            ]
+        }
+        ```
 
-You can also install DNA using the NPM registry using the `npm` cli or `yarn`.
-
-```sh
-# NPM
-$ npm install @chialab/dna
-# Yarn
-$ yarn add @chialab/dna
-```
-
-If you are using Webpack, Rollup or Parcel:
-
-```ts
-import { Component } from '@chialab/dna';
-
-class MyComponent extends Component { ... }
-```
-
-If you prefer Browserify:
-
-```ts
-const { Component } = require('@chialab/dna');
-
-class MyComponent extends Component { ... }
-```
-
-In Node:
-
-```js
-const DNA = require('@chialab/dna');
-require('@chialab/dna/dist/adapters/node').adapter(DNA);
-
-class MyComponent extends DNA.Component { ... }
-```
+        If you want to use React JSX instead of template strings, you will also need to install the [`@babel/plugin-transform-react-jsx`](https://www.npmjs.com/package/@babel/plugin-transform-react-jsx) configuring `h` as pragma.
+4. Install DNA
+    ```sh
+    $ npm i @chialab/dna
+    ```
 
 ## Define a Component
 
