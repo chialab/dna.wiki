@@ -33,7 +33,7 @@ When interpolating an expression, the following rules (based on the type of the 
 | `array` | Add iterated content | `.toString()` as value |
 | `object` | `.toString()` as Text node | `.toString()` as value |
 
-### Text interpolation
+### Content interpolation
 
 ```ts
 get template() {
@@ -185,9 +185,85 @@ get template() {
 </div>
 </details>
 
-### conditionals
+### Conditionals
 
-[TODO]
+You can create conditional interpolations based on a boolean value using ternary operator or logical expression which results in a template or any other value:
+
+```ts
+get template() {
+    return html`
+        ${this.avatar && html`<img src=${this.avatar} />`}
+        <h1>${this.title || 'Untitled'}</h1>
+        ${this.members.length ?
+            html`${this.members.length} members` :
+            'No members'
+        }
+    `;
+}
+```
+
+<details>
+<summary>JSX</summary>
+<div>
+
+```ts
+get template() {
+    return <>
+        {this.avatar && <img src={this.avatar} />}
+        <h1>{this.title || 'Untitled'}</h1>
+        {this.members.length ?
+            `${this.members.length} members` :
+            'No members'
+        }
+    </>;
+}
+```
+
+</div>
+</details>
+
+<details>
+<summary>Template tag</summary>
+<div>
+
+```html
+<template>
+    <ul>
+        <template if={avatar}>
+            <img src={avatar} />
+        </template>
+        <h1>{title || 'Untitled'}</h1>
+        <template if={members.length}>
+            {members.length} members
+        </template>
+        <template if={!members.length}>
+            No members
+        </template>
+    </ul>
+</template>
+```
+
+</div>
+</details>
+
+<details>
+<summary>Raw</summary>
+<div>
+
+
+```ts
+get template() {
+    return h(Fragment, null,
+        this.avatar && h('img', { 'src': this.avatar }),
+        h('h1', null, this.title || 'Untitled'),
+        this.members.length ?
+            `${this.members.length} members` :
+            'No members'
+    );
+}
+```
+</div>
+</details>
 
 ### async/await
 
