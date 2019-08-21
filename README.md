@@ -1,28 +1,50 @@
-<section>
+DNA is a component library which aims to provide a temporarary interface to define Web Components in a simple, light and declarative way until browsers support is complete. Instead of requiring heavy polyfills in order to work in all browsers, DNA's philosophy is to use its template engine to handle Custom Elements life cycle and Shadow DOM flexibility, resulting more efficient, reliable and light.
 
-### Design Web Components
+```ts
+import { Component, define, html, property } from "@chialab/dna";
+
+export class HelloWorld extends Component {
+  get template() {
+    return html`<h1>Hello ${this.name || 'World'}!</h1>`;
+  }
+
+  @property()
+  name = '';
+}
+
+define("hello-world", HelloWorld);
+```
+
+```html
+<hello-world name="Alan" />
+```
+
+## Features
+
+### Web Components Design
 
 DNA does not introduce any custom pattern for Component definitions, since it is based on the standard Custom Elements specifications, so the life cycle is almost the same, with some helper methods.
-
-</section>
-<section>
 
 ### Fast and reliable
 
 In order to be fast, simple and predective, DNA uses a custom template engine. Components automatically re-render when the state change, and only the necessary patches are applied to the DOM tree thanks to an in-place diffing algorithm.
 
-</section>
-<section>
+### Template string and JSX
 
-### Interpolation and JSX
-
-If you are familiar with JSX, you can write your templates using the React syntax, but if you prefer to use standard JavaScript you can also use [Interpolated Templates]() to avoid the build step in your workflow.
-
-</section>
-<section>
+If you are familiar with JSX, you can write your templates using the React syntax, but if you prefer to use standard JavaScript you can also use [template strings](./templates#template-string) to avoid the build step in your workflow.
 
 ### Properties, async render, slots... and more!
 
 DNA comes with a lot of features in a very small (~ 5kb gzipped) package. You can use `<slot>` elements like in Shadow DOM contexts, render async results, observe properties changes and delegate events.
 
-</section>
+
+
+## Browser Compatibility
+
+DNA is written in TypeScript and distribuited as ES6 module or ES5 library, and it is tested across the following real browsers:
+
+![Browser compaitibility table](https://saucelabs.com/browser-matrix/chialab-sl-003.svg)
+
+## Ok, I'm in!
+
+Go to the [Get started](./get-started) page or try out DNA in the sandbox!
