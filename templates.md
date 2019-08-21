@@ -2,7 +2,7 @@
 
 Templates are the main part of a Component definition because they are used to render the Component's state as well as instantiate and update child elements. Furthemore, templates can be used also outside the Component definition in order to split and reuse partials.
 
-During a render cycle, DNA uses an in-place DOM diffing algorithm to check which nodes are to update, create or remove. In order to efficiently compare DOM nodes, templates cannot be raw HTML strings. They need to be modeled through the [`h`](./API#h) helper, a method which is used to describe elements and texts:
+During a render cycle, DNA uses an in-place DOM diffing algorithm to check which nodes are to update, create or remove. In order to efficiently compare DOM nodes, templates cannot be plain HTML strings. They need to be modeled through the [`h`](./API#h) helper, a method which is used to describe elements and texts:
 
 ```ts
 h('ul', { 'class': 'list' },
@@ -17,6 +17,21 @@ Are you familiar with JSX? Yes, DNA templates are 100% compaitible with JSX tran
 </aside>
 
 Unless you are using JSX, writing and manteining templates like the example above can be pain. Since a computational performance problem should not be a problem for a components author, DNA template can be created using template strings or `<template>` nodes interpolation. Anyway, each of this solutions internally uses the `h` helper so they are 100% equivalent.
+
+## Interpolation rules
+
+When interpolating an expression, the following rules (based on the type of the result and context) are applied:
+
+| Type | Content | Attribute |
+| ---- | ---- | --------- |
+| `string` | Added/updated as Text node | Added as value |
+| `number` | Added/updated as Text node | Added as value |
+| `object` | Added/updated as Text node | Added as value |
+| `boolean` | / | Add/remove attribute |
+| `null` | / | Remove attribute |
+| `undefined` | / | Remove attribute |
+| `array` | Add iterated content | `.toString()` as value |
+| `object` | `.toString()` as Text node | `.toString()` as value |
 
 ### Text interpolation
 
@@ -53,7 +68,7 @@ get template() {
 </details>
 
 <details>
-<summary>Hyper</summary>
+<summary>Raw</summary>
 <div>
 
 ```ts
@@ -99,7 +114,7 @@ get template() {
 </details>
 
 <details>
-<summary>Hyper</summary>
+<summary>Raw</summary>
 <div>
 
 
@@ -111,9 +126,64 @@ get template() {
 </div>
 </details>
 
-### loops
+### Loops
 
-[TODO]
+When using loops it is necessary to keep in mind the [interpolation rules](#interpolation-rules): in order to correctly render a table or a list of data, we need to interpolate an array of templates:
+
+```ts
+get template() {
+    return html`<ul>
+        ${this.items.map((item, index) => html`<li>${index}. ${item}</li>`)}
+    </ul>`;
+}
+```
+
+<details>
+<summary>JSX</summary>
+<div>
+
+```ts
+get template() {
+    return <ul>
+        {this.items.map((item, index) => <li>{index}. {item}</li>)}
+    </ul>;
+}
+```
+
+</div>
+</details>
+
+<details>
+<summary>Template tag</summary>
+<div>
+
+```html
+<template>
+    <ul>
+        <template repeat={items} item="item" key="index">
+            <li>{index}. {item}</li>
+        </template>
+    </ul>
+</template>
+```
+
+</div>
+</details>
+
+<details>
+<summary>Raw</summary>
+<div>
+
+
+```ts
+get template() {
+    return h('ul', null, this.items.map((item, index) => 
+        h('li', null, index, '. ', item)
+    ));
+}
+```
+</div>
+</details>
 
 ### conditionals
 
@@ -126,3 +196,4 @@ get template() {
 ## Shadow DOM
 
 [TODO]
+ 
