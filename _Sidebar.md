@@ -24,5 +24,6 @@
   * [attributeChangedCallback](./life-cycle#attributechangedcallback)
   * [propertyChangedCallback](./life-cycle#propertychangedcallback)
   * [render](./life-cycle#render)
+* [Advanced](./advanced)
 * [Samples](./samples)
 * [API references](./API)
