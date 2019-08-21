@@ -1,3 +1,4 @@
+* [Introduction](./)
 * [Get started](./get-started)
   * [Install](./get-started#install)
   * [Define a component](./get-started#define-a-component)
