@@ -20,15 +20,7 @@ Node does not know anything about the DOM. With the adapter, we are using [`jsdo
 
 ```js
 // get the module namespace
-const DNA = require('@chialab/dnajs');
-// inject Node adapters for DOM
-require('@chialab/dna/dist/adapters/node').adapter(DNA);
-```
-
-Now we are ready to define our component and to render it:
-
-```js
-const { Component, DOM, html, define, render } = DNA;
+const { Component, DOM, html, define, render } = require('@chialab/dna/dist/adapters/node');
 
 class HelloWorld extends Component {
     get template() {
@@ -40,6 +32,7 @@ define('hello-world', HelloWorld);
 
 const card = new HelloWorld();
 render(DOM.document, card);
+
 console.log(card.outerHTML);
 // "<hello-world><h1>Hello world!</h1></hello-world>"
 ```
