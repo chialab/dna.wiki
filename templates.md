@@ -13,7 +13,9 @@ h('ul', { 'class': 'list' },
 ```
 
 <aside class="note">
+
 Are you familiar with JSX? Yes, DNA templates are 100% compaitible with JSX transpiled output.
+
 </aside>
 
 Unless you are using JSX, writing and manteining templates like the example above can be pain. Since a computational performance problem should not be a problem for a components author, DNA template can be created using template strings or `<template>` nodes interpolation. Anyway, each of this solutions internally uses the `h` helper so they are 100% equivalent.
@@ -24,13 +26,13 @@ When interpolating an expression, the following rules (based on the type of the 
 
 | Type | Content | Attribute |
 | ---- | ---- | --------- |
-| `string` | Added/updated as Text node | Added as value |
-| `number` | Added/updated as Text node | Added as value |
-| `object` | Added/updated as Text node | Added as value |
-| `boolean` | / | Add/remove attribute |
+| `string` | Add/update as Text node | Add as value |
+| `number` | Add/update as Text node | Add as value |
+| `boolean` | / | Add/remove attribute, reference as property |
 | `null` | / | Remove attribute |
 | `undefined` | / | Remove attribute |
-| `array` | Add iterated content | `.toString()` as value, reference as property |
+| `Node` | Add/update node | `.toString()` as value, reference as property |
+| `array` | Add/update iterated content | `.toString()` as value, reference as property |
 | `object` | `.toString()` as Text node | `.toString()` as value, reference as property |
 | `function` | `.toString()` as Text node | `.toString()` as value, reference as property |
 
@@ -382,4 +384,37 @@ Now the resulting DOM would be:
 </article>
 ```
 
-<!-- ## Keyed elements -->
+## Keyed elements
+
+DNA optimizes rendering re-using elements when possible, comparing the tag name for elements, content for text nodes and constructor for components. Sometimes, you may prefer re-create a node instead of resusing the previous one. In this cases, you can use the `key` attribute to define an unique slug for the component that will be used for comparisons.
+
+```ts
+get template() {
+    return html`
+        <select>
+            ${this.items.map((item) => html`<option value=${item}>${item}</option>`)}
+            <option key="last" value="other">Other</option>
+        </select>
+    `;
+}
+```
+
+In this example, once the last `<option>` element has been created, it never changes its DOM reference, since previous `<option>` generations always re-create the element instead of re-using the keyed one.
+
+Keyed elements are also added to the component's render scope (the `$` accessor):
+
+```ts
+get template() {
+    return html`<input key="firstName" placeholder="Eg. Alan" />`;
+}
+
+logValue() {
+    console.log(this.$.firstName.value);
+}
+```
+
+<aside class="note">
+
+However, since reading and writing from the render scope can be dangerous for the DOM reliability, [properties](./properties-and-attributes) are the recommended solution.
+
+</aside>
