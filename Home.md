@@ -31,7 +31,7 @@ In order to be fast, simple and predective, DNA uses a custom template engine. C
 
 ### Template string and JSX
 
-If you are familiar with JSX, you can write your templates using the React syntax, but if you prefer to use standard JavaScript you can also use [template strings](./templates#template-string) to avoid the build step in your workflow.
+If you are familiar with JSX, you can write your templates using the React syntax, but if you prefer to use standard JavaScript you can also use [template strings](./templates) to avoid the build step in your workflow.
 
 ### Properties, async render, slots... and more!
 
@@ -47,4 +47,4 @@ DNA is written in TypeScript and distribuited as ES6 module or ES5 library, and 
 
 ## Ok, I'm in!
 
-Go to the [Get started](./get-started) page or try out DNA in the sandbox!
+Read the [Get started](./get-started) page or try out DNA in the sandbox!

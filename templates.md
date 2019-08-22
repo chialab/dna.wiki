@@ -30,8 +30,9 @@ When interpolating an expression, the following rules (based on the type of the 
 | `boolean` | / | Add/remove attribute |
 | `null` | / | Remove attribute |
 | `undefined` | / | Remove attribute |
-| `array` | Add iterated content | `.toString()` as value |
-| `object` | `.toString()` as Text node | `.toString()` as value |
+| `array` | Add iterated content | `.toString()` as value, reference as property |
+| `object` | `.toString()` as Text node | `.toString()` as value, reference as property |
+| `function` | `.toString()` as Text node | `.toString()` as value, reference as property |
 
 ### Content interpolation
 
@@ -265,11 +266,120 @@ get template() {
 </div>
 </details>
 
-### async/await
-
-[TODO]
-
 ## Shadow DOM
 
-[TODO]
- 
+One of the best practice for Web Components is to use the [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM) to render and stylize component's children.
+Shadow DOM is a good choice for encapsulating styles and handling components children, but its cross browser [support is poor](https://caniuse.com/#feat=shadowdomv1). During the render cycle, DNA is able to replicate ShadowDOM implementation as well as for [styles](./styles).
+
+For example, we may declare a custom `<article is="my-article">` tag with some layout features:
+
+```ts
+import { Component, html, property, define } from '@chialab/dna';
+
+class MyArticle extends Component {
+    @property() title = '';
+    @property() body = '';
+
+    get template() {
+        return html`<div class="layout-header">
+            <h1>${this.title}</h1>
+        </div>
+        <div class="layout-body">
+            ${this.body}
+        </div>`;
+    }
+}
+
+define('my-article', MyArticle, { extends: 'article' });
+```
+
+This example has two problems:
+
+* Content is passed as property, which is not good for semantic
+* Body is interpolated as string, so HTML code is rendered as plain text.
+
+Shadow DOM solves those two issues, rendering "soft" children of an element into the `<slot>` tag:
+
+```diff
+class MyArticle extends Component {
+-    @property() title = '';
+-    @property() body = '';
+
+    get template() {
+-        return html`<div class="layout-header">
+-            <h1>${this.title}</h1>
+-        </div>
+-        <div class="layout-body">
+-            ${this.body}
+-        </div>`;
++        return html`<div class="layout-body">
++            <slot />
++        </div>`;
+    }
+}
+```
+
+Now, every "soft" child of the `<article is="my-article">` element is rendered into the layout:
+
+```html
+<article is="my-article">
+    <h1>Title</h1>
+    <img src="..." />
+    <p>Body</p>
+</article>
+```
+
+results
+
+```html
+<article is="my-article">
+    <div class="layout-body">
+        <h1>Title</h1>
+        <img src="..." />
+        <p>Body</p>
+    </div>
+</article>
+```
+
+We can also define multiple `<slot>` using a `name`, and reference them in the "soft" DOM using the `slot="name"` attribute, in order to handle more complex templates. The "unnamed" `<slot>` will colleced any element which does not specify a slot.
+
+```diff
+class MyArticle extends Component {
+    get template() {
+-        return html`<div class="layout-body">
++        return html`<div class="layout-header">
++            <slot name="title" />
++        </div>
++        <div class="layout-body">
+            <slot />
+        </div>`;
+    }
+}
+```
+
+Update the HTML sample adding `<h1>` to the `title` slot.
+
+```diff
+<article is="my-article">
+-    <h1>Title</h1>
++    <h1 slot="title">Title</h1>
+    <img src="..." />
+    <p>Body</p>
+</article>
+```
+
+Now the resulting DOM would be:
+
+```html
+<article is="my-article">
+    <div class="layout-header">
+        <h1>Title</h1>
+    </div>
+    <div class="layout-body">
+        <img src="..." />
+        <p>Body</p>
+    </div>
+</article>
+```
+
+<!-- ## Keyed elements -->

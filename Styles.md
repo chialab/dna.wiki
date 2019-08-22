@@ -2,8 +2,7 @@
 
 DNA can render plain `<style>` tags in a template, but what about style encapsulation?
 
-One of the best practice for Web Components is to use the [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM) to render and stylize component's children.
-Shadow DOM is a good choice for encapsulating styles which affects only nodes in the local tree, but its cross browser [support is poor](https://caniuse.com/#feat=shadowdomv1). Using the Virtual DOM life cycle, DNA is able to [replicate Shadow DOM implementation](./templates#shadow-dom) as well as for styles.
+Since components can be extended and stylesheets inherited, we need to be able to scope CSS rules based on the final Component definition. As well as for [slotted templates](./templates#shadow-dom), DNA can replicate the ShadowDOM specifications for styles in order to encapsulate styles which affects only nodes in the local tree.
 
 <aside class="tip">
 
