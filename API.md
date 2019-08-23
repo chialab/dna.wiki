@@ -11,7 +11,7 @@
 
 **Methods**
 
-<a href="#html">html</a>, <a href="#shim">shim</a>, <a href="#render">render</a>, <a href="#define">define</a>, <a href="#h">h</a>, <a href="#css">css</a>, <a href="#interpolate">interpolate</a>, <a href="#bootstrap">bootstrap</a>, <a href="#property">property</a>, <a href="#delegate">delegate</a>, <a href="#undelegate">undelegate</a>
+<a href="#h">h</a>, <a href="#shim">shim</a>, <a href="#render">render</a>, <a href="#get">get</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#html">html</a>, <a href="#css">css</a>, <a href="#compile">compile</a>, <a href="#property">property</a>, <a href="#delegate">delegate</a>, <a href="#undelegate">undelegate</a>, <a href="#dispatchevent">dispatchEvent</a>
 
 
 **Constants**
@@ -464,7 +464,7 @@ Dispatch a custom Event.
 
 <details>
 <summary>
-<code>(event: Event|string, detail?: CustomEventInit, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean</code>
+<code>(event: Event): boolean</code>
 </summary><br />
 
 
@@ -481,7 +481,37 @@ Dispatch a custom Event.
     <tbody>
         <tr>
             <td>event</td>
-            <td><code>Event|string</code></td>
+            <td><code>Event</code></td>
+            <td align="center"></td>
+            <td>The event to dispatch or the name of the synthetic event to create.</td>
+        </tr>
+    </tbody>
+</table>
+
+<strong>Returns</strong>: <code>boolean</code> 
+
+<br />
+</details>
+<details>
+<summary>
+<code>(event: string, detail?: CustomEventInit, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean</code>
+</summary><br />
+
+
+
+<strong>Params</strong>
+
+<table>
+    <thead>
+        <th align="left">Name</th>
+        <th align="left">Type</th>
+        <th align="center">Optional</th>
+        <th align="left">Description</th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>event</td>
+            <td><code>string</code></td>
             <td align="center"></td>
             <td>The event to dispatch or the name of the synthetic event to create.</td></tr>
 <tr>
@@ -1066,19 +1096,19 @@ It proxies the DOM.Element class.
 
 <hr />
 
-<strong id="html"><code>method</code>  html</strong>
+<strong id="h"><code>method</code>  h</strong>
 
 
 
 <p>
 
-Compile a template element or a template string into virtual DOM template.
+HyperFunction factory to use as JSX pragma.
 
 </p>
 
 <details>
 <summary>
-<code>(template: string|HTMLTemplateElement): <a href="#template">Template</a></code>
+<code>(tag: string|Element, properties: <a href="#hyperproperties">HyperProperties</a>|null, children: <a href="#templateitems">TemplateItems</a>): <a href="#hyperfunction">HyperFunction</a></code>
 </summary><br />
 
 
@@ -1094,15 +1124,25 @@ Compile a template element or a template string into virtual DOM template.
     </thead>
     <tbody>
         <tr>
-            <td>template</td>
-            <td><code>string|HTMLTemplateElement</code></td>
+            <td>tag</td>
+            <td><code>string|Element</code></td>
             <td align="center"></td>
-            <td>The template to parse.</td>
+            <td></td></tr>
+<tr>
+            <td>properties</td>
+            <td><code><a href="#hyperproperties">HyperProperties</a>|null</code></td>
+            <td align="center"></td>
+            <td>The set of properties of the Node</td></tr>
+<tr>
+            <td>children</td>
+            <td><code><a href="#templateitems">TemplateItems</a></code></td>
+            <td align="center"></td>
+            <td>The children of the Node</td>
         </tr>
     </tbody>
 </table>
 
-<strong>Returns</strong>: <code><a href="#template">Template</a></code> The virtual DOM template function.
+<strong>Returns</strong>: <code><a href="#hyperfunction">HyperFunction</a></code> 
 
 <br />
 </details>
@@ -1222,6 +1262,54 @@ useless changes in the tree and to mantain or update the state of compatible Nod
 
 <hr />
 
+<strong id="get"><code>method</code>  get</strong>
+
+
+
+<p>
+
+Get the Custom Element definition for a tag.
+
+</p>
+
+<details>
+<summary>
+<code>(name: string): <a href="#definition">Definition</a></code>
+</summary><br />
+
+
+
+<strong>Params</strong>
+
+<table>
+    <thead>
+        <th align="left">Name</th>
+        <th align="left">Type</th>
+        <th align="center">Optional</th>
+        <th align="left">Description</th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>name</td>
+            <td><code>string</code></td>
+            <td align="center"></td>
+            <td>The name of the tag.</td>
+        </tr>
+    </tbody>
+</table>
+
+<strong>Returns</strong>: <code><a href="#definition">Definition</a></code> The definition for the given tag.
+
+<br />
+</details>
+
+
+
+
+
+
+<hr />
+
 <strong id="define"><code>method</code>  define</strong>
 
 
@@ -1284,174 +1372,13 @@ Define a new Custom Element.
 
 <hr />
 
-<strong id="h"><code>method</code>  h</strong>
+<strong id="upgrade"><code>method</code>  upgrade</strong>
 
 
 
 <p>
 
-HyperFunction factory to use as JSX pragma.
-
-</p>
-
-<details>
-<summary>
-<code>(tag: string|Element, properties: <a href="#hyperproperties">HyperProperties</a>|null, children: <a href="#templateitems">TemplateItems</a>): <a href="#hyperfunction">HyperFunction</a></code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>tag</td>
-            <td><code>string|Element</code></td>
-            <td align="center"></td>
-            <td></td></tr>
-<tr>
-            <td>properties</td>
-            <td><code><a href="#hyperproperties">HyperProperties</a>|null</code></td>
-            <td align="center"></td>
-            <td>The set of properties of the Node</td></tr>
-<tr>
-            <td>children</td>
-            <td><code><a href="#templateitems">TemplateItems</a></code></td>
-            <td align="center"></td>
-            <td>The children of the Node</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code><a href="#hyperfunction">HyperFunction</a></code> 
-
-<br />
-</details>
-
-
-
-
-
-
-<hr />
-
-<strong id="css"><code>method</code>  css</strong>
-
-
-
-<p>
-
-Scope a CSS string, adding a compnent-specific trailing selector to all rules.
-It also converts `:host` selectors for cross browser compatibility.
-
-</p>
-
-<details>
-<summary>
-<code>(name: string, text: string): string</code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>name</td>
-            <td><code>string</code></td>
-            <td align="center"></td>
-            <td>The component definition name.</td></tr>
-<tr>
-            <td>text</td>
-            <td><code>string</code></td>
-            <td align="center"></td>
-            <td>The CSS string.</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>string</code> A scoped CSS string.
-
-<br />
-</details>
-
-
-
-
-
-
-<hr />
-
-<strong id="interpolate"><code>method</code>  interpolate</strong>
-
-
-
-<p>
-
-Create an interpolated function.
-
-</p>
-
-<details>
-<summary>
-<code>(expression: string): <a href="#interpolatefunction">InterpolateFunction</a>|string</code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>expression</td>
-            <td><code>string</code></td>
-            <td align="center"></td>
-            <td>The expression to interpolate.</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code><a href="#interpolatefunction">InterpolateFunction</a>|string</code> A simple string if the expression does not need interpolation, or an InterpolateFunction to generate interpolated content.
-
-<br />
-</details>
-
-
-
-
-
-
-<hr />
-
-<strong id="bootstrap"><code>method</code>  bootstrap</strong>
-
-
-
-<p>
-
-Find and instantiate elements in the page.
-It is useful to bootstrap or rehydratate components starting from a plain HTML document.
+It upgrades all custom elements in a subtree even before they are connected to the main document.
 
 </p>
 
@@ -1476,12 +1403,210 @@ It is useful to bootstrap or rehydratate components starting from a plain HTML d
             <td>root</td>
             <td><code>HTMLElement</code></td>
             <td align="center"></td>
-            <td>The document root to query.</td>
+            <td>A Node instance with descendant elements that are to be upgraded.</td>
         </tr>
     </tbody>
 </table>
 
-<strong>Returns</strong>: <code><a href="#customelement">CustomElement</a>[]</code> A list of instantiated elements.
+<strong>Returns</strong>: <code><a href="#customelement">CustomElement</a>[]</code> 
+
+<br />
+</details>
+
+
+
+
+
+
+<hr />
+
+<strong id="whendefined"><code>method</code>  whenDefined</strong>
+
+
+
+<p>
+
+It returns a Promise that resolves when the named element is defined.
+
+</p>
+
+<details>
+<summary>
+<code>(name: string): Promise&lt;void&gt;</code>
+</summary><br />
+
+
+
+<strong>Params</strong>
+
+<table>
+    <thead>
+        <th align="left">Name</th>
+        <th align="left">Type</th>
+        <th align="center">Optional</th>
+        <th align="left">Description</th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>name</td>
+            <td><code>string</code></td>
+            <td align="center"></td>
+            <td>The Custom Element name.</td>
+        </tr>
+    </tbody>
+</table>
+
+<strong>Returns</strong>: <code>Promise&lt;void&gt;</code> A Promise that resolves when the named element is defined.
+
+<br />
+</details>
+
+
+
+
+
+
+<hr />
+
+<strong id="html"><code>method</code>  html</strong>
+
+
+
+<p>
+
+Compile a template element or a template string into virtual DOM template.
+
+</p>
+
+<details>
+<summary>
+<code>(template: string|HTMLTemplateElement): <a href="#template">Template</a></code>
+</summary><br />
+
+
+
+<strong>Params</strong>
+
+<table>
+    <thead>
+        <th align="left">Name</th>
+        <th align="left">Type</th>
+        <th align="center">Optional</th>
+        <th align="left">Description</th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>template</td>
+            <td><code>string|HTMLTemplateElement</code></td>
+            <td align="center"></td>
+            <td>The template to parse.</td>
+        </tr>
+    </tbody>
+</table>
+
+<strong>Returns</strong>: <code><a href="#template">Template</a></code> The virtual DOM template function.
+
+<br />
+</details>
+
+
+
+
+
+
+<hr />
+
+<strong id="css"><code>method</code>  css</strong>
+
+
+
+<p>
+
+Scope a CSS string, adding a compnent-specific trailing selector to all rules.
+It also converts `:host` selectors for cross browser compatibility.
+
+</p>
+
+<details>
+<summary>
+<code>(name: string, cssText: string): string</code>
+</summary><br />
+
+
+
+<strong>Params</strong>
+
+<table>
+    <thead>
+        <th align="left">Name</th>
+        <th align="left">Type</th>
+        <th align="center">Optional</th>
+        <th align="left">Description</th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>name</td>
+            <td><code>string</code></td>
+            <td align="center"></td>
+            <td>The component definition name.</td></tr>
+<tr>
+            <td>cssText</td>
+            <td><code>string</code></td>
+            <td align="center"></td>
+            <td>The CSS string.</td>
+        </tr>
+    </tbody>
+</table>
+
+<strong>Returns</strong>: <code>string</code> A scoped CSS string.
+
+<br />
+</details>
+
+
+
+
+
+
+<hr />
+
+<strong id="compile"><code>method</code>  compile</strong>
+
+
+
+<p>
+
+Create an InterpolationFunction.
+
+</p>
+
+<details>
+<summary>
+<code>(expression: string): <a href="#interpolationfunction">InterpolationFunction</a>|string</code>
+</summary><br />
+
+
+
+<strong>Params</strong>
+
+<table>
+    <thead>
+        <th align="left">Name</th>
+        <th align="left">Type</th>
+        <th align="center">Optional</th>
+        <th align="left">Description</th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>expression</td>
+            <td><code>string</code></td>
+            <td align="center"></td>
+            <td>The expression to compile.</td>
+        </tr>
+    </tbody>
+</table>
+
+<strong>Returns</strong>: <code><a href="#interpolationfunction">InterpolationFunction</a>|string</code> A simple string if the expression does not need interpolation, or an InterpolationFunction for content generation.
 
 <br />
 </details>
@@ -1553,7 +1678,7 @@ Delegate an Event listener.
 
 <details>
 <summary>
-<code>(element: HTMLElement, eventName: string, selector: string|undefined, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void</code>
+<code>(element: HTMLElement, eventName: string, selector: string, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>, options?: AddEventListenerOptions): void</code>
 </summary><br />
 
 
@@ -1580,14 +1705,19 @@ Delegate an Event listener.
             <td>The event name to listen</td></tr>
 <tr>
             <td>selector</td>
-            <td><code>string|undefined</code></td>
+            <td><code>string</code></td>
             <td align="center"></td>
             <td>The selector to delegate</td></tr>
 <tr>
             <td>callback</td>
             <td><code><a href="#delegatedeventcallback">DelegatedEventCallback</a></code></td>
             <td align="center"></td>
-            <td>The callback to trigger when an Event matches the delegation</td>
+            <td>The callback to trigger when an Event matches the delegation</td></tr>
+<tr>
+            <td>options</td>
+            <td><code>AddEventListenerOptions</code></td>
+            <td align="center">✓</td>
+            <td>An options object that specifies characteristics about the event listener.</td>
         </tr>
     </tbody>
 </table>
@@ -1599,7 +1729,9 @@ Delegate an Event listener.
 
 
 
+<strong>See also</strong>
 
+* [MDN][https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
 
 
 <hr />
@@ -1656,6 +1788,114 @@ Remove an Event delegation.
 </table>
 
 <strong>Returns</strong>: <code>void</code> 
+
+<br />
+</details>
+
+
+
+
+
+
+<hr />
+
+<strong id="dispatchevent"><code>method</code>  dispatchEvent</strong>
+
+
+
+<p>
+
+Dispatch a custom Event.
+
+</p>
+
+<details>
+<summary>
+<code>(element: HTMLElement, event: Event): boolean</code>
+</summary><br />
+
+
+
+<strong>Params</strong>
+
+<table>
+    <thead>
+        <th align="left">Name</th>
+        <th align="left">Type</th>
+        <th align="center">Optional</th>
+        <th align="left">Description</th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>element</td>
+            <td><code>HTMLElement</code></td>
+            <td align="center"></td>
+            <td></td></tr>
+<tr>
+            <td>event</td>
+            <td><code>Event</code></td>
+            <td align="center"></td>
+            <td>The event to dispatch or the name of the synthetic event to create.</td>
+        </tr>
+    </tbody>
+</table>
+
+<strong>Returns</strong>: <code>boolean</code> 
+
+<br />
+</details>
+<details>
+<summary>
+<code>(element: HTMLElement, event: string, detail?: CustomEventInit, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean</code>
+</summary><br />
+
+
+
+<strong>Params</strong>
+
+<table>
+    <thead>
+        <th align="left">Name</th>
+        <th align="left">Type</th>
+        <th align="center">Optional</th>
+        <th align="left">Description</th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>element</td>
+            <td><code>HTMLElement</code></td>
+            <td align="center"></td>
+            <td></td></tr>
+<tr>
+            <td>event</td>
+            <td><code>string</code></td>
+            <td align="center"></td>
+            <td>The event to dispatch or the name of the synthetic event to create.</td></tr>
+<tr>
+            <td>detail</td>
+            <td><code>CustomEventInit</code></td>
+            <td align="center">✓</td>
+            <td>Detail object of the event.</td></tr>
+<tr>
+            <td>bubbles</td>
+            <td><code>boolean</code></td>
+            <td align="center">✓</td>
+            <td>Should the event bubble.</td></tr>
+<tr>
+            <td>cancelable</td>
+            <td><code>boolean</code></td>
+            <td align="center">✓</td>
+            <td>Should the event be cancelable.</td></tr>
+<tr>
+            <td>composed</td>
+            <td><code>boolean</code></td>
+            <td align="center">✓</td>
+            <td>Is the event composed.</td>
+        </tr>
+    </tbody>
+</table>
+
+<strong>Returns</strong>: <code>boolean</code> 
 
 <br />
 </details>
@@ -1861,6 +2101,14 @@ It also handle element life cycle for custom elements unless otherwise specified
         constructor(data?: string|undefined): Text;
         prototype: Text;
     };
+    Event: {
+        constructor(type: string, eventInitDict?: EventInit|undefined): Event;
+        prototype: Event;
+        AT_TARGET: number;
+        BUBBLING_PHASE: number;
+        CAPTURING_PHASE: number;
+        NONE: number;
+    };
     CustomEvent: {
         constructor(typeArg: string, eventInitDict?: CustomEventInit&lt;T&gt;|undefined): CustomEvent&lt;T&gt;;
         prototype: CustomEvent&lt;any&gt;;
@@ -1960,7 +2208,7 @@ It can be a node, a Hyper or Interpolate function or a primitive value.
 
 
 
-<pre>Element|Text|<a href="#hyperfunction">HyperFunction</a>|<a href="#interpolatefunction">InterpolateFunction</a>|string|number|boolean</pre>
+<pre>Element|Text|<a href="#hyperfunction">HyperFunction</a>|<a href="#interpolationfunction">InterpolationFunction</a>|string|number|boolean</pre>
 
 
 
@@ -2027,11 +2275,11 @@ A list of template items.
 
 <hr />
 
-<strong id="interpolatefunction"><code>type</code>  InterpolateFunction</strong>
+<strong id="interpolationfunction"><code>type</code>  InterpolationFunction</strong>
 
 <p>
 
-A function that interpolate content in a string using a render Scope.
+A function that interpolates content in a string using a render Scope.
 
 </p>
 
@@ -2086,18 +2334,20 @@ A filter function signature for template items.
 
 <hr />
 
-<strong id="hyperproperties"><code>type</code>  HyperProperties</strong>
+<strong id="definition"><code>type</code>  Definition</strong>
 
+<p>
 
+Describe a Custom Element definition.
+
+</p>
 
 
 
 <pre>{
-    is?: string;
-    slot?: string;
-    key?: any;
-    namespaceURI?: string;
-    [key: string]: any;
+    name: string;
+    constructor: <a href="#customelement">CustomElement</a>;
+    extends?: string;
 }</pre>
 
 
@@ -2131,7 +2381,26 @@ The interface of Custom Element, as described by the W3C.
 
 <strong>See also</strong>
 
-* [https://w3c.github.io/webcomponents/spec/custom/](https://w3c.github.io/webcomponents/spec/custom/) W3C specification.
+* [W3C specification][https://w3c.github.io/webcomponents/spec/custom/](https://w3c.github.io/webcomponents/spec/custom/).
+
+
+<hr />
+
+<strong id="hyperproperties"><code>type</code>  HyperProperties</strong>
+
+
+
+
+
+<pre>{
+    is?: string;
+    slot?: string;
+    key?: any;
+    namespaceURI?: string;
+    [key: string]: any;
+}</pre>
+
+
 
 
 <hr />
