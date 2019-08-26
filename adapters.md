@@ -1,22 +1,16 @@
-# Samples
+# Adapters
 
-This is a collection of snippets and use cases for DNA 3.
+DNA is a component library based on DOM, but it is abstract enough to work in other environments or with different configurations.
 
-## SSR with Node
+## Node.js
 
-First of all, install the DNA package from the NPM registry:
+The Node.js adapter is distribuited along with the core library and it uses [`jsdom`](https://github.com/jsdom/jsdom) to create a fake DOM environment.
 
 ```sh
-$ npm install @chialab/dna
+$ npm i @chialab/dna jsdom
 ```
 
-Create a new JavaScript file, import the DNA module namespace and use the Node adapter.
-
-<aside class="note">
-
-Node does not know anything about the DOM. With the adapter, we are using [`jsdom`](https://github.com/jsdom/jsdom) to create a fake DOM environment.
-
-</aside>
+**Sample:**
 
 ```js
 // get the module namespace
@@ -34,7 +28,7 @@ const card = new HelloWorld();
 render(DOM.document, card);
 
 console.log(card.outerHTML);
-// "<hello-world><h1>Hello world!</h1></hello-world>"
+// -> "<hello-world><h1>Hello world!</h1></hello-world>"
 ```
 
 <aside class="tip">

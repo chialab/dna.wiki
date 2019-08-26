@@ -79,7 +79,26 @@ The `:host` selector value change for every element definition: if a component c
 
 </aside>
 
-## Other styling strategies
+## Native CSS modules
+
+[Now*](#native-css-modules-spec) you can import CSS files as `StyleSheet` object, you can link the reference to a component using setting the `adoptedStyleSheets` property:
+
+```ts
+import { Component } from '@chialab/dna';
+import style from './my-card.css';
+
+class MyCard extends Component {
+    readonly adoptedStyleSheets = [style];
+}
+```
+
+<aside id="native-css-modules-spec" class="note">
+
+\* Please note tha Native CSS modules still are a specification draft, but some bundlers may let you to use them. Follow [this thread](https://github.com/w3c/webcomponents/issues/759) for more informations.
+
+</aside>
+
+## Other styling strategies
 
 Every component node has the `is` attribute populated with the defined name of the component class. You can use an attribute selector to scope your CSS, for example using the SASS nesting:
 
@@ -95,21 +114,28 @@ Every component node has the `is` attribute populated with the defined name of t
 }
 ```
 
-If you are using a transpiler, you can also use [Constructable Stylesheets](https://developers.google.com/web/updates/2019/02/constructable-stylesheets) and CSS imports to bind a stylesheet to a component:
+### CSS text
 
-```ts
-import { Component } from '@chialab/dna';
-import styleSheet from './my-card.css';
+Some bundlers import CSS files in JavaScript as text. In this case, you can use the `cssText` property to inject the style:
 
-class MyCard extends Component {
-    constructor(...args) {
-        super(...args);
-        this.adoptedStyleSheets = [styleSheet];
-    }
+```css
+[is='my-card'] .title {
+    color: cadetblue;
 }
 ```
 
-Another transpiler-based solution is CSS Modules, which imports CSS classes as JavaScript references in order to use them in a template:
+```ts
+import { Component, html } from '@chialab/dna';
+import style from './my-card.css';
+
+class MyCard extends Component {
+    cssText = style;
+}
+```
+
+### CSS Modules
+
+If you are using a transpiler, you can also use CSS Modules, which imports CSS classes as JavaScript references in order to use them in a template:
 
 ```css
 .title {
