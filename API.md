@@ -11,7 +11,7 @@
 
 **Methods**
 
-<a href="#h">h</a>, <a href="#shim">shim</a>, <a href="#render">render</a>, <a href="#get">get</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#html">html</a>, <a href="#css">css</a>, <a href="#compile">compile</a>, <a href="#property">property</a>, <a href="#delegate">delegate</a>, <a href="#undelegate">undelegate</a>, <a href="#dispatchevent">dispatchEvent</a>
+<a href="#mixin">mixin</a>, <a href="#render">render</a>, <a href="#get">get</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#css">css</a>, <a href="#compile">compile</a>, <a href="#property">property</a>
 
 
 **Constants**
@@ -29,7 +29,7 @@
     
 
 
-<strong>Extends:</strong> <a href="#baseelement">BaseElement</a>
+<strong>Extends:</strong> <a href="#component_base">Component_base</a>
 
 <p>
 
@@ -62,999 +62,6 @@ class HelloWorld extends Component {
 define('hello-world', HelloWorld);
 ```
 
-<strong>Properties</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Readonly</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>is</td>
-            <td><code>string|undefined</code></td>
-            <td align="center">✓</td>
-            <td>The tag name used for Component definition.</td></tr>
-<tr>
-            <td>properties</td>
-            <td><code>{
-    [key: string]: <a href="#accessordescriptor">AccessorDescriptor</a>;
-}</code></td>
-            <td align="center">✓</td>
-            <td>A set of properties to define to the node.</td></tr>
-<tr>
-            <td>events</td>
-            <td><code>{
-    [key: string]: <a href="#delegatedeventcallback">DelegatedEventCallback</a>;
-}</code></td>
-            <td align="center">✓</td>
-            <td>A set of delegated events to bind to the node.</td></tr>
-<tr>
-            <td>isConnected</td>
-            <td><code>boolean</code></td>
-            <td align="center">✓</td>
-            <td>A flag with the connected value of the node.</td></tr>
-<tr>
-            <td>template</td>
-            <td><code><a href="#template">Template</a>|undefined</code></td>
-            <td align="center">✓</td>
-            <td>A template for the Component.</td></tr>
-<tr>
-            <td>$scope</td>
-            <td><code><a href="#scope">Scope</a>|undefined</code></td>
-            <td align="center">✓</td>
-            <td>The render scope reference of the node.</td>
-        </tr>
-    </tbody>
-</table>
-
-
-<strong>Methods</strong>
-
-<strong><code>method</code>  constructor</strong>
-
-
-
-<p>
-
-Create a new Component instance.
-
-</p>
-
-<details>
-<summary>
-<code>(node?: HTMLElement|{
-    [key: string]: any;
-}, properties?: {
-    [key: string]: any;
-})</code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>node</td>
-            <td><code>HTMLElement|{
-    [key: string]: any;
-}</code></td>
-            <td align="center">✓</td>
-            <td>Instantiate the element using the given node instead of creating a new one.</td></tr>
-<tr>
-            <td>properties</td>
-            <td><code>{
-    [key: string]: any;
-}</code></td>
-            <td align="center">✓</td>
-            <td>A set of initial properties for the element.</td>
-        </tr>
-    </tbody>
-</table>
-
-
-
-<br />
-</details>
-
-
-
-
-
-<br />
-
-<strong id="connectedcallback"><code>method</code>  connectedCallback</strong>
-
-
-
-<p>
-
-Invoked each time the Component is appended into a document-connected element.
-This will happen each time the node is moved, and may happen before the element's contents have been fully parsed.
-
-</p>
-
-<details>
-<summary>
-<code>(): void</code>
-</summary><br />
-
-
-
-
-
-<strong>Returns</strong>: <code>void</code> 
-
-<br />
-</details>
-
-
-
-
-
-<br />
-
-<strong id="disconnectedcallback"><code>method</code>  disconnectedCallback</strong>
-
-
-
-<p>
-
-Invoked each time the Component is disconnected from the document's DOM.
-
-</p>
-
-<details>
-<summary>
-<code>(): void</code>
-</summary><br />
-
-
-
-
-
-<strong>Returns</strong>: <code>void</code> 
-
-<br />
-</details>
-
-
-
-
-
-<br />
-
-<strong id="attributechangedcallback"><code>method</code>  attributeChangedCallback</strong>
-
-
-
-<p>
-
-Invoked each time one of the Component's attributes is added, removed, or changed.
-
-</p>
-
-<details>
-<summary>
-<code>(attributeName: string, oldValue: null|string, newValue: null|string): void</code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>attributeName</td>
-            <td><code>string</code></td>
-            <td align="center"></td>
-            <td>The name of the updated attribute.</td></tr>
-<tr>
-            <td>oldValue</td>
-            <td><code>null|string</code></td>
-            <td align="center"></td>
-            <td>The previous value of the attribute.</td></tr>
-<tr>
-            <td>newValue</td>
-            <td><code>null|string</code></td>
-            <td align="center"></td>
-            <td>The new value for the attribute (null if removed).</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>void</code> 
-
-<br />
-</details>
-
-
-
-
-
-<br />
-
-<strong id="propertychangedcallback"><code>method</code>  propertyChangedCallback</strong>
-
-
-
-<p>
-
-Invoked each time one of the Component's properties is added, removed, or changed.
-
-</p>
-
-<details>
-<summary>
-<code>(propertyName: string, oldValue: any, newValue: any): void</code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>propertyName</td>
-            <td><code>string</code></td>
-            <td align="center"></td>
-            <td>The name of the changed property.</td></tr>
-<tr>
-            <td>oldValue</td>
-            <td><code>any</code></td>
-            <td align="center"></td>
-            <td>The previous value of the property.</td></tr>
-<tr>
-            <td>newValue</td>
-            <td><code>any</code></td>
-            <td align="center"></td>
-            <td>The new value for the property (undefined if removed).</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>void</code> 
-
-<br />
-</details>
-
-
-
-
-
-<br />
-
-<strong id="observe"><code>method</code>  observe</strong>
-
-
-
-<p>
-
-Observe a Component Property.
-
-</p>
-
-<details>
-<summary>
-<code>(propertyName: string, callback: <a href="#accessorobserver">AccessorObserver</a>): void</code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>propertyName</td>
-            <td><code>string</code></td>
-            <td align="center"></td>
-            <td>The name of the Property to observe</td></tr>
-<tr>
-            <td>callback</td>
-            <td><code><a href="#accessorobserver">AccessorObserver</a></code></td>
-            <td align="center"></td>
-            <td>The callback function</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>void</code> 
-
-<br />
-</details>
-
-
-
-
-
-<br />
-
-<strong id="unobserve"><code>method</code>  unobserve</strong>
-
-
-
-<p>
-
-Unobserve a Component Property.
-
-</p>
-
-<details>
-<summary>
-<code>(propertyName: string, callback?: <a href="#accessorobserver">AccessorObserver</a>): void</code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>propertyName</td>
-            <td><code>string</code></td>
-            <td align="center"></td>
-            <td>The name of the Property to unobserve</td></tr>
-<tr>
-            <td>callback</td>
-            <td><code><a href="#accessorobserver">AccessorObserver</a></code></td>
-            <td align="center">✓</td>
-            <td>The callback function to remove</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>void</code> 
-
-<br />
-</details>
-
-
-
-
-
-<br />
-
-<strong id="dispatchevent"><code>method</code>  dispatchEvent</strong>
-
-
-
-<p>
-
-Dispatch a custom Event.
-
-</p>
-
-<details>
-<summary>
-<code>(event: Event): boolean</code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>event</td>
-            <td><code>Event</code></td>
-            <td align="center"></td>
-            <td>The event to dispatch or the name of the synthetic event to create.</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>boolean</code> 
-
-<br />
-</details>
-<details>
-<summary>
-<code>(event: string, detail?: CustomEventInit, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean</code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>event</td>
-            <td><code>string</code></td>
-            <td align="center"></td>
-            <td>The event to dispatch or the name of the synthetic event to create.</td></tr>
-<tr>
-            <td>detail</td>
-            <td><code>CustomEventInit</code></td>
-            <td align="center">✓</td>
-            <td>Detail object of the event.</td></tr>
-<tr>
-            <td>bubbles</td>
-            <td><code>boolean</code></td>
-            <td align="center">✓</td>
-            <td>Should the event bubble.</td></tr>
-<tr>
-            <td>cancelable</td>
-            <td><code>boolean</code></td>
-            <td align="center">✓</td>
-            <td>Should the event be cancelable.</td></tr>
-<tr>
-            <td>composed</td>
-            <td><code>boolean</code></td>
-            <td align="center">✓</td>
-            <td>Is the event composed.</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>boolean</code> 
-
-<br />
-</details>
-
-
-
-
-
-<br />
-
-<strong id="delegate"><code>method</code>  delegate</strong>
-
-
-
-<p>
-
-Delegate an Event listener.
-
-</p>
-
-<details>
-<summary>
-<code>(event: string, selector: string, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void</code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>event</td>
-            <td><code>string</code></td>
-            <td align="center"></td>
-            <td></td></tr>
-<tr>
-            <td>selector</td>
-            <td><code>string</code></td>
-            <td align="center"></td>
-            <td>The selector to delegate</td></tr>
-<tr>
-            <td>callback</td>
-            <td><code><a href="#delegatedeventcallback">DelegatedEventCallback</a></code></td>
-            <td align="center"></td>
-            <td>The callback to trigger when an Event matches the delegation</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>void</code> 
-
-<br />
-</details>
-
-
-
-
-
-<br />
-
-<strong id="undelegate"><code>method</code>  undelegate</strong>
-
-
-
-<p>
-
-Remove an Event delegation.
-
-</p>
-
-<details>
-<summary>
-<code>(event?: string, selector?: string, callback?: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void</code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>event</td>
-            <td><code>string</code></td>
-            <td align="center">✓</td>
-            <td></td></tr>
-<tr>
-            <td>selector</td>
-            <td><code>string</code></td>
-            <td align="center">✓</td>
-            <td>The selector to undelegate</td></tr>
-<tr>
-            <td>callback</td>
-            <td><code><a href="#delegatedeventcallback">DelegatedEventCallback</a></code></td>
-            <td align="center">✓</td>
-            <td>The callback to remove</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>void</code> 
-
-<br />
-</details>
-
-
-
-
-
-<br />
-
-<strong id="render"><code>method</code>  render</strong>
-
-
-
-<p>
-
-Render method of the Component.
-
-</p>
-
-<details>
-<summary>
-<code>(children?: <a href="#template">Template</a>): void</code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>children</td>
-            <td><code><a href="#template">Template</a></code></td>
-            <td align="center">✓</td>
-            <td>The children to render into the Component</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>void</code> The instances of the rendered Components and/or Nodes
-
-<br />
-</details>
-
-
-
-
-
-<br />
-
-<strong id="appendchild"><code>method</code>  appendChild</strong>
-
-
-
-<p>
-
-Append a child to the Component.
-
-</p>
-
-<details>
-<summary>
-<code>&lt;T extends Node&gt;(newChild: T): T</code>
-</summary><br />
-
-<strong>Type params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>T</td>
-            <td><code>extends Node</code></td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>newChild</td>
-            <td><code>T</code></td>
-            <td align="center"></td>
-            <td>The child to add</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>T</code> 
-
-<br />
-</details>
-
-
-
-
-
-<br />
-
-<strong id="removechild"><code>method</code>  removeChild</strong>
-
-
-
-<p>
-
-Remove a child from the Component.
-
-</p>
-
-<details>
-<summary>
-<code>&lt;T extends Node&gt;(oldChild: T): T</code>
-</summary><br />
-
-<strong>Type params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>T</td>
-            <td><code>extends Node</code></td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>oldChild</td>
-            <td><code>T</code></td>
-            <td align="center"></td>
-            <td>The child to remove</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>T</code> 
-
-<br />
-</details>
-
-
-
-
-
-<br />
-
-<strong id="insertbefore"><code>method</code>  insertBefore</strong>
-
-
-
-<p>
-
-Insert a child before another in the Component.
-
-</p>
-
-<details>
-<summary>
-<code>&lt;T extends Node&gt;(newChild: T, refChild: Node|null): T</code>
-</summary><br />
-
-<strong>Type params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>T</td>
-            <td><code>extends Node</code></td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>newChild</td>
-            <td><code>T</code></td>
-            <td align="center"></td>
-            <td>The child to insert</td></tr>
-<tr>
-            <td>refChild</td>
-            <td><code>Node|null</code></td>
-            <td align="center"></td>
-            <td>The referred Node</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>T</code> 
-
-<br />
-</details>
-
-
-
-
-
-<br />
-
-<strong id="replacechild"><code>method</code>  replaceChild</strong>
-
-
-
-<p>
-
-Replace a child with another in the Component.
-
-</p>
-
-<details>
-<summary>
-<code>&lt;T extends Node&gt;(newChild: Node, oldChild: T): T</code>
-</summary><br />
-
-<strong>Type params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>T</td>
-            <td><code>extends Node</code></td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>newChild</td>
-            <td><code>Node</code></td>
-            <td align="center"></td>
-            <td>The child to insert</td></tr>
-<tr>
-            <td>oldChild</td>
-            <td><code>T</code></td>
-            <td align="center"></td>
-            <td>The Node to replace</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>T</code> 
-
-<br />
-</details>
-
-
-
-
-
-<br />
-
-<strong id="setattribute"><code>method</code>  setAttribute</strong>
-
-
-
-<p>
-
-Set a Component attribute.
-
-</p>
-
-<details>
-<summary>
-<code>(qualifiedName: string, value: string): void</code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>qualifiedName</td>
-            <td><code>string</code></td>
-            <td align="center"></td>
-            <td></td></tr>
-<tr>
-            <td>value</td>
-            <td><code>string</code></td>
-            <td align="center"></td>
-            <td>The value to set</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>void</code> 
-
-<br />
-</details>
-
-
-
-
-
-<br />
-
-<strong id="removeattribute"><code>method</code>  removeAttribute</strong>
-
-
-
-<p>
-
-Remove a Component attribute.
-
-</p>
-
-<details>
-<summary>
-<code>(qualifiedName: string): void</code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>qualifiedName</td>
-            <td><code>string</code></td>
-            <td align="center"></td>
-            <td>The attribute name</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>void</code> 
-
-<br />
-</details>
-
-
-
 
 
 
@@ -1068,50 +75,41 @@ Remove a Component attribute.
 
 <hr />
 
-<strong id="baseelement"><code>class</code>  BaseElement</strong>
-    
-
-
-<strong>Extends:</strong> <a href="#shimelement">ShimElement</a>
-
-<p>
-
-The abstact HTMLElement that Component extends.
-It proxies the DOM.Element class.
-
-</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<hr />
-
-<strong id="h"><code>method</code>  h</strong>
+<strong id="mixin"><code>method</code>  mixin</strong>
 
 
 
 <p>
 
-HyperFunction factory to use as JSX pragma.
+Create a base Component class which extends a native constructor.
 
 </p>
 
 <details>
 <summary>
-<code>(tag: string|Element, properties: <a href="#hyperproperties">HyperProperties</a>|null, children: <a href="#templateitems">TemplateItems</a>): <a href="#hyperfunction">HyperFunction</a></code>
+<code>&lt;T extends HTMLElement&gt;(constructor: {
+    constructor(): T;
+    prototype: T;
+}): {
+    constructor(): <a href="#dnacustomelement">DNACustomElement</a>&lt;T&gt;;
+    prototype: <a href="#dnacustomelement">DNACustomElement</a>&lt;T&gt;;
+}</code>
 </summary><br />
 
+<strong>Type params</strong>
 
+<table>
+    <thead>
+        <th align="left">Name</th>
+        <th align="left">Type</th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>T</td>
+            <td><code>extends HTMLElement</code></td>
+        </tr>
+    </tbody>
+</table>
 
 <strong>Params</strong>
 
@@ -1124,74 +122,18 @@ HyperFunction factory to use as JSX pragma.
     </thead>
     <tbody>
         <tr>
-            <td>tag</td>
-            <td><code>string|Element</code></td>
+            <td>constructor</td>
+            <td><code>{
+    constructor(): T;
+    prototype: T;
+}</code></td>
             <td align="center"></td>
-            <td></td></tr>
-<tr>
-            <td>properties</td>
-            <td><code><a href="#hyperproperties">HyperProperties</a>|null</code></td>
-            <td align="center"></td>
-            <td>The set of properties of the Node</td></tr>
-<tr>
-            <td>children</td>
-            <td><code><a href="#templateitems">TemplateItems</a></code></td>
-            <td align="center"></td>
-            <td>The children of the Node</td>
+            <td></td>
         </tr>
     </tbody>
 </table>
 
-<strong>Returns</strong>: <code><a href="#hyperfunction">HyperFunction</a></code> 
-
-<br />
-</details>
-
-
-
-
-
-
-<hr />
-
-<strong id="shim"><code>method</code>  shim</strong>
-
-
-
-<p>
-
-Create a shim Constructor for Element constructors, in order to extend and instantiate them programmatically,
-because using `new HTMLElement()` in browsers throw `Illegal constructor`.
-
-</p>
-
-<details>
-<summary>
-<code>(Constructor: HTMLElement): HTMLElement</code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Constructor</td>
-            <td><code>HTMLElement</code></td>
-            <td align="center"></td>
-            <td>The constructor or the class to shim.</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>HTMLElement</code> A newable constructor with the same prototype.
+<strong>Returns</strong>: <code>{     constructor(): <a href="#dnacustomelement">DNACustomElement</a>&lt;T&gt;;     prototype: <a href="#dnacustomelement">DNACustomElement</a>&lt;T&gt;; }</code> 
 
 <br />
 </details>
@@ -1274,7 +216,7 @@ Get the Custom Element definition for a tag.
 
 <details>
 <summary>
-<code>(name: string): <a href="#definition">Definition</a></code>
+<code>(name: string): <a href="#customelement">CustomElement</a></code>
 </summary><br />
 
 
@@ -1298,7 +240,7 @@ Get the Custom Element definition for a tag.
     </tbody>
 </table>
 
-<strong>Returns</strong>: <code><a href="#definition">Definition</a></code> The definition for the given tag.
+<strong>Returns</strong>: <code><a href="#customelement">CustomElement</a></code> The definition for the given tag.
 
 <br />
 </details>
@@ -1384,7 +326,7 @@ It upgrades all custom elements in a subtree even before they are connected to t
 
 <details>
 <summary>
-<code>(root: HTMLElement): <a href="#customelement">CustomElement</a>[]</code>
+<code>(root: HTMLElement): <a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;[]</code>
 </summary><br />
 
 
@@ -1408,7 +350,7 @@ It upgrades all custom elements in a subtree even before they are connected to t
     </tbody>
 </table>
 
-<strong>Returns</strong>: <code><a href="#customelement">CustomElement</a>[]</code> 
+<strong>Returns</strong>: <code><a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;[]</code> 
 
 <br />
 </details>
@@ -1457,6 +399,64 @@ It returns a Promise that resolves when the named element is defined.
 </table>
 
 <strong>Returns</strong>: <code>Promise&lt;void&gt;</code> A Promise that resolves when the named element is defined.
+
+<br />
+</details>
+
+
+
+
+
+
+<hr />
+
+<strong id="h"><code>method</code>  h</strong>
+
+
+
+<p>
+
+HyperFunction factory to use as JSX pragma.
+
+</p>
+
+<details>
+<summary>
+<code>(tag: string|Element, properties: <a href="#hyperproperties">HyperProperties</a>|null, children: <a href="#templateitems">TemplateItems</a>): <a href="#hyperfunction">HyperFunction</a></code>
+</summary><br />
+
+
+
+<strong>Params</strong>
+
+<table>
+    <thead>
+        <th align="left">Name</th>
+        <th align="left">Type</th>
+        <th align="center">Optional</th>
+        <th align="left">Description</th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>tag</td>
+            <td><code>string|Element</code></td>
+            <td align="center"></td>
+            <td></td></tr>
+<tr>
+            <td>properties</td>
+            <td><code><a href="#hyperproperties">HyperProperties</a>|null</code></td>
+            <td align="center"></td>
+            <td>The set of properties of the Node</td></tr>
+<tr>
+            <td>children</td>
+            <td><code><a href="#templateitems">TemplateItems</a></code></td>
+            <td align="center"></td>
+            <td>The children of the Node</td>
+        </tr>
+    </tbody>
+</table>
+
+<strong>Returns</strong>: <code><a href="#hyperfunction">HyperFunction</a></code> 
 
 <br />
 </details>
@@ -1666,19 +666,19 @@ A decorator for accessors definition.
 
 <hr />
 
-<strong id="delegate"><code>method</code>  delegate</strong>
+<strong id="iscustomelement"><code>method</code>  isCustomElement</strong>
 
 
 
 <p>
 
-Delegate an Event listener.
+Check if a node is a DNA Custom Element instance.
 
 </p>
 
 <details>
 <summary>
-<code>(element: HTMLElement, eventName: string, selector: string, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>, options?: AddEventListenerOptions): void</code>
+<code>(node: any): node is <a href="#dnacustomelement">DNACustomElement</a></code>
 </summary><br />
 
 
@@ -1694,304 +694,15 @@ Delegate an Event listener.
     </thead>
     <tbody>
         <tr>
-            <td>element</td>
-            <td><code>HTMLElement</code></td>
-            <td align="center"></td>
-            <td>The root element for the delegation</td></tr>
-<tr>
-            <td>eventName</td>
-            <td><code>string</code></td>
-            <td align="center"></td>
-            <td>The event name to listen</td></tr>
-<tr>
-            <td>selector</td>
-            <td><code>string</code></td>
-            <td align="center"></td>
-            <td>The selector to delegate</td></tr>
-<tr>
-            <td>callback</td>
-            <td><code><a href="#delegatedeventcallback">DelegatedEventCallback</a></code></td>
-            <td align="center"></td>
-            <td>The callback to trigger when an Event matches the delegation</td></tr>
-<tr>
-            <td>options</td>
-            <td><code>AddEventListenerOptions</code></td>
-            <td align="center">✓</td>
-            <td>An options object that specifies characteristics about the event listener.</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>void</code> 
-
-<br />
-</details>
-
-
-
-<strong>See also</strong>
-
-* [MDN][https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
-
-
-<hr />
-
-<strong id="undelegate"><code>method</code>  undelegate</strong>
-
-
-
-<p>
-
-Remove an Event delegation.
-
-</p>
-
-<details>
-<summary>
-<code>(element: HTMLElement, eventName?: string, selector?: string, callback?: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void</code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>element</td>
-            <td><code>HTMLElement</code></td>
-            <td align="center"></td>
-            <td>The root element of the delegation</td></tr>
-<tr>
-            <td>eventName</td>
-            <td><code>string</code></td>
-            <td align="center">✓</td>
-            <td>The Event name to undelegate</td></tr>
-<tr>
-            <td>selector</td>
-            <td><code>string</code></td>
-            <td align="center">✓</td>
-            <td>The selector to undelegate</td></tr>
-<tr>
-            <td>callback</td>
-            <td><code><a href="#delegatedeventcallback">DelegatedEventCallback</a></code></td>
-            <td align="center">✓</td>
-            <td>The callback to remove</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>void</code> 
-
-<br />
-</details>
-
-
-
-
-
-
-<hr />
-
-<strong id="dispatchevent"><code>method</code>  dispatchEvent</strong>
-
-
-
-<p>
-
-Dispatch a custom Event.
-
-</p>
-
-<details>
-<summary>
-<code>(element: HTMLElement, event: Event): boolean</code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>element</td>
-            <td><code>HTMLElement</code></td>
-            <td align="center"></td>
-            <td></td></tr>
-<tr>
-            <td>event</td>
-            <td><code>Event</code></td>
-            <td align="center"></td>
-            <td>The event to dispatch or the name of the synthetic event to create.</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>boolean</code> 
-
-<br />
-</details>
-<details>
-<summary>
-<code>(element: HTMLElement, event: string, detail?: CustomEventInit, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean</code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>element</td>
-            <td><code>HTMLElement</code></td>
-            <td align="center"></td>
-            <td></td></tr>
-<tr>
-            <td>event</td>
-            <td><code>string</code></td>
-            <td align="center"></td>
-            <td>The event to dispatch or the name of the synthetic event to create.</td></tr>
-<tr>
-            <td>detail</td>
-            <td><code>CustomEventInit</code></td>
-            <td align="center">✓</td>
-            <td>Detail object of the event.</td></tr>
-<tr>
-            <td>bubbles</td>
-            <td><code>boolean</code></td>
-            <td align="center">✓</td>
-            <td>Should the event bubble.</td></tr>
-<tr>
-            <td>cancelable</td>
-            <td><code>boolean</code></td>
-            <td align="center">✓</td>
-            <td>Should the event be cancelable.</td></tr>
-<tr>
-            <td>composed</td>
-            <td><code>boolean</code></td>
-            <td align="center">✓</td>
-            <td>Is the event composed.</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>boolean</code> 
-
-<br />
-</details>
-
-
-
-
-
-
-<hr />
-
-<strong id="createscope"><code>method</code>  createScope</strong>
-
-
-
-<p>
-
-Create a Scope with an initial prototype.
-
-</p>
-
-<details>
-<summary>
-<code>(prototype: Element): <a href="#scope">Scope</a></code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>prototype</td>
-            <td><code>Element</code></td>
-            <td align="center"></td>
-            <td>The initial prototype object for the Scope.</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code><a href="#scope">Scope</a></code> An object with the Scope interface.
-
-<br />
-</details>
-
-
-
-
-
-
-<hr />
-
-<strong id="getscope"><code>method</code>  getScope</strong>
-
-
-
-<p>
-
-Get the Scope attached to an object.
-
-</p>
-
-<details>
-<summary>
-<code>(target: any): <a href="#scope">Scope</a>|undefined</code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>target</td>
+            <td>node</td>
             <td><code>any</code></td>
             <td align="center"></td>
-            <td>The scoped object.</td>
+            <td>The node to check.</td>
         </tr>
     </tbody>
 </table>
 
-<strong>Returns</strong>: <code><a href="#scope">Scope</a>|undefined</code> The Scope object (if it exists).
+<strong>Returns</strong>: <code>node is <a href="#dnacustomelement">DNACustomElement</a></code> The node is a Custom Element instance.
 
 <br />
 </details>
@@ -2003,53 +714,21 @@ Get the Scope attached to an object.
 
 <hr />
 
-<strong id="setscope"><code>method</code>  setScope</strong>
+<strong id="ce_symbol"><code>constant</code>  CE_SYMBOL</strong>
 
 
 
 <p>
 
-Attach a Scope to an object.
+A symbol which identify a DNA custom element.
 
 </p>
 
-<details>
-<summary>
-<code>(target: any, scope: <a href="#scope">Scope</a>): void</code>
-</summary><br />
 
 
+<strong>Type:</strong>
 
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>target</td>
-            <td><code>any</code></td>
-            <td align="center"></td>
-            <td>The object to scope.</td></tr>
-<tr>
-            <td>scope</td>
-            <td><code><a href="#scope">Scope</a></code></td>
-            <td align="center"></td>
-            <td>The Scope to set.</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>void</code> 
-
-<br />
-</details>
-
-
+<pre>unique Symbol</pre>
 
 
 
@@ -2101,6 +780,10 @@ It also handle element life cycle for custom elements unless otherwise specified
         constructor(data?: string|undefined): Text;
         prototype: Text;
     };
+    Element: {
+        constructor(): Element;
+        prototype: Element;
+    };
     Event: {
         constructor(type: string, eventInitDict?: EventInit|undefined): Event;
         prototype: Event;
@@ -2113,14 +796,8 @@ It also handle element life cycle for custom elements unless otherwise specified
         constructor(typeArg: string, eventInitDict?: CustomEventInit&lt;T&gt;|undefined): CustomEvent&lt;T&gt;;
         prototype: CustomEvent&lt;any&gt;;
     };
-    HTMLElement: {
-        constructor(): HTMLElement;
-        prototype: HTMLElement;
-    };
-    useLifeCycle(use?: boolean): void;
     isElement(node: any): node is Element;
     isText(node: any): node is Text;
-    isCustomElement(node: any): node is <a href="#customelement">CustomElement</a>;
     parse(source: string): NodeList;
     createElement(tagName: string): Element;
     createElementNS(namespaceURI: string, tagName: string): Element;
@@ -2136,6 +813,18 @@ It also handle element life cycle for custom elements unless otherwise specified
     getChildNodes(node: Node): readonly Node[]|undefined;
     connect(node: Node): void;
     disconnect(node: Node): void;
+    get(name: string): {
+        constructor(): HTMLElement;
+        prototype: HTMLElement;
+    };
+    define&lt;T extends {
+        constructor(): HTMLElement;
+        prototype: HTMLElement;
+    }&gt;(name: string, constructor: T): T;
+    delegateEventListener(element: Node, eventName: string, selector: string, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>, options?: AddEventListenerOptions|undefined): void;
+    undelegateEventListener(element: Node, eventName: string, selector: string, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
+    undelegateAllEventListeners(element: Node): void;
+    dispatchEvent(element: Node, event: string|Event, detail?: CustomEventInit&lt;any&gt;|undefined, bubbles?: boolean, cancelable?: boolean, composed?: boolean|undefined): boolean;
 }</pre>
 
 
@@ -2163,7 +852,7 @@ It also handle element life cycle for custom elements unless otherwise specified
 
 <hr />
 
-<strong id="shimelement"><code>constant</code>  ShimElement</strong>
+<strong id="component_base"><code>constant</code>  Component_base</strong>
 
 
 
@@ -2173,7 +862,125 @@ It also handle element life cycle for custom elements unless otherwise specified
 
 <strong>Type:</strong>
 
-<pre>HTMLElement</pre>
+<pre>{
+    constructor(): <a href="#dnacustomelement">DNACustomElement</a>;
+    prototype: <a href="#dnacustomelement">DNACustomElement</a>;
+}</pre>
+
+
+
+
+<hr />
+
+<strong id="rendercontext"><code>type</code>  RenderContext</strong>
+
+<p>
+
+This represent the state of a render context.
+
+</p>
+
+
+
+<pre>{
+    running?: true;
+    scope: <a href="#scope">Scope</a>;
+    iterating: {
+        node: Node;
+    };
+    result: <a href="#template">Template</a>[];
+    filter?: <a href="#templatefilter">TemplateFilter</a>;
+}</pre>
+
+
+
+
+<hr />
+
+<strong id="customelement"><code>type</code>  CustomElement</strong>
+
+<p>
+
+The interface of Custom Element, as described by the W3C.
+
+</p>
+
+
+
+<pre>T & {
+    constructor(node?: T, properties?: {
+        [key: string]: any;
+    }): <a href="#customelement">CustomElement</a>&lt;T&gt;;
+    constructor(properties?: {
+        [key: string]: any;
+    }): <a href="#customelement">CustomElement</a>&lt;T&gt;;
+    connectedCallback(): void;
+    disconnectedCallback(): void;
+    attributeChangedCallback(attributeName: string, oldValue: null|string, newValue: null|string): void;
+}</pre>
+
+<strong>See also</strong>
+
+* [W3C specification][https://w3c.github.io/webcomponents/spec/custom/](https://w3c.github.io/webcomponents/spec/custom/).
+
+
+<hr />
+
+<strong id="accessordescriptor"><code>type</code>  AccessorDescriptor</strong>
+
+<p>
+
+A list of properties for an accessor description.
+
+</p>
+
+
+
+<pre>PropertyDescriptor & {
+    name?: string;
+    attribute?: string|boolean;
+    defaultValue?: any;
+    types?: Function|Function[];
+    observers?: <a href="#accessorobserver">AccessorObserver</a>[];
+    validate?: (value: any): boolean;
+    observe?: (callback: <a href="#accessorobserver">AccessorObserver</a>): void;
+    getter?: (this: Element, value?: any): any;
+    setter?: (this: Element, newValue?: any): any;
+}</pre>
+
+
+
+
+<hr />
+
+<strong id="accessorobserver"><code>type</code>  AccessorObserver</strong>
+
+<p>
+
+The observer signature for accessors.
+
+</p>
+
+
+
+<pre>(oldValue: any, newValue: any): any</pre>
+
+
+
+
+<hr />
+
+<strong id="delegatedeventcallback"><code>type</code>  DelegatedEventCallback</strong>
+
+<p>
+
+Describe the signature of a delegated event callback.
+
+</p>
+
+
+
+<pre>(event: Event, target?: Node): any</pre>
 
 
 
@@ -2292,24 +1099,35 @@ A function that interpolates content in a string using a render Scope.
 
 <hr />
 
-<strong id="rendercontext"><code>type</code>  RenderContext</strong>
+<strong id="dnacustomelement"><code>type</code>  DNACustomElement</strong>
 
 <p>
 
-This represent the state of a render context.
+The basic DNA Custom Element interface.
+It's a Custom Element, but with some extra useful method.
 
 </p>
 
 
 
-<pre>{
-    running?: true;
-    scope: <a href="#scope">Scope</a>;
-    iterating: {
-        node: Node;
+<pre><a href="#customelement">CustomElement</a>&lt;T&gt; & {
+    [CE_SYMBOL]: true;
+    is: string|undefined;
+    properties?: {
+        [key: string]: <a href="#accessordescriptor">AccessorDescriptor</a>;
     };
-    result: <a href="#template">Template</a>[];
-    filter?: <a href="#templatefilter">TemplateFilter</a>;
+    events?: {
+        [key: string]: <a href="#delegatedeventcallback">DelegatedEventCallback</a>;
+    };
+    template?: <a href="#template">Template</a>|undefined;
+    propertyChangedCallback(propertyName: string, oldValue: any, newValue: any): void;
+    render(): void;
+    observe(propertyName: string, callback: <a href="#accessorobserver">AccessorObserver</a>): void;
+    unobserve(propertyName: string, callback?: <a href="#accessorobserver">AccessorObserver</a>): void;
+    dispatchEvent(event: Event): boolean;
+    dispatchEvent(event: string, detail?: CustomEventInit, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean;
+    delegate(event: string, selector: string, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
+    undelegate(event?: string, selector?: string, callback?: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
 }</pre>
 
 
@@ -2334,58 +1152,6 @@ A filter function signature for template items.
 
 <hr />
 
-<strong id="definition"><code>type</code>  Definition</strong>
-
-<p>
-
-Describe a Custom Element definition.
-
-</p>
-
-
-
-<pre>{
-    name: string;
-    constructor: <a href="#customelement">CustomElement</a>;
-    extends?: string;
-}</pre>
-
-
-
-
-<hr />
-
-<strong id="customelement"><code>type</code>  CustomElement</strong>
-
-<p>
-
-The interface of Custom Element, as described by the W3C.
-
-</p>
-
-
-
-<pre>HTMLElement & {
-    constructor(node?: HTMLElement, properties?: {
-        [key: string]: any;
-    }): <a href="#customelement">CustomElement</a>;
-    constructor(properties?: {
-        [key: string]: any;
-    }): <a href="#customelement">CustomElement</a>;
-    connectedCallback(): void;
-    disconnectedCallback(): void;
-    attributeChangedCallback(attributeName: string, oldValue: null|string, newValue: null|string): void;
-    propertyChangedCallback(propertyName: string, oldValue: any, newValue: any): void;
-    render(): void;
-}</pre>
-
-<strong>See also</strong>
-
-* [W3C specification][https://w3c.github.io/webcomponents/spec/custom/](https://w3c.github.io/webcomponents/spec/custom/).
-
-
-<hr />
-
 <strong id="hyperproperties"><code>type</code>  HyperProperties</strong>
 
 
@@ -2399,66 +1165,5 @@ The interface of Custom Element, as described by the W3C.
     namespaceURI?: string;
     [key: string]: any;
 }</pre>
-
-
-
-
-<hr />
-
-<strong id="accessordescriptor"><code>type</code>  AccessorDescriptor</strong>
-
-<p>
-
-A list of properties for an accessor description.
-
-</p>
-
-
-
-<pre>PropertyDescriptor & {
-    name?: string;
-    attribute?: string|boolean;
-    defaultValue?: any;
-    types?: Function|Function[];
-    observers?: <a href="#accessorobserver">AccessorObserver</a>[];
-    validate?: (value: any): boolean;
-    observe?: (callback: <a href="#accessorobserver">AccessorObserver</a>): void;
-    getter?: (this: Element, value?: any): any;
-    setter?: (this: Element, newValue?: any): any;
-}</pre>
-
-
-
-
-<hr />
-
-<strong id="accessorobserver"><code>type</code>  AccessorObserver</strong>
-
-<p>
-
-The observer signature for accessors.
-
-</p>
-
-
-
-<pre>(oldValue: any, newValue: any): any</pre>
-
-
-
-
-<hr />
-
-<strong id="delegatedeventcallback"><code>type</code>  DelegatedEventCallback</strong>
-
-<p>
-
-Describe the signature of a delegated event callback.
-
-</p>
-
-
-
-<pre>(event: Event, target?: HTMLElement): any</pre>
 
 
