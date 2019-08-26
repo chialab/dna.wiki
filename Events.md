@@ -4,7 +4,7 @@ Since Web Components are just `HTMLElement` extensions, events handling is compl
 
 ### Declarative event listeners
 
-You can declare event listeners on a component using the `events` accessor:
+You can declare event listeners on a component using the `events` property:
 
 ```ts
 import { Component, define } from '@chialab/dna';
