@@ -4,9 +4,6 @@
 
 
 
-**Classes**
-
-<a href="#component">Component</a>
 
 
 **Methods**
@@ -16,57 +13,7 @@
 
 **Constants**
 
-<a href="#dom">DOM</a>, <a href="#fragment">Fragment</a>
-
-
-
-
-
-
-<hr />
-
-<strong id="component"><code>class</code>  Component</strong>
-    
-
-
-<strong>Extends:</strong> <a href="#component_base">Component_base</a>
-
-<p>
-
-The DNA base Component constructor, a Custom Element constructor with
-declarative properties and event delegations, custom template and
-a complete life cycle implementation.
-All DNA components **must** extends this class.
-
-</p>
-
-<strong>Examples</strong>
-
-```ts
-import { Component, property, define, render } from '@chialab/dna';
-
-class HelloWorld extends Component {
-  @property() // define an observable Component property
-  name: string;
-
-  get events() { // define a list of delegated events
-    return {
-      'input [name="name"]': (ev, target) => {
-        this.name = target.value;
-      },
-    };
-  }
-}
-
-// link the Component class to a tag
-define('hello-world', HelloWorld);
-```
-
-
-
-
-
-
+<a href="#dom">DOM</a>, <a href="#fragment">Fragment</a>, <a href="#component">Component</a>
 
 
 
@@ -216,7 +163,7 @@ Get the Custom Element definition for a tag.
 
 <details>
 <summary>
-<code>(name: string): <a href="#customelement">CustomElement</a></code>
+<code>(name: string): <a href="#dnacustomelement">DNACustomElement</a></code>
 </summary><br />
 
 
@@ -240,7 +187,7 @@ Get the Custom Element definition for a tag.
     </tbody>
 </table>
 
-<strong>Returns</strong>: <code><a href="#customelement">CustomElement</a></code> The definition for the given tag.
+<strong>Returns</strong>: <code><a href="#dnacustomelement">DNACustomElement</a></code> The definition for the given tag.
 
 <br />
 </details>
@@ -264,7 +211,7 @@ Define a new Custom Element.
 
 <details>
 <summary>
-<code>(name: string, constructor: <a href="#customelement">CustomElement</a>, options?: {
+<code>(name: string, constructor: <a href="#dnacustomelement">DNACustomElement</a>, options?: {
     extends?: string;
 }): void</code>
 </summary><br />
@@ -288,7 +235,7 @@ Define a new Custom Element.
             <td>The tag name for the element.</td></tr>
 <tr>
             <td>constructor</td>
-            <td><code><a href="#customelement">CustomElement</a></code></td>
+            <td><code><a href="#dnacustomelement">DNACustomElement</a></code></td>
             <td align="center"></td>
             <td>The Custom Element constructor.</td></tr>
 <tr>
@@ -326,7 +273,7 @@ It upgrades all custom elements in a subtree even before they are connected to t
 
 <details>
 <summary>
-<code>(root: HTMLElement): <a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;[]</code>
+<code>(root: HTMLElement): <a href="#dnacustomelement">DNACustomElement</a>&lt;HTMLElement&gt;[]</code>
 </summary><br />
 
 
@@ -350,7 +297,7 @@ It upgrades all custom elements in a subtree even before they are connected to t
     </tbody>
 </table>
 
-<strong>Returns</strong>: <code><a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;[]</code> 
+<strong>Returns</strong>: <code><a href="#dnacustomelement">DNACustomElement</a>&lt;HTMLElement&gt;[]</code> 
 
 <br />
 </details>
@@ -852,13 +799,43 @@ It also handle element life cycle for custom elements unless otherwise specified
 
 <hr />
 
-<strong id="component_base"><code>constant</code>  Component_base</strong>
+<strong id="component"><code>constant</code>  Component</strong>
 
 
 
+<p>
 
+The DNA base Component constructor, a Custom Element constructor with
+declarative properties and event delegations, custom template and
+a complete life cycle implementation.
+All DNA components **must** extends this class.
 
+</p>
 
+<strong>Examples</strong>
+
+```ts
+import { Component, property, define, render } from '@chialab/dna';
+
+class HelloWorld extends Component {
+  // define an observable property
+  @property()
+  name: string;
+
+  // define the template
+  readonly template = () => html`&lt;div>${this.name}&lt;/div>`;
+
+  // define a list of delegated events
+  readonly events = {
+    'input [name="name"]': (ev, target) => {
+      this.name = target.value;
+    },
+  };
+}
+
+// link the Component class to a tag
+define('hello-world', HelloWorld);
+```
 
 <strong>Type:</strong>
 
@@ -908,12 +885,6 @@ The interface of Custom Element, as described by the W3C.
 
 
 <pre>T & {
-    constructor(node?: T, properties?: {
-        [key: string]: any;
-    }): <a href="#customelement">CustomElement</a>&lt;T&gt;;
-    constructor(properties?: {
-        [key: string]: any;
-    }): <a href="#customelement">CustomElement</a>&lt;T&gt;;
     connectedCallback(): void;
     disconnectedCallback(): void;
     attributeChangedCallback(attributeName: string, oldValue: null|string, newValue: null|string): void;
@@ -1119,7 +1090,13 @@ It's a Custom Element, but with some extra useful method.
     events?: {
         [key: string]: <a href="#delegatedeventcallback">DelegatedEventCallback</a>;
     };
-    template?: <a href="#template">Template</a>|undefined;
+    template?: <a href="#template">Template</a>;
+    constructor(node?: T, properties?: {
+        [key: string]: any;
+    }): <a href="#dnacustomelement">DNACustomElement</a>&lt;T&gt;;
+    constructor(properties?: {
+        [key: string]: any;
+    }): <a href="#dnacustomelement">DNACustomElement</a>&lt;T&gt;;
     propertyChangedCallback(propertyName: string, oldValue: any, newValue: any): void;
     render(): void;
     observe(propertyName: string, callback: <a href="#accessorobserver">AccessorObserver</a>): void;
