@@ -32,6 +32,36 @@ Are you familiar with JSX? Yes, DNA templates are 100% compaitible with JSX tran
 
 Unless you are using JSX, writing and manteining templates like the example above can be pain. Since a computational performance problem should not be a problem for a components author, DNA template can be created using template strings or `<template>` nodes interpolation. Anyway, each of this solutions internally uses the `h` helper so they are 100% equivalent.
 
+<aside class="note">
+
+If the `template` property is not defined, the DNA Component will try to automatically detect a `<template>` tag in the document with the same `name`:
+
+```ts
+define('my-element', MyElement);
+```
+
+```html
+<head>
+    <template name="my-element">
+        <div>Hello</div>
+    </template>
+</head>
+```
+
+You can also directly pass a `HTMLTemplateElement` reference to the property:
+
+```ts
+import { Component, define } from '@chialab/dna';
+
+class MyElement extends Component {
+    readonly template = document.querySelector('template#my-element);
+}
+
+define('my-element', MyElement);
+```
+
+</aside>
+
 ## Interpolation rules
 
 When interpolating an expression, the following rules (based on the type of the result and context) are applied:
