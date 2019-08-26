@@ -101,3 +101,24 @@ define('my-element', MyElement);
 ```
 
 ## compile
+
+The `compile` helper compiles an expression into an [InterpolationFunction](./API#InterpolationFunction), a function which interpolates data using its context. It is internally used to provide interpolation to a template generated from `<template>` element.
+
+```ts
+import { compile } from '@chialab/dna';
+
+const fn = compile(`Hello, my name is {firstName.toUpperCase()} and I'm {age * 2} years old. I was born on {birthdate.toLocaleDateString()}`);
+
+console.log(fn.call({
+    name: 'Alan',
+    age: 20,
+    birthdate: new Date('05/05/1993'),
+}))
+// -> Hello, my name is Alan and I'm 40 years old. I was born on 05/05/1993.
+```
+
+<aside class="note">
+
+Since the `compile` method generates a function which evaluate any script inside the interpolation symbols, you must make sure it is safe code. Furthemore, interpolated scripts will not be transpiled by Babel or any other transpiler, so any unsupported syntax by the browser will throw a `SyntaxError`.
+
+</aside>

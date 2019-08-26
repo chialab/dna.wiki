@@ -117,7 +117,7 @@ define('my-element', MyElement);
 render(document.body, html`<my-element />`);
 ```
 
-It also work for [native tag extensions](./define-a-component#extending-native-elements):
+It also work for extended native tags:
 
 ```ts
 define('my-element', MyElement, { extends: 'article' });
