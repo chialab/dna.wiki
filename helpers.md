@@ -89,16 +89,12 @@ The `css` helper is a method internally used by DNA convert a CSS string into it
 ```ts
 import { Component, html, css, define } from '@chialab/dna';
 
-export class MyElement extends Component {
-    get template() {
-        const data = css('my-element', 'h1 { color: red; }')
-            .replace(/red/g, 'blue');
-        
-        // do NOT add the `scoped` attribute to the style element
-        return html`<style>${data}</style>`;
-    }
+const data = css('my-element', 'h1 { color: red; }')
+        .replace(/red/g, 'blue');
 
-    ...
+export class MyElement extends Component {
+    // do NOT add the `scoped` attribute to the style element
+    readonly template = () => html`<style>${data}</style>`;
 }
 
 define('my-element', MyElement);

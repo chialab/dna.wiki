@@ -7,7 +7,7 @@ Since Web Components are just `HTMLElement` extensions, events handling is compl
 You can declare event listeners on a component using the `events` accessor:
 
 ```ts
-import { Component } from '@chialab/dna';
+import { Component, define } from '@chialab/dna';
 
 class MyButton extends Component {
     get events() {
@@ -16,25 +16,33 @@ class MyButton extends Component {
         };
     }
 
-    onClick(event) { ... }
+    onClick(event) {
+        event.preventDefault();
+    }
 }
+
+define('my-button', MyButton, { extends: 'button' });
 ```
 
 Event declaration accepts a function (in the example above, a prototype method has been referenced) or an object for listener configuration:
 
 ```ts
-import { Component } from '@chialab/dna';
+import { Component, define } from '@chialab/dna';
 
-class GestureTracker extends Component {
+class MyTracker extends Component {
     get events() {
         return {
             touchmove: {
-                listener: (event) => { ... },
+                listener: (event) => {
+                    event.preventDefault();
+                },
                 passive: true,
             },
         };
     }
 }
+
+define('my-tracker', MyTracker);
 ```
 
 <aside class="note">
@@ -48,17 +56,21 @@ Please refer to the [addEventListener](https://developer.mozilla.org/it/docs/Web
 Listeners can be added via a template attribute named as the event with the `on` perfix:
 
 ```ts
-get template() {
-    return html`
+import { Component, html define } from '@chialab/dna';
+
+class MyHeader extends Component {
+    readonly template = () => html`
         <h2>${this.title}</h2>
         <nav>
             <button onclick=${this.onNavClick}>Close</button>
         </nav>
     `;
 }
+
+define('my-header', MyHeader, { extends: 'header' });
 ```
 
-### Delegation
+### Delegation
 
 DNA supports event delegation for both imperatively and declaratively declarations. The listener callback will receive the original fired event as first argument and the matched target as second argument.
 
@@ -71,7 +83,7 @@ Do not confuse the `event.target` property with the second argument of the liste
 Using the `events` accessor, you can specify the delegated child selector after the event name in the declaration key:
 
 ```ts
-import { Component } from '@chialab/dna';
+import { Component, define } from '@chialab/dna';
 
 class MyDialog extends Component {
     get events() {
@@ -84,14 +96,17 @@ class MyDialog extends Component {
         };
     }
 }
+
+define('my-dialog', MyDialog, { extends: 'dialog' });
 ```
 
 Otherwise, you can use `delegateEventListener` and `undelegateEventListener` methods just like `addEventListener` and `removeEventListener`:
 
 ```ts
-import { Component, DOM } from '@chialab/idom';
+import { Component, DOM, define } from '@chialab/idom';
 
 class MyDialog extends Component { ... }
+define('my-button', MyButton, { extends: 'button' });
 
 const element = new MyDialog();
 const closeDialog = (event, target) => { ... };
@@ -107,9 +122,10 @@ element.undelegateEventListener('click', 'nav button', closeDialog);
 DNA components overrides the `dispatchEvent` method in order to support an alternative signature for easier [CustomEvents](https://developer.mozilla.org/en-US/docs/Web/Guide/Events/Creating_and_triggering_events) creation:
 
 ```ts
-import { Component, DOM } from '@chialab/dna';
+import { Component, DOM, define } from '@chialab/dna';
 
 class MyButton extends Component { ... }
+define('my-button', MyButton, { extends: 'button' });
 
 const button = new MyButton();
 DOM.appendChild(document.body, element);

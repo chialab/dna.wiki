@@ -4,12 +4,10 @@ DNA is a component library which aims to provide a temporarary interface to defi
 import { Component, define, html, property } from "@chialab/dna";
 
 export class HelloWorld extends Component {
-  get template() {
-    return html`<h1>Hello ${this.name || 'World'}!</h1>`;
-  }
+    @property()
+    name = '';
 
-  @property()
-  name = '';
+    readonly template = () => html`<h1>Hello ${this.name || 'World'}!</h1>`;
 }
 
 define("hello-world", HelloWorld);

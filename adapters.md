@@ -17,9 +17,7 @@ $ npm i @chialab/dna jsdom
 const { Component, DOM, html, define, render } = require('@chialab/dna/dist/adapters/node');
 
 class HelloWorld extends Component {
-    get template() {
-        return html`<h1>Hello world!</h1>`;
-    }
+    readonly template = () => html`<h1>Hello world!</h1>`;
 }
 
 define('hello-world', HelloWorld);

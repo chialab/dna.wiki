@@ -2,6 +2,18 @@
 
 Templates are the main part of a Component definition because they are used to render the Component's state as well as instantiate and update child elements. Furthemore, templates can be used also outside the Component definition in order to split and reuse partials.
 
+You can set a template function for a Component defining the `template` property:
+
+```ts
+import { Component, html, define } from '@chialab/dna';
+
+class MyElement extends Component {
+    readonly template = () => html`<div>Hello!</div>`;
+}
+
+define('my-element', MyElement);
+```
+
 During a render cycle, DNA uses an in-place DOM diffing algorithm to check which nodes are to update, create or remove. In order to efficiently compare DOM nodes, templates cannot be plain HTML strings. They need to be modeled through the [`h`](./API#h) helper, a method which is used to describe elements and texts:
 
 ```ts
@@ -9,7 +21,7 @@ h('ul', { 'class': 'list' },
     h('li', { 'class': 'listitem' }, 'Item 1'),
     h('li', { 'class': 'listitem' }, 'Item 2'),
     h('li', { 'class': 'listitem' }, 'Item 3')
-);
+)
 ```
 
 <aside class="note">
@@ -39,9 +51,7 @@ When interpolating an expression, the following rules (based on the type of the 
 ### Content interpolation
 
 ```ts
-get template() {
-    return html`<span>${this.firstName} ${this.lastName}</span>`;
-}
+html`<span>${this.firstName} ${this.lastName}</span>`
 ```
 
 <details>
@@ -49,9 +59,7 @@ get template() {
 <div>
 
 ```ts
-get template() {
-    return <span>{this.firstName} {this.lastName}</span>;
-}
+<span>{this.firstName} {this.lastName}</span>
 ```
 
 </div>
@@ -75,9 +83,7 @@ get template() {
 <div>
 
 ```ts
-get template() {
-    return h('span', null, this.firstName, ' ', this.lastName);
-}
+h('span', null, this.firstName, ' ', this.lastName)
 ```
 </div>
 </details>
@@ -85,9 +91,7 @@ get template() {
 ### Attribute interpolation
 
 ```ts
-get template() {
-    return html`<input name=${this.name} disabled=${this.disabled} required />`;
-}
+html`<input name=${this.name} disabled=${this.disabled} required />`
 ```
 
 <details>
@@ -95,9 +99,7 @@ get template() {
 <div>
 
 ```ts
-get template() {
-    return <input name={this.name} disabled={this.disabled} required />;
-}
+<input name={this.name} disabled={this.disabled} required />
 ```
 
 </div>
@@ -122,9 +124,7 @@ get template() {
 
 
 ```ts
-get template() {
-    return h('input', { name: this.name, disabled: this.disabled, required: true });
-}
+h('input', { name: this.name, disabled: this.disabled, required: true })
 ```
 </div>
 </details>
@@ -134,11 +134,9 @@ get template() {
 When using loops it is necessary to keep in mind the [interpolation rules](#interpolation-rules): in order to correctly render a table or a list of data, we need to interpolate an array of templates:
 
 ```ts
-get template() {
-    return html`<ul>
-        ${this.items.map((item, index) => html`<li>${index}. ${item}</li>`)}
-    </ul>`;
-}
+html`<ul>
+    ${this.items.map((item, index) => html`<li>${index}. ${item}</li>`)}
+</ul>`
 ```
 
 <details>
@@ -146,11 +144,9 @@ get template() {
 <div>
 
 ```ts
-get template() {
-    return <ul>
-        {this.items.map((item, index) => <li>{index}. {item}</li>)}
-    </ul>;
-}
+<ul>
+    {this.items.map((item, index) => <li>{index}. {item}</li>)}
+</ul>
 ```
 
 </div>
@@ -179,11 +175,9 @@ get template() {
 
 
 ```ts
-get template() {
-    return h('ul', null, this.items.map((item, index) => 
-        h('li', null, index, '. ', item)
-    ));
-}
+h('ul', null, this.items.map((item, index) => 
+    h('li', null, index, '. ', item)
+))
 ```
 </div>
 </details>
@@ -193,16 +187,14 @@ get template() {
 You can create conditional interpolations based on a boolean value using ternary operator or logical expression which results in a template or any other value:
 
 ```ts
-get template() {
-    return html`
-        ${this.avatar && html`<img src=${this.avatar} />`}
-        <h1>${this.title || 'Untitled'}</h1>
-        ${this.members.length ?
-            html`${this.members.length} members` :
-            'No members'
-        }
-    `;
-}
+html`
+    ${this.avatar && html`<img src=${this.avatar} />`}
+    <h1>${this.title || 'Untitled'}</h1>
+    ${this.members.length ?
+        html`${this.members.length} members` :
+        'No members'
+    }
+`
 ```
 
 <details>
@@ -210,16 +202,14 @@ get template() {
 <div>
 
 ```ts
-get template() {
-    return <>
-        {this.avatar && <img src={this.avatar} />}
-        <h1>{this.title || 'Untitled'}</h1>
-        {this.members.length ?
-            `${this.members.length} members` :
-            'No members'
-        }
-    </>;
-}
+<>
+    {this.avatar && <img src={this.avatar} />}
+    <h1>{this.title || 'Untitled'}</h1>
+    {this.members.length ?
+        `${this.members.length} members` :
+        'No members'
+    }
+</>
 ```
 
 </div>
@@ -255,15 +245,13 @@ get template() {
 
 
 ```ts
-get template() {
-    return h(Fragment, null,
-        this.avatar && h('img', { 'src': this.avatar }),
-        h('h1', null, this.title || 'Untitled'),
-        this.members.length ?
-            `${this.members.length} members` :
-            'No members'
-    );
-}
+h(Fragment, null,
+    this.avatar && h('img', { 'src': this.avatar }),
+    h('h1', null, this.title || 'Untitled'),
+    this.members.length ?
+        `${this.members.length} members` :
+        'No members'
+)
 ```
 </div>
 </details>
@@ -282,13 +270,12 @@ class MyArticle extends Component {
     @property() title = '';
     @property() body = '';
 
-    get template() {
-        return html`<div class="layout-header">
-            <h1>${this.title}</h1>
-        </div>
-        <div class="layout-body">
-            ${this.body}
-        </div>`;
+    readonly template = () => html`<div class="layout-header">
+        <h1>${this.title}</h1>
+    </div>
+    <div class="layout-body">
+        ${this.body}
+    </div>`;
     }
 }
 
@@ -307,14 +294,14 @@ class MyArticle extends Component {
 -    @property() title = '';
 -    @property() body = '';
 
-    get template() {
--        return html`<div class="layout-header">
+    readonly template = () =>
+-        html`<div class="layout-header">
 -            <h1>${this.title}</h1>
 -        </div>
 -        <div class="layout-body">
 -            ${this.body}
 -        </div>`;
-+        return html`<div class="layout-body">
++        html`<div class="layout-body">
 +            <slot />
 +        </div>`;
     }
@@ -347,9 +334,9 @@ We can also define multiple `<slot>` using a `name`, and reference them in the "
 
 ```diff
 class MyArticle extends Component {
-    get template() {
--        return html`<div class="layout-body">
-+        return html`<div class="layout-header">
+    readonly template = () =>
+-        html`<div class="layout-body">
++        html`<div class="layout-header">
 +            <slot name="title" />
 +        </div>
 +        <div class="layout-body">
@@ -389,14 +376,10 @@ Now the resulting DOM would be:
 DNA optimizes rendering re-using elements when possible, comparing the tag name for elements, content for text nodes and constructor for components. Sometimes, you may prefer re-create a node instead of resusing the previous one. In this cases, you can use the `key` attribute to define an unique slug for the component that will be used for comparisons.
 
 ```ts
-get template() {
-    return html`
-        <select>
-            ${this.items.map((item) => html`<option value=${item}>${item}</option>`)}
-            <option key="last" value="other">Other</option>
-        </select>
-    `;
-}
+html`<select>
+    ${this.items.map((item) => html`<option value=${item}>${item}</option>`)}
+    <option key="last" value="other">Other</option>
+</select>`
 ```
 
 In this example, once the last `<option>` element has been created, it never changes its DOM reference, since previous `<option>` generations always re-create the element instead of re-using the keyed one.
@@ -404,13 +387,17 @@ In this example, once the last `<option>` element has been created, it never cha
 Keyed elements are also added to the component's render scope (the `$` accessor):
 
 ```ts
-get template() {
-    return html`<input key="firstName" placeholder="Eg. Alan" />`;
+import { Component, html, define } from '@chialab/dna';
+
+class MyForm extends Component {
+    readonly template = () => html`<input key="firstName" placeholder="Eg. Alan" />`;
+
+    logValue() {
+        console.log(this.$.firstName.value);
+    }
 }
 
-logValue() {
-    console.log(this.$.firstName.value);
-}
+define('my-form', MyForm, { extends: 'form' });
 ```
 
 <aside class="note">
