@@ -30,9 +30,9 @@ Are you familiar with JSX? Yes, DNA templates are 100% compaitible with JSX tran
 
 </aside>
 
-Unless you are using JSX, writing and manteining templates like the example above can be pain. Since a computational performance problem should not be a problem for a components author, DNA template can be created using template strings or `<template>` nodes interpolation. Anyway, each of this solutions internally uses the `h` helper so they are 100% equivalent.
+### Using `<template>` tags
 
-<aside class="note">
+Unless you are using JSX, writing and manteining templates like the example above can be pain. Since a computational performance problem should not be a problem for a components author, DNA template can be created using template strings or `<template>` nodes interpolation. Anyway, each of this solutions internally uses the `h` helper so they are 100% equivalent.
 
 If the `template` property is not defined, the DNA Component will try to automatically detect a `<template>` tag in the document with the same `name`:
 
@@ -59,8 +59,6 @@ class MyElement extends Component {
 
 define('my-element', MyElement);
 ```
-
-</aside>
 
 ## Interpolation rules
 
