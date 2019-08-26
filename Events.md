@@ -10,11 +10,9 @@ You can declare event listeners on a component using the `events` accessor:
 import { Component, define } from '@chialab/dna';
 
 class MyButton extends Component {
-    get events() {
-        return {
-            click: this.onClick,
-        };
-    }
+    readonly events = {
+        click: this.onClick,
+    };
 
     onClick(event) {
         event.preventDefault();
@@ -30,16 +28,14 @@ Event declaration accepts a function (in the example above, a prototype method h
 import { Component, define } from '@chialab/dna';
 
 class MyTracker extends Component {
-    get events() {
-        return {
-            touchmove: {
-                listener: (event) => {
-                    event.preventDefault();
-                },
-                passive: true,
+    readonly events = {
+        touchmove: {
+            listener: (event) => {
+                event.preventDefault();
             },
-        };
-    }
+            passive: true,
+        },
+    };
 }
 
 define('my-tracker', MyTracker);
@@ -86,15 +82,13 @@ Using the `events` accessor, you can specify the delegated child selector after 
 import { Component, define } from '@chialab/dna';
 
 class MyDialog extends Component {
-    get events() {
-        return {
-            // event name + selector
-            'click nav button': {
-                listener: (event, target) => { ... },
-                passive: false,
-            },
-        };
-    }
+    readonly events = {
+        // event name + selector
+        'click nav button': {
+            listener: (event, target) => { ... },
+            passive: false,
+        },
+    };
 }
 
 define('my-dialog', MyDialog, { extends: 'dialog' });
