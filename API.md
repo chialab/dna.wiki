@@ -700,53 +700,10 @@ It also handle element life cycle for custom elements unless otherwise specified
 <strong>Type:</strong>
 
 <pre>{
-    document: Document;
-    Node: {
-        constructor(): Node;
-        prototype: Node;
-        ATTRIBUTE_NODE: number;
-        CDATA_SECTION_NODE: number;
-        COMMENT_NODE: number;
-        DOCUMENT_FRAGMENT_NODE: number;
-        DOCUMENT_NODE: number;
-        DOCUMENT_POSITION_CONTAINED_BY: number;
-        DOCUMENT_POSITION_CONTAINS: number;
-        DOCUMENT_POSITION_DISCONNECTED: number;
-        DOCUMENT_POSITION_FOLLOWING: number;
-        DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC: number;
-        DOCUMENT_POSITION_PRECEDING: number;
-        DOCUMENT_TYPE_NODE: number;
-        ELEMENT_NODE: number;
-        ENTITY_NODE: number;
-        ENTITY_REFERENCE_NODE: number;
-        NOTATION_NODE: number;
-        PROCESSING_INSTRUCTION_NODE: number;
-        TEXT_NODE: number;
-    };
-    Text: {
-        constructor(data?: string|undefined): Text;
-        prototype: Text;
-    };
-    Element: {
-        constructor(): Element;
-        prototype: Element;
-    };
-    Event: {
-        constructor(type: string, eventInitDict?: EventInit|undefined): Event;
-        prototype: Event;
-        AT_TARGET: number;
-        BUBBLING_PHASE: number;
-        CAPTURING_PHASE: number;
-        NONE: number;
-    };
-    CustomEvent: {
-        constructor(typeArg: string, eventInitDict?: CustomEventInit&lt;T&gt;|undefined): CustomEvent&lt;T&gt;;
-        prototype: CustomEvent&lt;any&gt;;
-    };
     isElement(node: any): node is Element;
     isText(node: any): node is Text;
     parse(source: string): NodeList;
-    createElement(tagName: string): Element;
+    createElement(tagName: string, options?: ElementCreationOptions|undefined): Element;
     createElementNS(namespaceURI: string, tagName: string): Element;
     createTextNode(data: string): Text;
     appendChild&lt;T extends Node&gt;(parent: Element, newChild: T): T;
@@ -758,6 +715,7 @@ It also handle element life cycle for custom elements unless otherwise specified
     setAttribute(element: Element, qualifiedName: string, value: string): void;
     removeAttribute(element: Element, qualifiedName: string): void;
     getChildNodes(node: Node): readonly Node[]|undefined;
+    isConnected(target: Node|null): boolean;
     connect(node: Node): void;
     disconnect(node: Node): void;
     get(name: string): {
@@ -772,6 +730,77 @@ It also handle element life cycle for custom elements unless otherwise specified
     undelegateEventListener(element: Node, eventName: string, selector: string, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
     undelegateAllEventListeners(element: Node): void;
     dispatchEvent(element: Node, event: string|Event, detail?: CustomEventInit&lt;any&gt;|undefined, bubbles?: boolean, cancelable?: boolean, composed?: boolean|undefined): boolean;
+    env(env: {
+        Document: {
+            constructor(): Document;
+            prototype: Document;
+        };
+        Node: {
+            constructor(): Node;
+            prototype: Node;
+            ATTRIBUTE_NODE: number;
+            CDATA_SECTION_NODE: number;
+            COMMENT_NODE: number;
+            DOCUMENT_FRAGMENT_NODE: number;
+            DOCUMENT_NODE: number;
+            DOCUMENT_POSITION_CONTAINED_BY: number;
+            DOCUMENT_POSITION_CONTAINS: number;
+            DOCUMENT_POSITION_DISCONNECTED: number;
+            DOCUMENT_POSITION_FOLLOWING: number;
+            DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC: number;
+            DOCUMENT_POSITION_PRECEDING: number;
+            DOCUMENT_TYPE_NODE: number;
+            ELEMENT_NODE: number;
+            ENTITY_NODE: number;
+            ENTITY_REFERENCE_NODE: number;
+            NOTATION_NODE: number;
+            PROCESSING_INSTRUCTION_NODE: number;
+            TEXT_NODE: number;
+        };
+        Text: {
+            constructor(data?: string|undefined): Text;
+            prototype: Text;
+        };
+        Element: {
+            constructor(): Element;
+            prototype: Element;
+        };
+        Event: {
+            constructor(type: string, eventInitDict?: EventInit|undefined): Event;
+            prototype: Event;
+            AT_TARGET: number;
+            BUBBLING_PHASE: number;
+            CAPTURING_PHASE: number;
+            NONE: number;
+        };
+        CustomEvent: {
+            constructor(typeArg: string, eventInitDict?: CustomEventInit&lt;T&gt;|undefined): CustomEvent&lt;T&gt;;
+            prototype: CustomEvent&lt;any&gt;;
+        };
+        createElement: {
+            &lt;K extends "object"|"link"|"small"|"sub"|"sup"|"track"|"progress"|"a"|"abbr"|"address"|"applet"|"area"|"article"|"aside"|"audio"|"b"|"base"|"basefont"|"bdi"|"bdo"|"blockquote"|"body"|"br"|"button"|"canvas"|"caption"|"cite"|"code"|"col"|"colgroup"|"data"|"datalist"|"dd"|"del"|"details"|"dfn"|"dialog"|"dir"|"div"|"dl"|"dt"|"em"|"embed"|"fieldset"|"figcaption"|"figure"|"font"|"footer"|"form"|"frame"|"frameset"|"h1"|"h2"|"h3"|"h4"|"h5"|"h6"|"head"|"header"|"hgroup"|"hr"|"html"|"i"|"iframe"|"img"|"input"|"ins"|"kbd"|"label"|"legend"|"li"|"main"|"map"|"mark"|"marquee"|"menu"|"meta"|"meter"|"nav"|"noscript"|"ol"|"optgroup"|"option"|"output"|"p"|"param"|"picture"|"pre"|"q"|"rp"|"rt"|"ruby"|"s"|"samp"|"script"|"section"|"select"|"slot"|"source"|"span"|"strong"|"style"|"summary"|"table"|"tbody"|"td"|"template"|"textarea"|"tfoot"|"th"|"thead"|"time"|"title"|"tr"|"u"|"ul"|"var"|"video"|"wbr"&gt;(tagName: K, options?: ElementCreationOptions|undefined): HTMLElementTagNameMap[K];
+            &lt;K extends "listing"|"xmp"&gt;(tagName: K, options?: ElementCreationOptions|undefined): HTMLElementDeprecatedTagNameMap[K];
+            (tagName: string, options?: ElementCreationOptions|undefined): HTMLElement;
+        };
+        createElementNS: {
+            (namespaceURI: "http://www.w3.org/1999/xhtml", qualifiedName: string): HTMLElement;
+            &lt;K extends "symbol"|"a"|"script"|"style"|"title"|"circle"|"clipPath"|"defs"|"desc"|"ellipse"|"feBlend"|"feColorMatrix"|"feComponentTransfer"|"feComposite"|"feConvolveMatrix"|"feDiffuseLighting"|"feDisplacementMap"|"feDistantLight"|"feFlood"|"feFuncA"|"feFuncB"|"feFuncG"|"feFuncR"|"feGaussianBlur"|"feImage"|"feMerge"|"feMergeNode"|"feMorphology"|"feOffset"|"fePointLight"|"feSpecularLighting"|"feSpotLight"|"feTile"|"feTurbulence"|"filter"|"foreignObject"|"g"|"image"|"line"|"linearGradient"|"marker"|"mask"|"metadata"|"path"|"pattern"|"polygon"|"polyline"|"radialGradient"|"rect"|"stop"|"svg"|"switch"|"text"|"textPath"|"tspan"|"use"|"view"&gt;(namespaceURI: "http://www.w3.org/2000/svg", qualifiedName: K): SVGElementTagNameMap[K];
+            (namespaceURI: "http://www.w3.org/2000/svg", qualifiedName: string): SVGElement;
+            (namespaceURI: string|null, qualifiedName: string, options?: ElementCreationOptions|undefined): Element;
+            (namespace: string|null, qualifiedName: string, options?: string|ElementCreationOptions|undefined): Element;
+        };
+        createTextNode: (data: string): Text;
+        appendChild: &lt;T extends Node&gt;(newChild: T): T;
+        removeChild: &lt;T extends Node&gt;(oldChild: T): T;
+        insertBefore: &lt;T extends Node&gt;(newChild: T, refChild: Node|null): T;
+        replaceChild: &lt;T extends Node&gt;(newChild: Node, oldChild: T): T;
+        dispatchEvent: (event: Event): boolean;
+        getAttribute: (qualifiedName: string): string|null;
+        hasAttribute: (qualifiedName: string): boolean;
+        setAttribute: (qualifiedName: string, value: string): void;
+        removeAttribute: (qualifiedName: string): void;
+        matches: (selectors: string): boolean;
+    }): void;
 }</pre>
 
 
