@@ -8,12 +8,60 @@
 
 **Methods**
 
-<a href="#mixin">mixin</a>, <a href="#render">render</a>, <a href="#get">get</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#css">css</a>, <a href="#compile">compile</a>, <a href="#property">property</a>
+<a href="#get">get</a>, <a href="#mixin">mixin</a>, <a href="#iscustomelement">isCustomElement</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#render">render</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#css">css</a>, <a href="#compile">compile</a>, <a href="#property">property</a>
 
 
 **Constants**
 
 <a href="#dom">DOM</a>, <a href="#fragment">Fragment</a>, <a href="#component">Component</a>
+
+
+
+
+
+
+<hr />
+
+<strong id="get"><code>method</code>  get</strong>
+
+
+
+<p>
+
+Get the Custom Element definition for a tag.
+
+</p>
+
+<details>
+<summary>
+<code>(name: string): <a href="#dnacustomelement">DNACustomElement</a></code>
+</summary><br />
+
+
+
+<strong>Params</strong>
+
+<table>
+    <thead>
+        <th align="left">Name</th>
+        <th align="left">Type</th>
+        <th align="center">Optional</th>
+        <th align="left">Description</th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>name</td>
+            <td><code>string</code></td>
+            <td align="center"></td>
+            <td>The name of the tag.</td>
+        </tr>
+    </tbody>
+</table>
+
+<strong>Returns</strong>: <code><a href="#dnacustomelement">DNACustomElement</a></code> The definition for the given tag.
+
+<br />
+</details>
 
 
 
@@ -92,20 +140,19 @@ Create a base Component class which extends a native constructor.
 
 <hr />
 
-<strong id="render"><code>method</code>  render</strong>
+<strong id="iscustomelement"><code>method</code>  isCustomElement</strong>
 
 
 
 <p>
 
-Render a set of Nodes into another, with some checks for Nodes in order to avoid
-useless changes in the tree and to mantain or update the state of compatible Nodes.
+Check if a node is a DNA Custom Element instance.
 
 </p>
 
 <details>
 <summary>
-<code>(node: Element, input: <a href="#template">Template</a>, context?: <a href="#rendercontext">RenderContext</a>): <a href="#template">Template</a>|<a href="#template">Template</a>[]|void</code>
+<code>(node: any): node is <a href="#dnacustomelement">DNACustomElement</a></code>
 </summary><br />
 
 
@@ -122,72 +169,14 @@ useless changes in the tree and to mantain or update the state of compatible Nod
     <tbody>
         <tr>
             <td>node</td>
-            <td><code>Element</code></td>
+            <td><code>any</code></td>
             <td align="center"></td>
-            <td>The root Node for the render.</td></tr>
-<tr>
-            <td>input</td>
-            <td><code><a href="#template">Template</a></code></td>
-            <td align="center"></td>
-            <td>The child (or the children) to render in Virtual DOM format or already generated.</td></tr>
-<tr>
-            <td>context</td>
-            <td><code><a href="#rendercontext">RenderContext</a></code></td>
-            <td align="center">✓</td>
-            <td></td>
+            <td>The node to check.</td>
         </tr>
     </tbody>
 </table>
 
-<strong>Returns</strong>: <code><a href="#template">Template</a>|<a href="#template">Template</a>[]|void</code> The resulting child Nodes.
-
-<br />
-</details>
-
-
-
-
-
-
-<hr />
-
-<strong id="get"><code>method</code>  get</strong>
-
-
-
-<p>
-
-Get the Custom Element definition for a tag.
-
-</p>
-
-<details>
-<summary>
-<code>(name: string): <a href="#dnacustomelement">DNACustomElement</a></code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>name</td>
-            <td><code>string</code></td>
-            <td align="center"></td>
-            <td>The name of the tag.</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code><a href="#dnacustomelement">DNACustomElement</a></code> The definition for the given tag.
+<strong>Returns</strong>: <code>node is <a href="#dnacustomelement">DNACustomElement</a></code> The node is a Custom Element instance.
 
 <br />
 </details>
@@ -346,6 +335,65 @@ It returns a Promise that resolves when the named element is defined.
 </table>
 
 <strong>Returns</strong>: <code>Promise&lt;void&gt;</code> A Promise that resolves when the named element is defined.
+
+<br />
+</details>
+
+
+
+
+
+
+<hr />
+
+<strong id="render"><code>method</code>  render</strong>
+
+
+
+<p>
+
+Render a set of Nodes into another, with some checks for Nodes in order to avoid
+useless changes in the tree and to mantain or update the state of compatible Nodes.
+
+</p>
+
+<details>
+<summary>
+<code>(node: Element, input: <a href="#template">Template</a>, context?: <a href="#rendercontext">RenderContext</a>): <a href="#template">Template</a>|<a href="#template">Template</a>[]|void</code>
+</summary><br />
+
+
+
+<strong>Params</strong>
+
+<table>
+    <thead>
+        <th align="left">Name</th>
+        <th align="left">Type</th>
+        <th align="center">Optional</th>
+        <th align="left">Description</th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>node</td>
+            <td><code>Element</code></td>
+            <td align="center"></td>
+            <td>The root Node for the render.</td></tr>
+<tr>
+            <td>input</td>
+            <td><code><a href="#template">Template</a></code></td>
+            <td align="center"></td>
+            <td>The child (or the children) to render in Virtual DOM format or already generated.</td></tr>
+<tr>
+            <td>context</td>
+            <td><code><a href="#rendercontext">RenderContext</a></code></td>
+            <td align="center">✓</td>
+            <td></td>
+        </tr>
+    </tbody>
+</table>
+
+<strong>Returns</strong>: <code><a href="#template">Template</a>|<a href="#template">Template</a>[]|void</code> The resulting child Nodes.
 
 <br />
 </details>
@@ -613,54 +661,6 @@ A decorator for accessors definition.
 
 <hr />
 
-<strong id="iscustomelement"><code>method</code>  isCustomElement</strong>
-
-
-
-<p>
-
-Check if a node is a DNA Custom Element instance.
-
-</p>
-
-<details>
-<summary>
-<code>(node: any): node is <a href="#dnacustomelement">DNACustomElement</a></code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>node</td>
-            <td><code>any</code></td>
-            <td align="center"></td>
-            <td>The node to check.</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>node is <a href="#dnacustomelement">DNACustomElement</a></code> The node is a Custom Element instance.
-
-<br />
-</details>
-
-
-
-
-
-
-<hr />
-
 <strong id="ce_symbol"><code>constant</code>  CE_SYMBOL</strong>
 
 
@@ -690,7 +690,7 @@ A symbol which identify a DNA custom element.
 
 DOM is a singleton that components uses to access DOM methods.
 By default, it uses browsers' DOM implementation, but it can be set to use a different one.
-For example, in a Node context it is possibile to use DNA via the `jsdom` package and updating `DOM.Text` and `DOM.Element` references.
+For example, in a Node context it is possibile to use DNA via the `jsdom` package and updating `this.Text` and `this.Element` references.
 It also handle element life cycle for custom elements unless otherwise specified.
 
 </p>
@@ -700,12 +700,16 @@ It also handle element life cycle for custom elements unless otherwise specified
 <strong>Type:</strong>
 
 <pre>{
-    isElement(node: any): node is Element;
+    isDocument(node: any): node is Document;
+    isNode(node: any): node is Node;
     isText(node: any): node is Text;
+    isElement(node: any): node is Element;
+    isEvent(event: any): event is Event;
     parse(source: string): NodeList;
     createElement(tagName: string, options?: ElementCreationOptions|undefined): Element;
     createElementNS(namespaceURI: string, tagName: string): Element;
     createTextNode(data: string): Text;
+    createEvent(typeArg: string, eventInitDict?: CustomEventInit&lt;&gt;|undefined): CustomEvent&lt;&gt;;
     appendChild&lt;T extends Node&gt;(parent: Element, newChild: T): T;
     removeChild&lt;T extends Node&gt;(parent: Element, oldChild: T): T;
     insertBefore&lt;T extends Node&gt;(parent: Element, newChild: T, refChild: Node|null): T;
@@ -715,6 +719,7 @@ It also handle element life cycle for custom elements unless otherwise specified
     setAttribute(element: Element, qualifiedName: string, value: string): void;
     removeAttribute(element: Element, qualifiedName: string): void;
     getChildNodes(node: Node): readonly Node[]|undefined;
+    matches(element: Element, selectorString: string): boolean;
     isConnected(target: Node|null): boolean;
     connect(node: Node): void;
     disconnect(node: Node): void;
@@ -730,77 +735,6 @@ It also handle element life cycle for custom elements unless otherwise specified
     undelegateEventListener(element: Node, eventName: string, selector: string, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
     undelegateAllEventListeners(element: Node): void;
     dispatchEvent(element: Node, event: string|Event, detail?: CustomEventInit&lt;any&gt;|undefined, bubbles?: boolean, cancelable?: boolean, composed?: boolean|undefined): boolean;
-    env(env: {
-        Document: {
-            constructor(): Document;
-            prototype: Document;
-        };
-        Node: {
-            constructor(): Node;
-            prototype: Node;
-            ATTRIBUTE_NODE: number;
-            CDATA_SECTION_NODE: number;
-            COMMENT_NODE: number;
-            DOCUMENT_FRAGMENT_NODE: number;
-            DOCUMENT_NODE: number;
-            DOCUMENT_POSITION_CONTAINED_BY: number;
-            DOCUMENT_POSITION_CONTAINS: number;
-            DOCUMENT_POSITION_DISCONNECTED: number;
-            DOCUMENT_POSITION_FOLLOWING: number;
-            DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC: number;
-            DOCUMENT_POSITION_PRECEDING: number;
-            DOCUMENT_TYPE_NODE: number;
-            ELEMENT_NODE: number;
-            ENTITY_NODE: number;
-            ENTITY_REFERENCE_NODE: number;
-            NOTATION_NODE: number;
-            PROCESSING_INSTRUCTION_NODE: number;
-            TEXT_NODE: number;
-        };
-        Text: {
-            constructor(data?: string|undefined): Text;
-            prototype: Text;
-        };
-        Element: {
-            constructor(): Element;
-            prototype: Element;
-        };
-        Event: {
-            constructor(type: string, eventInitDict?: EventInit|undefined): Event;
-            prototype: Event;
-            AT_TARGET: number;
-            BUBBLING_PHASE: number;
-            CAPTURING_PHASE: number;
-            NONE: number;
-        };
-        CustomEvent: {
-            constructor(typeArg: string, eventInitDict?: CustomEventInit&lt;T&gt;|undefined): CustomEvent&lt;T&gt;;
-            prototype: CustomEvent&lt;any&gt;;
-        };
-        createElement: {
-            &lt;K extends "object"|"link"|"small"|"sub"|"sup"|"track"|"progress"|"a"|"abbr"|"address"|"applet"|"area"|"article"|"aside"|"audio"|"b"|"base"|"basefont"|"bdi"|"bdo"|"blockquote"|"body"|"br"|"button"|"canvas"|"caption"|"cite"|"code"|"col"|"colgroup"|"data"|"datalist"|"dd"|"del"|"details"|"dfn"|"dialog"|"dir"|"div"|"dl"|"dt"|"em"|"embed"|"fieldset"|"figcaption"|"figure"|"font"|"footer"|"form"|"frame"|"frameset"|"h1"|"h2"|"h3"|"h4"|"h5"|"h6"|"head"|"header"|"hgroup"|"hr"|"html"|"i"|"iframe"|"img"|"input"|"ins"|"kbd"|"label"|"legend"|"li"|"main"|"map"|"mark"|"marquee"|"menu"|"meta"|"meter"|"nav"|"noscript"|"ol"|"optgroup"|"option"|"output"|"p"|"param"|"picture"|"pre"|"q"|"rp"|"rt"|"ruby"|"s"|"samp"|"script"|"section"|"select"|"slot"|"source"|"span"|"strong"|"style"|"summary"|"table"|"tbody"|"td"|"template"|"textarea"|"tfoot"|"th"|"thead"|"time"|"title"|"tr"|"u"|"ul"|"var"|"video"|"wbr"&gt;(tagName: K, options?: ElementCreationOptions|undefined): HTMLElementTagNameMap[K];
-            &lt;K extends "listing"|"xmp"&gt;(tagName: K, options?: ElementCreationOptions|undefined): HTMLElementDeprecatedTagNameMap[K];
-            (tagName: string, options?: ElementCreationOptions|undefined): HTMLElement;
-        };
-        createElementNS: {
-            (namespaceURI: "http://www.w3.org/1999/xhtml", qualifiedName: string): HTMLElement;
-            &lt;K extends "symbol"|"a"|"script"|"style"|"title"|"circle"|"clipPath"|"defs"|"desc"|"ellipse"|"feBlend"|"feColorMatrix"|"feComponentTransfer"|"feComposite"|"feConvolveMatrix"|"feDiffuseLighting"|"feDisplacementMap"|"feDistantLight"|"feFlood"|"feFuncA"|"feFuncB"|"feFuncG"|"feFuncR"|"feGaussianBlur"|"feImage"|"feMerge"|"feMergeNode"|"feMorphology"|"feOffset"|"fePointLight"|"feSpecularLighting"|"feSpotLight"|"feTile"|"feTurbulence"|"filter"|"foreignObject"|"g"|"image"|"line"|"linearGradient"|"marker"|"mask"|"metadata"|"path"|"pattern"|"polygon"|"polyline"|"radialGradient"|"rect"|"stop"|"svg"|"switch"|"text"|"textPath"|"tspan"|"use"|"view"&gt;(namespaceURI: "http://www.w3.org/2000/svg", qualifiedName: K): SVGElementTagNameMap[K];
-            (namespaceURI: "http://www.w3.org/2000/svg", qualifiedName: string): SVGElement;
-            (namespaceURI: string|null, qualifiedName: string, options?: ElementCreationOptions|undefined): Element;
-            (namespace: string|null, qualifiedName: string, options?: string|ElementCreationOptions|undefined): Element;
-        };
-        createTextNode: (data: string): Text;
-        appendChild: &lt;T extends Node&gt;(newChild: T): T;
-        removeChild: &lt;T extends Node&gt;(oldChild: T): T;
-        insertBefore: &lt;T extends Node&gt;(newChild: T, refChild: Node|null): T;
-        replaceChild: &lt;T extends Node&gt;(newChild: Node, oldChild: T): T;
-        dispatchEvent: (event: Event): boolean;
-        getAttribute: (qualifiedName: string): string|null;
-        hasAttribute: (qualifiedName: string): boolean;
-        setAttribute: (qualifiedName: string, value: string): void;
-        removeAttribute: (qualifiedName: string): void;
-        matches: (selectors: string): boolean;
-    }): void;
 }</pre>
 
 
@@ -871,31 +805,6 @@ define('hello-world', HelloWorld);
 <pre>{
     constructor(): <a href="#dnacustomelement">DNACustomElement</a>;
     prototype: <a href="#dnacustomelement">DNACustomElement</a>;
-}</pre>
-
-
-
-
-<hr />
-
-<strong id="rendercontext"><code>type</code>  RenderContext</strong>
-
-<p>
-
-This represent the state of a render context.
-
-</p>
-
-
-
-<pre>{
-    running?: true;
-    scope: <a href="#scope">Scope</a>;
-    iterating: {
-        node: Node;
-    };
-    result: <a href="#template">Template</a>[];
-    filter?: <a href="#templatefilter">TemplateFilter</a>;
 }</pre>
 
 
@@ -1134,6 +1043,31 @@ It's a Custom Element, but with some extra useful method.
     dispatchEvent(event: string, detail?: CustomEventInit, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean;
     delegate(event: string, selector: string, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
     undelegate(event?: string, selector?: string, callback?: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
+}</pre>
+
+
+
+
+<hr />
+
+<strong id="rendercontext"><code>type</code>  RenderContext</strong>
+
+<p>
+
+This represent the state of a render context.
+
+</p>
+
+
+
+<pre>{
+    running?: true;
+    scope: <a href="#scope">Scope</a>;
+    iterating: {
+        node: Node;
+    };
+    result: <a href="#template">Template</a>[];
+    filter?: <a href="#templatefilter">TemplateFilter</a>;
 }</pre>
 
 
