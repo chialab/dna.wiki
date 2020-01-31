@@ -711,9 +711,9 @@ It also handle element life cycle for custom elements unless otherwise specified
     createTextNode(data: string): Text;
     createEvent(typeArg: string, eventInitDict?: CustomEventInit&lt;&gt;|undefined): CustomEvent&lt;&gt;;
     appendChild&lt;T extends Node&gt;(parent: Element, newChild: T): T;
-    removeChild&lt;T extends Node&gt;(parent: Element, oldChild: T): T;
-    insertBefore&lt;T extends Node&gt;(parent: Element, newChild: T, refChild: Node|null): T;
-    replaceChild&lt;T extends Node&gt;(parent: Element, newChild: Node, oldChild: T): T;
+    removeChild&lt;T_1 extends Node&gt;(parent: Element, oldChild: T_1): T_1;
+    insertBefore&lt;T_2 extends Node&gt;(parent: Element, newChild: T_2, refChild: Node|null): T_2;
+    replaceChild&lt;T_3 extends Node&gt;(parent: Element, newChild: Node, oldChild: T_3): T_3;
     getAttribute(element: Element, qualifiedName: string): string|null;
     hasAttribute(element: Element, qualifiedName: string): boolean;
     setAttribute(element: Element, qualifiedName: string, value: string): void;
@@ -727,10 +727,10 @@ It also handle element life cycle for custom elements unless otherwise specified
         constructor(): HTMLElement;
         prototype: HTMLElement;
     };
-    define&lt;T extends {
+    define&lt;T_4 extends {
         constructor(): HTMLElement;
         prototype: HTMLElement;
-    }&gt;(name: string, constructor: T): T;
+    }&gt;(name: string, constructor: T_4): T_4;
     delegateEventListener(element: Node, eventName: string, selector: string, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>, options?: AddEventListenerOptions|undefined): void;
     undelegateEventListener(element: Node, eventName: string, selector: string, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
     undelegateAllEventListeners(element: Node): void;
