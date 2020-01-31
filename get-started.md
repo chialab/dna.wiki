@@ -70,7 +70,7 @@ class BlogPost extends Component {
     title = '';
 
     render() {
-        return html`<h1>${this.title}</h1>`
+        return html`<h1>${this.title}</h1>`;
     }
 }
 
@@ -95,8 +95,10 @@ The `render` helper is used by DNA components to generate their templates, but i
 ```ts
 import { Component, define, render } from '@chialab/dna';
 
-// 
-class MyElement extends Component { ... }
+class MyElement extends Component {
+    ...
+}
+
 define('my-element', MyElement);
 
 render(document.body, new MyElement());
@@ -115,7 +117,10 @@ This function accepts the render root node as first argument and a node or a tem
 ```ts
 import { Component, define, html, render } from '@chialab/dna';
 
-class MyElement extends Component { ... }
+class MyElement extends Component {
+    ...
+}
+
 define('my-element', MyElement);
 
 render(document.body, html`<my-element />`);

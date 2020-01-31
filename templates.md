@@ -427,10 +427,14 @@ Now the resulting DOM would be:
 DNA optimizes rendering re-using elements when possible, comparing the tag name for elements, content for text nodes and constructor for components. Sometimes, you may prefer re-create a node instead of resusing the previous one. In this cases, you can use the `key` attribute to define an unique slug for the component that will be used for comparisons.
 
 ```ts
-html`<select>
-    ${this.items.map((item) => html`<option value=${item}>${item}</option>`)}
-    <option key="last" value="other">Other</option>
-</select>`
+html`
+    <select>
+        ${this.items.map((item) => html`
+            <option value=${item}>${item}</option>
+        `)}
+        <option key="last" value="other">Other</option>
+    </select>
+`
 ```
 
 In this example, once the last `<option>` element has been created, it never changes its DOM reference, since previous `<option>` generations always re-create the element instead of re-using the keyed one.

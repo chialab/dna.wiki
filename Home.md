@@ -15,6 +15,8 @@ export class HelloWorld extends Component {
 define("hello-world", HelloWorld);
 ```
 
+Then use the element in your HTML:
+
 ```html
 <hello-world name="Alan" />
 ```
