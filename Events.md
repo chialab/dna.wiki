@@ -133,6 +133,7 @@ const event = new CustomEvent('sendEmail', {
     composed: false,
 });
 button.dispatchEvent(event);
+
 // DNA alternative signature
 button.dispatchEvent('sendEmail',
     // detail
@@ -145,3 +146,33 @@ button.dispatchEvent('sendEmail',
     false
 );
 ```
+
+#### Async dispatch
+
+With DNA, you can also dispatch events and await a `Promise` which resolves when all async listeners are completed:
+
+```ts
+import { Component, DOM, define } from '@chialab/dna';
+
+class Paginator extends Component {
+    readonly events = {
+        'click button.next': async () => {
+            this.data = await this.dispatchAsyncEvent('fetch');
+        },
+    };
+}
+
+define('my-paginator', Paginator);
+
+const paginator = new Paginator();
+paginator.addEventListener('fetch', async () => {
+    const response = await fetch('/posts');
+    return await response.json();
+});
+```
+
+<aside class="tip">
+
+This is useful for events based communication with other components.
+
+</aside>
