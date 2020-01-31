@@ -48,7 +48,9 @@ import { Component, define, html } from '@chialab/dna';
 // create a Component class
 class HelloWorld extends Component {
     // define a template
-    readonly template = () => html`<h1>Hello!</h1>`;
+    render() {
+        return html`<h1>Hello world!</h1>`;
+    }
 }
 
 // link the HTML tag with the class
@@ -64,10 +66,12 @@ This is very useful when you want to extend a HTML tag, preserving its semanthic
 import { Component, define, html, property } from '@chialab/dna';
 
 class BlogPost extends Component {
-    readonly template = () => html`<h1>${this.title}</h1>`;
-
     @property()
-    title: null;
+    title = '';
+
+    render() {
+        return html`<h1>${this.title}</h1>`
+    }
 }
 
 // extend the article tag

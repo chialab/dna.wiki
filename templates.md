@@ -8,7 +8,9 @@ You can set a template function for a Component defining the `template` property
 import { Component, html, define } from '@chialab/dna';
 
 class MyElement extends Component {
-    readonly template = () => html`<div>Hello!</div>`;
+    render() {
+        return html`<h1>Hello world!</h1>`;
+    }
 }
 
 define('my-element', MyElement);
@@ -284,6 +286,20 @@ h(Fragment, null,
 </div>
 </details>
 
+## HTML content
+
+By default, HTML strings will be interpolated as plain content. It means that a property `content` valorized as `"<h1>Hello</h1>"` will not create a H1 element, but it will print the code as is. In order to render dynamic html content, you need to pass the code to the `html` helper:
+
+```ts
+
+```
+
+<aside class="note">
+
+Injecting uncontrolled HTML content may exposes your application to XSS vulnerabilities. Please always make sure you are rendering secure code!
+
+</aside>
+
 ## Shadow DOM
 
 One of the best practice for Web Components is to use the [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM) to render and stylize component's children.
@@ -298,12 +314,15 @@ class MyArticle extends Component {
     @property() title = '';
     @property() body = '';
 
-    readonly template = () => html`<div class="layout-header">
-        <h1>${this.title}</h1>
-    </div>
-    <div class="layout-body">
-        ${this.body}
-    </div>`;
+    render() {
+        return html`
+            <div class="layout-header">
+                <h1>${this.title}</h1>
+            </div>
+            <div class="layout-body">
+                ${this.body}
+            </div>
+        `;
     }
 }
 
@@ -322,16 +341,18 @@ class MyArticle extends Component {
 -    @property() title = '';
 -    @property() body = '';
 
-    readonly template = () =>
--        html`<div class="layout-header">
--            <h1>${this.title}</h1>
--        </div>
--        <div class="layout-body">
--            ${this.body}
--        </div>`;
-+        html`<div class="layout-body">
-+            <slot />
-+        </div>`;
+    render() {
+        return html`
+-            <div class="layout-header">
+-                <h1>${this.title}</h1>
+-            </div>
+-            <div class="layout-body">
+-                ${this.body}
+-            </div>
++            <div class="layout-body">
++                 <slot />
++            </div>
+        `;
     }
 }
 ```
@@ -362,14 +383,16 @@ We can also define multiple `<slot>` using a `name`, and reference them in the "
 
 ```diff
 class MyArticle extends Component {
-    readonly template = () =>
--        html`<div class="layout-body">
-+        html`<div class="layout-header">
-+            <slot name="title" />
-+        </div>
-+        <div class="layout-body">
-            <slot />
-        </div>`;
+    render() {
+        return html`
+-            <div class="layout-body">
++            <div class="layout-header">
++                <slot name="title" />
++            </div>
++            <div class="layout-body">
+                <slot />
+            </div>
+        `;
     }
 }
 ```
@@ -418,7 +441,9 @@ Keyed elements are also added to the component's render scope (the `$` accessor)
 import { Component, html, define } from '@chialab/dna';
 
 class MyForm extends Component {
-    readonly template = () => html`<input key="firstName" placeholder="Eg. Alan" />`;
+    render() {
+        return html`<input key="firstName" placeholder="Eg. Alan" />`;
+    }
 
     logValue() {
         console.log(this.$.firstName.value);

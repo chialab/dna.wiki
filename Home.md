@@ -7,7 +7,9 @@ export class HelloWorld extends Component {
     @property()
     name = '';
 
-    readonly template = () => html`<h1>Hello ${this.name || 'World'}!</h1>`;
+    render() {
+        return html`<h1>Hello ${this.name || 'World'}!</h1>`;
+    }
 }
 
 define("hello-world", HelloWorld);

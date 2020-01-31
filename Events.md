@@ -55,12 +55,14 @@ Listeners can be added via a template attribute named as the event with the `on`
 import { Component, html define } from '@chialab/dna';
 
 class MyHeader extends Component {
-    readonly template = () => html`
-        <h2>${this.title}</h2>
-        <nav>
-            <button onclick=${this.onNavClick}>Close</button>
-        </nav>
-    `;
+    render() {
+        return html`
+            <h2>${this.title}</h2>
+            <nav>
+                <button onclick=${this.onNavClick}>Close</button>
+            </nav>
+        `;
+    }
 }
 
 define('my-header', MyHeader, { extends: 'header' });

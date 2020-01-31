@@ -15,15 +15,20 @@ You don't need to use DNA's scoped style if you are already using a styling stra
 In order to create scoped styles, you should add the `scoped` attribute to the tag style.
 
 ```ts
-import { Component, html, define } from '@chialab/dna';
+import { Component, html, property, define } from '@chialab/dna';
 
 class MyCard extends Component {
-    readonly template = () => html`
-        <style scoped>
-            h1 { color: cadetblue; }
-        <style>
-        <h1>${this.title}</h1>
-    `;
+    @property()
+    title = '';
+
+    render() {
+        return html`
+            <style scoped>
+                h1 { color: cadetblue; }
+            <style>
+            <h1>${this.title}</h1>
+        `;
+    }
 }
 
 define('my-card', MyCard, { extends: 'div' });
@@ -148,11 +153,16 @@ If you are using a transpiler, you can also use CSS Modules, which imports CSS c
 ```
 
 ```ts
-import { Component, html, define } from '@chialab/dna';
+import { Component, html, property, define } from '@chialab/dna';
 import { title } from './my-card.css';
 
 class MyCard extends Component {
-    readonly template = () => html`<h1 class="${title}"></h1>`;
+    @property()
+    title = '';
+
+    render() {
+        return html`<h1 class="${title}"></h1>`;
+    }
 }
 
 define('my-card', MyCard, { extends: 'div' });

@@ -94,7 +94,9 @@ const data = css('my-element', 'h1 { color: red; }')
 
 export class MyElement extends Component {
     // do NOT add the `scoped` attribute to the style element
-    readonly template = () => html`<style>${data}</style>`;
+    render() {
+        return html`<style>${data}</style>`;
+    }
 }
 
 define('my-element', MyElement);
