@@ -109,7 +109,7 @@ The `compile` helper compiles an expression into an [InterpolationFunction](./AP
 ```ts
 import { compile } from '@chialab/dna';
 
-const fn = compile(`Hello, my name is {firstName.toUpperCase()} and I'm {age * 2} years old. I was born on {birthdate.toLocaleDateString()}`);
+const fn = compile(`Hello, my name is {{firstName.toUpperCase()}} and I'm {{age * 2}} years old. I was born on {{birthdate.toLocaleDateString()}}`);
 
 console.log(fn.call({
     name: 'Alan',

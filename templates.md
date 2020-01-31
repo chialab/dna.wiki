@@ -101,7 +101,7 @@ html`<span>${this.firstName} ${this.lastName}</span>`
 
 ```html
 <template>
-    <span>{firstName} {lastName}</span>
+    <span>{{firstName}} {{lastName}}</span>
 </template>
 ```
 
@@ -141,7 +141,7 @@ html`<input name=${this.name} disabled=${this.disabled} required />`
 
 ```html
 <template>
-    <input name={name} disabled={disabled} required />
+    <input name={{name}} disabled={{disabled}} required />
 </template>
 ```
 
@@ -190,7 +190,7 @@ html`<ul>
 <template>
     <ul>
         <template repeat={items} item="item" key="index">
-            <li>{index}. {item}</li>
+            <li>{{index}}. {{item}}</li>
         </template>
     </ul>
 </template>
@@ -252,14 +252,14 @@ html`
 ```html
 <template>
     <ul>
-        <template if={avatar}>
-            <img src={avatar} />
+        <template if={{avatar}}>
+            <img src={{avatar}} />
         </template>
         <h1>{title || 'Untitled'}</h1>
-        <template if={members.length}>
-            {members.length} members
+        <template if={{members.length}}>
+            {{members.length}} members
         </template>
-        <template if={!members.length}>
+        <template if={{!members.length}}>
             No members
         </template>
     </ul>
