@@ -189,7 +189,7 @@ html`<ul>
 ```html
 <template>
     <ul>
-        <template repeat={items} item="item" key="index">
+        <template repeat={{items}} item="item" key="index">
             <li>{{index}}. {{item}}</li>
         </template>
     </ul>
