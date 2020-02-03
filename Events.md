@@ -10,8 +10,10 @@ You can declare event listeners on a component using the `events` property:
 import { Component, define } from '@chialab/dna';
 
 class MyButton extends Component {
-    readonly events = {
-        click: this.onClick,
+    get events() {
+        return {
+            click: this.onClick,
+        };
     };
 
     onClick(event) {
@@ -28,13 +30,15 @@ Event declaration accepts a function (in the example above, a prototype method h
 import { Component, define } from '@chialab/dna';
 
 class MyTracker extends Component {
-    readonly events = {
-        touchmove: {
-            listener: (event) => {
-                event.preventDefault();
+    get events(){
+        return {
+            touchmove: {
+                listener: (event) => {
+                    event.preventDefault();
+                },
+                passive: true,
             },
-            passive: true,
-        },
+        };
     };
 }
 
@@ -78,18 +82,20 @@ Do not confuse the `event.target` property with the second argument of the liste
 
 </aside>
 
-Using the `events` accessor, you can specify the delegated child selector after the event name in the declaration key:
+Using the `events` getter, you can specify the delegated child selector after the event name in the declaration key:
 
 ```ts
 import { Component, define } from '@chialab/dna';
 
 class MyDialog extends Component {
-    readonly events = {
-        // event name + selector
-        'click nav button': {
-            listener: (event, target) => { ... },
-            passive: false,
-        },
+    get events() {
+        return {
+            // event name + selector
+            'click nav button': {
+                listener: (event, target) => { ... },
+                passive: false,
+            },
+        };
     };
 }
 
@@ -155,10 +161,12 @@ With DNA, you can also dispatch events and await a `Promise` which resolves when
 import { Component, DOM, define } from '@chialab/dna';
 
 class Paginator extends Component {
-    readonly events = {
-        'click button.next': async () => {
-            this.data = await this.dispatchAsyncEvent('fetch');
-        },
+    get events() {
+        return {
+            'click button.next': async () => {
+                this.data = await this.dispatchAsyncEvent('fetch');
+            },
+        };
     };
 }
 

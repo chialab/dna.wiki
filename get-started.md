@@ -37,7 +37,7 @@ The DNA environment is pretty simple and common (if you are familiar with other 
 
 ## Create and define a Component
 
-DNA Components are classes which extends the base HTMLElement with accessors for [templating](./templates), [styling](./styles), [events delegation](./events) and [life cycle](./life-cycle).
+DNA Components are classes which extends the base HTMLElement with helpers for [templating](./templates), [styling](./styles), [events delegation](./events) and [life cycle](./life-cycle).
 
 Defining a Component means to link a HTML tag with the element's constructor, as described by the Custom Elements specification.
 In this example we are going to use the `define` method to register the Component in the DNA registry:

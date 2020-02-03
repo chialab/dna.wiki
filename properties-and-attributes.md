@@ -17,7 +17,7 @@ class Card extends Component {
 
 In the example above, the `age` field of every `Card` instance is observed.
 
-Since class fields are supported by TypeScript and they are a proposal for JavaScript (Babel has a plugin for that), properties can be declared with the `properties` accessor:
+Since class fields are supported by TypeScript and they are a proposal for JavaScript (Babel has a plugin for that), properties can be declared with the `properties` getter:
 
 ```ts
 import { Component } from '@chialab/dna';
