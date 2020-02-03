@@ -1019,6 +1019,7 @@ It's a Custom Element, but with some extra useful method.
     attributeChangedCallback(attributeName: string, oldValue: null|string, newValue: null|string): void;
     propertyChangedCallback(propertyName: string, oldValue: any, newValue: any): void;
     render(): <a href="#template">Template</a>;
+    forceUpdate(): void;
     observe(propertyName: string, callback: <a href="#accessorobserver">AccessorObserver</a>): void;
     unobserve(propertyName: string, callback?: <a href="#accessorobserver">AccessorObserver</a>): void;
     dispatchEvent(event: Event): boolean;
