@@ -24,8 +24,7 @@ class HelloWorld extends Component {
 
 define('hello-world', HelloWorld);
 
-const card = new HelloWorld();
-render(DOM.document, card);
+const card = render(DOM.document, new HelloWorld());
 
 console.log(card.outerHTML);
 // -> "<hello-world><h1>Hello world!</h1></hello-world>"
