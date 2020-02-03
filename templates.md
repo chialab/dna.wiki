@@ -290,10 +290,13 @@ h(Fragment, null,
 
 By default, HTML strings will be interpolated as plain content. It means that a property `content` valorized as `"<h1>Hello</h1>"` will not create a H1 element, but it will print the code as is. In order to render dynamic html content, you need to pass the code to the `html` helper:
 
-```ts
+```diff
 import { html } from '@chialab/dna';
 
-<my-label content={html(`<h1>Hello</h1>`)} />;
+const content = '<h1>Hello</h1>';
+
+-<my-label>{content}</my-label>;
++<my-label>{html(content)}</my-label>;
 ```
 
 <aside class="note">
