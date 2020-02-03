@@ -251,18 +251,16 @@ html`
 
 ```html
 <template>
-    <ul>
-        <template if={{avatar}}>
-            <img src={{avatar}} />
-        </template>
-        <h1>{title || 'Untitled'}</h1>
-        <template if={{members.length}}>
-            {{members.length}} members
-        </template>
-        <template if={{!members.length}}>
-            No members
-        </template>
-    </ul>
+    <template if={{avatar}}>
+        <img src={{avatar}} />
+    </template>
+    <h1>{title || 'Untitled'}</h1>
+    <template if={{members.length}}>
+        {{members.length}} members
+    </template>
+    <template if={{!members.length}}>
+        No members
+    </template>
 </template>
 ```
 
