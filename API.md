@@ -1,4 +1,4 @@
-# API References
+# API Reference
 
 
 
@@ -34,7 +34,7 @@ Get the Custom Element definition for a tag.
 
 <details>
 <summary>
-<code>(name: string): <a href="#dnacustomelement">DNACustomElement</a></code>
+<code>(name: string): <a href="#customelement">CustomElement</a></code>
 </summary><br />
 
 
@@ -58,7 +58,7 @@ Get the Custom Element definition for a tag.
     </tbody>
 </table>
 
-<strong>Returns</strong>: <code><a href="#dnacustomelement">DNACustomElement</a></code> The definition for the given tag.
+<strong>Returns</strong>: <code><a href="#customelement">CustomElement</a></code> The definition for the given tag.
 
 <br />
 </details>
@@ -86,8 +86,8 @@ Create a base Component class which extends a native constructor.
     constructor(): T;
     prototype: T;
 }): {
-    constructor(): <a href="#dnacustomelement">DNACustomElement</a>&lt;T&gt;;
-    prototype: <a href="#dnacustomelement">DNACustomElement</a>&lt;T&gt;;
+    constructor(): <a href="#customelement">CustomElement</a>&lt;T&gt;;
+    prototype: <a href="#customelement">CustomElement</a>&lt;T&gt;;
 }</code>
 </summary><br />
 
@@ -128,7 +128,7 @@ Create a base Component class which extends a native constructor.
     </tbody>
 </table>
 
-<strong>Returns</strong>: <code>{     constructor(): <a href="#dnacustomelement">DNACustomElement</a>&lt;T&gt;;     prototype: <a href="#dnacustomelement">DNACustomElement</a>&lt;T&gt;; }</code> 
+<strong>Returns</strong>: <code>{     constructor(): <a href="#customelement">CustomElement</a>&lt;T&gt;;     prototype: <a href="#customelement">CustomElement</a>&lt;T&gt;; }</code> 
 
 <br />
 </details>
@@ -152,7 +152,7 @@ Check if a node is a DNA Custom Element instance.
 
 <details>
 <summary>
-<code>(node: any): node is <a href="#dnacustomelement">DNACustomElement</a></code>
+<code>(node: any): node is <a href="#customelement">CustomElement</a></code>
 </summary><br />
 
 
@@ -176,7 +176,7 @@ Check if a node is a DNA Custom Element instance.
     </tbody>
 </table>
 
-<strong>Returns</strong>: <code>node is <a href="#dnacustomelement">DNACustomElement</a></code> The node is a Custom Element instance.
+<strong>Returns</strong>: <code>node is <a href="#customelement">CustomElement</a></code> The node is a Custom Element instance.
 
 <br />
 </details>
@@ -200,7 +200,7 @@ Define a new Custom Element.
 
 <details>
 <summary>
-<code>(name: string, constructor: <a href="#dnacustomelement">DNACustomElement</a>, options?: {
+<code>(name: string, constructor: <a href="#customelement">CustomElement</a>, options?: {
     extends?: string;
 }): void</code>
 </summary><br />
@@ -224,7 +224,7 @@ Define a new Custom Element.
             <td>The tag name for the element.</td></tr>
 <tr>
             <td>constructor</td>
-            <td><code><a href="#dnacustomelement">DNACustomElement</a></code></td>
+            <td><code><a href="#customelement">CustomElement</a></code></td>
             <td align="center"></td>
             <td>The Custom Element constructor.</td></tr>
 <tr>
@@ -262,7 +262,7 @@ It upgrades all custom elements in a subtree even before they are connected to t
 
 <details>
 <summary>
-<code>(root: HTMLElement): <a href="#dnacustomelement">DNACustomElement</a>&lt;HTMLElement&gt;[]</code>
+<code>(root: HTMLElement): <a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;[]</code>
 </summary><br />
 
 
@@ -286,7 +286,7 @@ It upgrades all custom elements in a subtree even before they are connected to t
     </tbody>
 </table>
 
-<strong>Returns</strong>: <code><a href="#dnacustomelement">DNACustomElement</a>&lt;HTMLElement&gt;[]</code> 
+<strong>Returns</strong>: <code><a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;[]</code> 
 
 <br />
 </details>
@@ -577,7 +577,7 @@ Create an InterpolationFunction.
 
 <details>
 <summary>
-<code>(expression: string): <a href="#interpolationfunction">InterpolationFunction</a>|string</code>
+<code>(expression: string): <a href="#interpolationfunction">InterpolationFunction</a></code>
 </summary><br />
 
 
@@ -601,7 +601,7 @@ Create an InterpolationFunction.
     </tbody>
 </table>
 
-<strong>Returns</strong>: <code><a href="#interpolationfunction">InterpolationFunction</a>|string</code> A simple string if the expression does not need interpolation, or an InterpolationFunction for content generation.
+<strong>Returns</strong>: <code><a href="#interpolationfunction">InterpolationFunction</a></code> A simple string if the expression does not need interpolation, or an InterpolationFunction for content generation.
 
 <br />
 </details>
@@ -709,7 +709,7 @@ It also handle element life cycle for custom elements unless otherwise specified
     createElement(tagName: string, options?: ElementCreationOptions|undefined): Element;
     createElementNS(namespaceURI: string, tagName: string): Element;
     createTextNode(data: string): Text;
-    createEvent(typeArg: string, eventInitDict?: CustomEventInit&lt;&gt;|undefined): CustomEvent&lt;&gt;;
+    createEvent(typeArg: string, eventInitDict?: CustomEventInit&lt;any&gt;): CustomEvent&lt;any&gt;;
     appendChild&lt;T extends Node&gt;(parent: Element, newChild: T): T;
     removeChild&lt;T_1 extends Node&gt;(parent: Element, oldChild: T_1): T_1;
     insertBefore&lt;T_2 extends Node&gt;(parent: Element, newChild: T_2, refChild: Node|null): T_2;
@@ -718,7 +718,7 @@ It also handle element life cycle for custom elements unless otherwise specified
     hasAttribute(element: Element, qualifiedName: string): boolean;
     setAttribute(element: Element, qualifiedName: string, value: string): void;
     removeAttribute(element: Element, qualifiedName: string): void;
-    getChildNodes(node: Node): readonly Node[]|undefined;
+    getChildNodes(node: Node): readonly Node[];
     matches(element: Element, selectorString: string): boolean;
     isConnected(target: Node|null): boolean;
     connect(node: Node): void;
@@ -730,9 +730,9 @@ It also handle element life cycle for custom elements unless otherwise specified
     define&lt;T_4 extends {
         constructor(): HTMLElement;
         prototype: HTMLElement;
-    }&gt;(name: string, constructor: T_4): T_4;
-    delegateEventListener(element: Node, eventName: string, selector: string, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>, options?: AddEventListenerOptions|undefined): void;
-    undelegateEventListener(element: Node, eventName: string, selector: string, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
+    }&gt;(name: string, Constructor: T_4): T_4;
+    delegateEventListener(element: Node, eventName: string, selector: string|null, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>, options?: AddEventListenerOptions|undefined): void;
+    undelegateEventListener(element: Node, eventName: string, selector: string|null, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
     undelegateAllEventListeners(element: Node): void;
     dispatchEvent(element: Node, event: string|Event, detail?: CustomEventInit&lt;any&gt;|undefined, bubbles?: boolean, cancelable?: boolean, composed?: boolean|undefined): boolean;
 }</pre>
@@ -785,15 +785,17 @@ class HelloWorld extends Component {
   @property()
   name: string;
 
-  // define the template
-  readonly template = () => html`&lt;div>${this.name}&lt;/div>`;
-
   // define a list of delegated events
   readonly events = {
-    'input [name="name"]': (ev, target) => {
+    'input [name="name"]': (event, target) => {
       this.name = target.value;
     },
   };
+
+  // define the template
+  render() {
+     return html`&lt;div>${this.name}&lt;/div>`;
+  }
 }
 
 // link the Component class to a tag
@@ -803,34 +805,11 @@ define('hello-world', HelloWorld);
 <strong>Type:</strong>
 
 <pre>{
-    constructor(): <a href="#dnacustomelement">DNACustomElement</a>;
-    prototype: <a href="#dnacustomelement">DNACustomElement</a>;
+    constructor(): <a href="#customelement">CustomElement</a>;
+    prototype: <a href="#customelement">CustomElement</a>;
 }</pre>
 
 
-
-
-<hr />
-
-<strong id="customelement"><code>type</code>  CustomElement</strong>
-
-<p>
-
-The interface of Custom Element, as described by the W3C.
-
-</p>
-
-
-
-<pre>T & {
-    connectedCallback(): void;
-    disconnectedCallback(): void;
-    attributeChangedCallback(attributeName: string, oldValue: null|string, newValue: null|string): void;
-}</pre>
-
-<strong>See also</strong>
-
-* [W3C specification][https://w3c.github.io/webcomponents/spec/custom/](https://w3c.github.io/webcomponents/spec/custom/).
 
 
 <hr />
@@ -924,7 +903,7 @@ It can be a node, a Hyper or Interpolate function or a primitive value.
 
 
 
-<pre>Element|Text|<a href="#hyperfunction">HyperFunction</a>|<a href="#interpolationfunction">InterpolationFunction</a>|string|number|boolean</pre>
+<pre>Element|Text|<a href="#hyperfunction">HyperFunction</a>|<a href="#interpolationfunction">InterpolationFunction</a>|string|number|boolean|undefined|null</pre>
 
 
 
@@ -1008,18 +987,18 @@ A function that interpolates content in a string using a render Scope.
 
 <hr />
 
-<strong id="dnacustomelement"><code>type</code>  DNACustomElement</strong>
+<strong id="customelement"><code>type</code>  CustomElement</strong>
 
 <p>
 
-The basic DNA Custom Element interface.
+The basic Custom Element interface.
 It's a Custom Element, but with some extra useful method.
 
 </p>
 
 
 
-<pre><a href="#customelement">CustomElement</a>&lt;T&gt; & {
+<pre>T & {
     [CE_SYMBOL]: true;
     is: string|undefined;
     properties?: {
@@ -1028,15 +1007,18 @@ It's a Custom Element, but with some extra useful method.
     events?: {
         [key: string]: <a href="#delegatedeventcallback">DelegatedEventCallback</a>;
     };
-    template?: <a href="#template">Template</a>;
+    template?: HTMLTemplateElement;
     constructor(node?: T, properties?: {
         [key: string]: any;
-    }): <a href="#dnacustomelement">DNACustomElement</a>&lt;T&gt;;
+    }): <a href="#customelement">CustomElement</a>&lt;T&gt;;
     constructor(properties?: {
         [key: string]: any;
-    }): <a href="#dnacustomelement">DNACustomElement</a>&lt;T&gt;;
+    }): <a href="#customelement">CustomElement</a>&lt;T&gt;;
+    connectedCallback(): void;
+    disconnectedCallback(): void;
+    attributeChangedCallback(attributeName: string, oldValue: null|string, newValue: null|string): void;
     propertyChangedCallback(propertyName: string, oldValue: any, newValue: any): void;
-    render(): void;
+    render(): <a href="#template">Template</a>;
     observe(propertyName: string, callback: <a href="#accessorobserver">AccessorObserver</a>): void;
     unobserve(propertyName: string, callback?: <a href="#accessorobserver">AccessorObserver</a>): void;
     dispatchEvent(event: Event): boolean;
@@ -1045,7 +1027,9 @@ It's a Custom Element, but with some extra useful method.
     undelegate(event?: string, selector?: string, callback?: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
 }</pre>
 
+<strong>See also</strong>
 
+* [W3C specification][https://w3c.github.io/webcomponents/spec/custom/](https://w3c.github.io/webcomponents/spec/custom/).
 
 
 <hr />
