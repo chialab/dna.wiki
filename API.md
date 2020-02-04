@@ -8,7 +8,7 @@
 
 **Methods**
 
-<a href="#define">define</a>, <a href="#mixin">mixin</a>, <a href="#iscustomelement">isCustomElement</a>, <a href="#get">get</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#render">render</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#css">css</a>, <a href="#compile">compile</a>, <a href="#property">property</a>
+<a href="#upgrade">upgrade</a>, <a href="#iscustomelement">isCustomElement</a>, <a href="#get">get</a>, <a href="#define">define</a>, <a href="#whendefined">whenDefined</a>, <a href="#render">render</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#css">css</a>, <a href="#compile">compile</a>, <a href="#property">property</a>, <a href="#mixin">mixin</a>
 
 
 **Constants**
@@ -22,21 +22,19 @@
 
 <hr />
 
-<strong id="define"><code>method</code>  define</strong>
+<strong id="upgrade"><code>method</code>  upgrade</strong>
 
 
 
 <p>
 
-Define a new Custom Element.
+It upgrades all custom elements in a subtree even before they are connected to the main document.
 
 </p>
 
 <details>
 <summary>
-<code>(name: string, constructor: <a href="#customelement">CustomElement</a>, options?: {
-    extends?: string;
-}): void</code>
+<code>(root: HTMLElement): <a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;[]</code>
 </summary><br />
 
 
@@ -52,97 +50,15 @@ Define a new Custom Element.
     </thead>
     <tbody>
         <tr>
-            <td>name</td>
-            <td><code>string</code></td>
+            <td>root</td>
+            <td><code>HTMLElement</code></td>
             <td align="center"></td>
-            <td>The tag name for the element.</td></tr>
-<tr>
-            <td>constructor</td>
-            <td><code><a href="#customelement">CustomElement</a></code></td>
-            <td align="center"></td>
-            <td>The Custom Element constructor.</td></tr>
-<tr>
-            <td>options</td>
-            <td><code>{
-    extends?: string;
-}</code></td>
-            <td align="center">✓</td>
-            <td>A set of definition options, like `extends` for native tag extension.</td>
+            <td>A Node instance with descendant elements that are to be upgraded.</td>
         </tr>
     </tbody>
 </table>
 
-<strong>Returns</strong>: <code>void</code> 
-
-<br />
-</details>
-
-
-
-
-
-
-<hr />
-
-<strong id="mixin"><code>method</code>  mixin</strong>
-
-
-
-<p>
-
-Create a base Component class which extends a native constructor.
-
-</p>
-
-<details>
-<summary>
-<code>&lt;T extends HTMLElement&gt;(constructor: {
-    constructor(): T;
-    prototype: T;
-}): {
-    constructor(): <a href="#customelement">CustomElement</a>&lt;T&gt;;
-    prototype: <a href="#customelement">CustomElement</a>&lt;T&gt;;
-}</code>
-</summary><br />
-
-<strong>Type params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>T</td>
-            <td><code>extends HTMLElement</code></td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>constructor</td>
-            <td><code>{
-    constructor(): T;
-    prototype: T;
-}</code></td>
-            <td align="center"></td>
-            <td></td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>{     constructor(): <a href="#customelement">CustomElement</a>&lt;T&gt;;     prototype: <a href="#customelement">CustomElement</a>&lt;T&gt;; }</code> 
+<strong>Returns</strong>: <code><a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;[]</code> 
 
 <br />
 </details>
@@ -250,19 +166,21 @@ Get the Custom Element definition for a tag.
 
 <hr />
 
-<strong id="upgrade"><code>method</code>  upgrade</strong>
+<strong id="define"><code>method</code>  define</strong>
 
 
 
 <p>
 
-It upgrades all custom elements in a subtree even before they are connected to the main document.
+Define a new Custom Element.
 
 </p>
 
 <details>
 <summary>
-<code>(root: HTMLElement): <a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;[]</code>
+<code>(name: string, constructor: <a href="#customelement">CustomElement</a>, options?: {
+    extends?: string;
+}): void</code>
 </summary><br />
 
 
@@ -278,15 +196,27 @@ It upgrades all custom elements in a subtree even before they are connected to t
     </thead>
     <tbody>
         <tr>
-            <td>root</td>
-            <td><code>HTMLElement</code></td>
+            <td>name</td>
+            <td><code>string</code></td>
             <td align="center"></td>
-            <td>A Node instance with descendant elements that are to be upgraded.</td>
+            <td>The tag name for the element.</td></tr>
+<tr>
+            <td>constructor</td>
+            <td><code><a href="#customelement">CustomElement</a></code></td>
+            <td align="center"></td>
+            <td>The Custom Element constructor.</td></tr>
+<tr>
+            <td>options</td>
+            <td><code>{
+    extends?: string;
+}</code></td>
+            <td align="center">✓</td>
+            <td>A set of definition options, like `extends` for native tag extension.</td>
         </tr>
     </tbody>
 </table>
 
-<strong>Returns</strong>: <code><a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;[]</code> 
+<strong>Returns</strong>: <code>void</code> 
 
 <br />
 </details>
@@ -661,21 +591,70 @@ A decorator for class fields definition.
 
 <hr />
 
-<strong id="ce_symbol"><code>constant</code>  CE_SYMBOL</strong>
+<strong id="mixin"><code>method</code>  mixin</strong>
 
 
 
 <p>
 
-A symbol which identify a DNA custom element.
+Create a base Component class which extends a native constructor.
 
 </p>
 
+<details>
+<summary>
+<code>&lt;T extends HTMLElement&gt;(constructor: {
+    constructor(): T;
+    prototype: T;
+}): {
+    constructor(): <a href="#customelement">CustomElement</a>&lt;T&gt;;
+    prototype: <a href="#customelement">CustomElement</a>&lt;T&gt;;
+}</code>
+</summary><br />
+
+<strong>Type params</strong>
+
+<table>
+    <thead>
+        <th align="left">Name</th>
+        <th align="left">Type</th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>T</td>
+            <td><code>extends HTMLElement</code></td>
+        </tr>
+    </tbody>
+</table>
+
+<strong>Params</strong>
+
+<table>
+    <thead>
+        <th align="left">Name</th>
+        <th align="left">Type</th>
+        <th align="center">Optional</th>
+        <th align="left">Description</th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>constructor</td>
+            <td><code>{
+    constructor(): T;
+    prototype: T;
+}</code></td>
+            <td align="center"></td>
+            <td>The base HTMLElement constructor to extend.</td>
+        </tr>
+    </tbody>
+</table>
+
+<strong>Returns</strong>: <code>{     constructor(): <a href="#customelement">CustomElement</a>&lt;T&gt;;     prototype: <a href="#customelement">CustomElement</a>&lt;T&gt;; }</code> The extend class.
+
+<br />
+</details>
 
 
-<strong>Type:</strong>
-
-<pre>unique Symbol</pre>
 
 
 
@@ -730,12 +709,33 @@ It also handle element life cycle for custom elements unless otherwise specified
     define&lt;T_4 extends {
         constructor(): HTMLElement;
         prototype: HTMLElement;
-    }&gt;(name: string, Constructor: T_4): T_4;
+    }&gt;(name: string, constructor: T_4): T_4;
     delegateEventListener(element: Node, eventName: string, selector: string|null, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>, options?: AddEventListenerOptions|undefined): void;
     undelegateEventListener(element: Node, eventName: string, selector: string|null, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
     undelegateAllEventListeners(element: Node): void;
     dispatchEvent(element: Node, event: string|Event, detail?: CustomEventInit&lt;any&gt;|undefined, bubbles?: boolean, cancelable?: boolean, composed?: boolean|undefined): boolean;
 }</pre>
+
+
+
+
+<hr />
+
+<strong id="ce_symbol"><code>constant</code>  CE_SYMBOL</strong>
+
+
+
+<p>
+
+A symbol which identify a DNA custom element.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>unique Symbol</pre>
 
 
 
@@ -807,11 +807,59 @@ define('hello-world', HelloWorld);
 <strong>Type:</strong>
 
 <pre>{
-    constructor(): <a href="#customelement">CustomElement</a>;
-    prototype: <a href="#customelement">CustomElement</a>;
+    constructor(): <a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;;
+    prototype: <a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;;
 }</pre>
 
 
+
+
+<hr />
+
+<strong id="customelement"><code>type</code>  CustomElement</strong>
+
+<p>
+
+The basic Custom Element interface.
+It's a Custom Element, but with some extra useful method.
+
+</p>
+
+
+
+<pre>T & {
+    [CE_SYMBOL]: true;
+    is: string|undefined;
+    properties?: {
+        [key: string]: <a href="#classfielddescriptor">ClassFieldDescriptor</a>;
+    };
+    events?: {
+        [key: string]: <a href="#delegatedeventcallback">DelegatedEventCallback</a>;
+    };
+    template?: HTMLTemplateElement;
+    constructor(node?: T, properties?: {
+        [key: string]: any;
+    }): <a href="#customelement">CustomElement</a>&lt;T&gt;;
+    constructor(properties?: {
+        [key: string]: any;
+    }): <a href="#customelement">CustomElement</a>&lt;T&gt;;
+    connectedCallback(): void;
+    disconnectedCallback(): void;
+    attributeChangedCallback(attributeName: string, oldValue: null|string, newValue: null|string): void;
+    propertyChangedCallback(propertyName: string, oldValue: any, newValue: any): void;
+    render(): <a href="#template">Template</a>;
+    forceUpdate(): void;
+    observe(propertyName: string, callback: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
+    unobserve(propertyName: string, callback?: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
+    dispatchEvent(event: Event): boolean;
+    dispatchEvent(event: string, detail?: CustomEventInit, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean;
+    delegate(event: string, selector: string, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
+    undelegate(event?: string, selector?: string, callback?: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
+}</pre>
+
+<strong>See also</strong>
+
+* [W3C specification][https://w3c.github.io/webcomponents/spec/custom/](https://w3c.github.io/webcomponents/spec/custom/).
 
 
 <hr />
@@ -831,11 +879,12 @@ A list of properties for an class field description.
     attribute?: string|boolean;
     defaultValue?: any;
     types?: Function|Function[];
+    observe?: <a href="#classfieldobserver">ClassFieldObserver</a>;
     observers?: <a href="#classfieldobserver">ClassFieldObserver</a>[];
     validate?: (value: any): boolean;
-    observe?: (callback: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
     getter?: (this: Element, value?: any): any;
     setter?: (this: Element, newValue?: any): any;
+    symbol?: Symbol;
 }</pre>
 
 
@@ -854,23 +903,6 @@ The observer signature for class fields.
 
 
 <pre>(oldValue: any, newValue: any): any</pre>
-
-
-
-
-<hr />
-
-<strong id="delegatedeventcallback"><code>type</code>  DelegatedEventCallback</strong>
-
-<p>
-
-Describe the signature of a delegated event callback.
-
-</p>
-
-
-
-<pre>(event: Event, target?: Node): any</pre>
 
 
 
@@ -989,50 +1021,19 @@ A function that interpolates content in a string using a render Scope.
 
 <hr />
 
-<strong id="customelement"><code>type</code>  CustomElement</strong>
+<strong id="delegatedeventcallback"><code>type</code>  DelegatedEventCallback</strong>
 
 <p>
 
-The basic Custom Element interface.
-It's a Custom Element, but with some extra useful method.
+Describe the signature of a delegated event callback.
 
 </p>
 
 
 
-<pre>T & {
-    [CE_SYMBOL]: true;
-    is: string|undefined;
-    properties?: {
-        [key: string]: <a href="#classfielddescriptor">ClassFieldDescriptor</a>;
-    };
-    events?: {
-        [key: string]: <a href="#delegatedeventcallback">DelegatedEventCallback</a>;
-    };
-    template?: HTMLTemplateElement;
-    constructor(node?: T, properties?: {
-        [key: string]: any;
-    }): <a href="#customelement">CustomElement</a>&lt;T&gt;;
-    constructor(properties?: {
-        [key: string]: any;
-    }): <a href="#customelement">CustomElement</a>&lt;T&gt;;
-    connectedCallback(): void;
-    disconnectedCallback(): void;
-    attributeChangedCallback(attributeName: string, oldValue: null|string, newValue: null|string): void;
-    propertyChangedCallback(propertyName: string, oldValue: any, newValue: any): void;
-    render(): <a href="#template">Template</a>;
-    forceUpdate(): void;
-    observe(propertyName: string, callback: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
-    unobserve(propertyName: string, callback?: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
-    dispatchEvent(event: Event): boolean;
-    dispatchEvent(event: string, detail?: CustomEventInit, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean;
-    delegate(event: string, selector: string, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
-    undelegate(event?: string, selector?: string, callback?: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
-}</pre>
+<pre>(event: Event, target?: Node): any</pre>
 
-<strong>See also</strong>
 
-* [W3C specification][https://w3c.github.io/webcomponents/spec/custom/](https://w3c.github.io/webcomponents/spec/custom/).
 
 
 <hr />
