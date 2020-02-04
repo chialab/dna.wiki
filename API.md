@@ -8,7 +8,7 @@
 
 **Methods**
 
-<a href="#get">get</a>, <a href="#mixin">mixin</a>, <a href="#iscustomelement">isCustomElement</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#render">render</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#css">css</a>, <a href="#compile">compile</a>, <a href="#property">property</a>
+<a href="#define">define</a>, <a href="#mixin">mixin</a>, <a href="#iscustomelement">isCustomElement</a>, <a href="#get">get</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#render">render</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#css">css</a>, <a href="#compile">compile</a>, <a href="#property">property</a>
 
 
 **Constants**
@@ -22,19 +22,21 @@
 
 <hr />
 
-<strong id="get"><code>method</code>  get</strong>
+<strong id="define"><code>method</code>  define</strong>
 
 
 
 <p>
 
-Get the Custom Element definition for a tag.
+Define a new Custom Element.
 
 </p>
 
 <details>
 <summary>
-<code>(name: string): <a href="#customelement">CustomElement</a></code>
+<code>(name: string, constructor: <a href="#customelement">CustomElement</a>, options?: {
+    extends?: string;
+}): void</code>
 </summary><br />
 
 
@@ -53,12 +55,24 @@ Get the Custom Element definition for a tag.
             <td>name</td>
             <td><code>string</code></td>
             <td align="center"></td>
-            <td>The name of the tag.</td>
+            <td>The tag name for the element.</td></tr>
+<tr>
+            <td>constructor</td>
+            <td><code><a href="#customelement">CustomElement</a></code></td>
+            <td align="center"></td>
+            <td>The Custom Element constructor.</td></tr>
+<tr>
+            <td>options</td>
+            <td><code>{
+    extends?: string;
+}</code></td>
+            <td align="center">✓</td>
+            <td>A set of definition options, like `extends` for native tag extension.</td>
         </tr>
     </tbody>
 </table>
 
-<strong>Returns</strong>: <code><a href="#customelement">CustomElement</a></code> The definition for the given tag.
+<strong>Returns</strong>: <code>void</code> 
 
 <br />
 </details>
@@ -188,21 +202,19 @@ Check if a node is a DNA Custom Element instance.
 
 <hr />
 
-<strong id="define"><code>method</code>  define</strong>
+<strong id="get"><code>method</code>  get</strong>
 
 
 
 <p>
 
-Define a new Custom Element.
+Get the Custom Element definition for a tag.
 
 </p>
 
 <details>
 <summary>
-<code>(name: string, constructor: <a href="#customelement">CustomElement</a>, options?: {
-    extends?: string;
-}): void</code>
+<code>(name: string): <a href="#customelement">CustomElement</a></code>
 </summary><br />
 
 
@@ -221,24 +233,12 @@ Define a new Custom Element.
             <td>name</td>
             <td><code>string</code></td>
             <td align="center"></td>
-            <td>The tag name for the element.</td></tr>
-<tr>
-            <td>constructor</td>
-            <td><code><a href="#customelement">CustomElement</a></code></td>
-            <td align="center"></td>
-            <td>The Custom Element constructor.</td></tr>
-<tr>
-            <td>options</td>
-            <td><code>{
-    extends?: string;
-}</code></td>
-            <td align="center">✓</td>
-            <td>A set of definition options, like `extends` for native tag extension.</td>
+            <td>The name of the tag.</td>
         </tr>
     </tbody>
 </table>
 
-<strong>Returns</strong>: <code>void</code> 
+<strong>Returns</strong>: <code><a href="#customelement">CustomElement</a></code> The definition for the given tag.
 
 <br />
 </details>
@@ -619,13 +619,13 @@ Create an InterpolationFunction.
 
 <p>
 
-A decorator for accessors definition.
+A decorator for class fields definition.
 
 </p>
 
 <details>
 <summary>
-<code>(descriptor?: <a href="#accessordescriptor">AccessorDescriptor</a>): (target: Element, propertyKey: string, originalDescriptor: PropertyDescriptor): void</code>
+<code>(descriptor?: <a href="#classfielddescriptor">ClassFieldDescriptor</a>): (targetOrClassElement: Object|<a href="#classelement">ClassElement</a>, propertyKey: string|number|Symbol, originalDescriptor: PropertyDescriptor): <a href="#classelement">ClassElement</a>|undefined</code>
 </summary><br />
 
 
@@ -642,14 +642,14 @@ A decorator for accessors definition.
     <tbody>
         <tr>
             <td>descriptor</td>
-            <td><code><a href="#accessordescriptor">AccessorDescriptor</a></code></td>
+            <td><code><a href="#classfielddescriptor">ClassFieldDescriptor</a></code></td>
             <td align="center">✓</td>
-            <td>The accessor description.</td>
+            <td>The class field description.</td>
         </tr>
     </tbody>
 </table>
 
-<strong>Returns</strong>: <code>(target: Element, propertyKey: string, originalDescriptor: PropertyDescriptor): void</code> The decorator initializer.
+<strong>Returns</strong>: <code>(targetOrClassElement: Object|<a href="#classelement">ClassElement</a>, propertyKey: string|number|Symbol, originalDescriptor: PropertyDescriptor): <a href="#classelement">ClassElement</a>|undefined</code> The decorator initializer.
 
 <br />
 </details>
@@ -786,10 +786,12 @@ class HelloWorld extends Component {
   name: string;
 
   // define a list of delegated events
-  readonly events = {
-    'input [name="name"]': (event, target) => {
-      this.name = target.value;
-    },
+  get events {
+    return {
+      'input [name="name"]': (event, target) => {
+        this.name = target.value;
+      },
+    };
   };
 
   // define the template
@@ -814,24 +816,24 @@ define('hello-world', HelloWorld);
 
 <hr />
 
-<strong id="accessordescriptor"><code>type</code>  AccessorDescriptor</strong>
+<strong id="classfielddescriptor"><code>type</code>  ClassFieldDescriptor</strong>
 
 <p>
 
-A list of properties for an accessor description.
+A list of properties for an class field description.
 
 </p>
 
 
 
 <pre>PropertyDescriptor & {
-    name?: string;
+    name?: PropertyKey;
     attribute?: string|boolean;
     defaultValue?: any;
     types?: Function|Function[];
-    observers?: <a href="#accessorobserver">AccessorObserver</a>[];
+    observers?: <a href="#classfieldobserver">ClassFieldObserver</a>[];
     validate?: (value: any): boolean;
-    observe?: (callback: <a href="#accessorobserver">AccessorObserver</a>): void;
+    observe?: (callback: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
     getter?: (this: Element, value?: any): any;
     setter?: (this: Element, newValue?: any): any;
 }</pre>
@@ -841,11 +843,11 @@ A list of properties for an accessor description.
 
 <hr />
 
-<strong id="accessorobserver"><code>type</code>  AccessorObserver</strong>
+<strong id="classfieldobserver"><code>type</code>  ClassFieldObserver</strong>
 
 <p>
 
-The observer signature for accessors.
+The observer signature for class fields.
 
 </p>
 
@@ -1002,7 +1004,7 @@ It's a Custom Element, but with some extra useful method.
     [CE_SYMBOL]: true;
     is: string|undefined;
     properties?: {
-        [key: string]: <a href="#accessordescriptor">AccessorDescriptor</a>;
+        [key: string]: <a href="#classfielddescriptor">ClassFieldDescriptor</a>;
     };
     events?: {
         [key: string]: <a href="#delegatedeventcallback">DelegatedEventCallback</a>;
@@ -1020,8 +1022,8 @@ It's a Custom Element, but with some extra useful method.
     propertyChangedCallback(propertyName: string, oldValue: any, newValue: any): void;
     render(): <a href="#template">Template</a>;
     forceUpdate(): void;
-    observe(propertyName: string, callback: <a href="#accessorobserver">AccessorObserver</a>): void;
-    unobserve(propertyName: string, callback?: <a href="#accessorobserver">AccessorObserver</a>): void;
+    observe(propertyName: string, callback: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
+    unobserve(propertyName: string, callback?: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
     dispatchEvent(event: Event): boolean;
     dispatchEvent(event: string, detail?: CustomEventInit, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean;
     delegate(event: string, selector: string, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
@@ -1090,5 +1092,22 @@ A filter function signature for template items.
     namespaceURI?: string;
     [key: string]: any;
 }</pre>
+
+
+
+
+<hr />
+
+<strong id="classelement"><code>type</code>  ClassElement</strong>
+
+<p>
+
+Decorator class element descriptor.
+
+</p>
+
+
+
+<pre></pre>
 
 
