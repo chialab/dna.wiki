@@ -4,16 +4,16 @@
 
 
 
+**Classes**
+
+<a href="#customelementregistry">CustomElementRegistry</a>
 
 
-**Methods**
-
-<a href="#upgrade">upgrade</a>, <a href="#iscustomelement">isCustomElement</a>, <a href="#get">get</a>, <a href="#define">define</a>, <a href="#whendefined">whenDefined</a>, <a href="#render">render</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#css">css</a>, <a href="#compile">compile</a>, <a href="#property">property</a>, <a href="#mixin">mixin</a>
 
 
 **Constants**
 
-<a href="#dom">DOM</a>, <a href="#fragment">Fragment</a>, <a href="#component">Component</a>
+<a href="#render">render</a>, <a href="#get">get</a>, <a href="#iscustomelement">isCustomElement</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#dom">DOM</a>, <a href="#compile">compile</a>, <a href="#fragment">Fragment</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#css">css</a>, <a href="#property">property</a>, <a href="#mixin">mixin</a>, <a href="#component">Component</a>
 
 
 
@@ -22,101 +22,23 @@
 
 <hr />
 
-<strong id="upgrade"><code>method</code>  upgrade</strong>
+<strong id="customelementregistry"><code>class</code>  CustomElementRegistry</strong>
+    
+
 
 
 
 <p>
 
-It upgrades all custom elements in a subtree even before they are connected to the main document.
+The CustomElementRegistry interface provides methods for registering custom elements and querying registered elements.
 
 </p>
 
-<details>
-<summary>
-<code>(root: HTMLElement): <a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;[]</code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>root</td>
-            <td><code>HTMLElement</code></td>
-            <td align="center"></td>
-            <td>A Node instance with descendant elements that are to be upgraded.</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code><a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;[]</code> 
-
-<br />
-</details>
 
 
 
 
-
-
-<hr />
-
-<strong id="iscustomelement"><code>method</code>  isCustomElement</strong>
-
-
-
-<p>
-
-Check if a node is a DNA Custom Element instance.
-
-</p>
-
-<details>
-<summary>
-<code>(node: any): node is <a href="#customelement">CustomElement</a></code>
-</summary><br />
-
-
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>node</td>
-            <td><code>any</code></td>
-            <td align="center"></td>
-            <td>The node to check.</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>node is <a href="#customelement">CustomElement</a></code> The node is a Custom Element instance.
-
-<br />
-</details>
-
-
-
-
-
-
-<hr />
+<strong>Methods</strong>
 
 <strong id="get"><code>method</code>  get</strong>
 
@@ -163,8 +85,7 @@ Get the Custom Element definition for a tag.
 
 
 
-
-<hr />
+<br />
 
 <strong id="define"><code>method</code>  define</strong>
 
@@ -225,8 +146,7 @@ Define a new Custom Element.
 
 
 
-
-<hr />
+<br />
 
 <strong id="whendefined"><code>method</code>  whenDefined</strong>
 
@@ -273,10 +193,65 @@ It returns a Promise that resolves when the named element is defined.
 
 
 
+<br />
+
+<strong id="upgrade"><code>method</code>  upgrade</strong>
+
+
+
+<p>
+
+It upgrades all custom elements in a subtree even before they are connected to the main document.
+
+</p>
+
+<details>
+<summary>
+<code>(root: HTMLElement): void|<a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;[]</code>
+</summary><br />
+
+
+
+<strong>Params</strong>
+
+<table>
+    <thead>
+        <th align="left">Name</th>
+        <th align="left">Type</th>
+        <th align="center">Optional</th>
+        <th align="left">Description</th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>root</td>
+            <td><code>HTMLElement</code></td>
+            <td align="center"></td>
+            <td>A Node instance with descendant elements that are to be upgraded.</td>
+        </tr>
+    </tbody>
+</table>
+
+<strong>Returns</strong>: <code>void|<a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;[]</code> 
+
+<br />
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <hr />
 
-<strong id="render"><code>method</code>  render</strong>
+<strong id="render"><code>constant</code>  render</strong>
 
 
 
@@ -287,374 +262,123 @@ useless changes in the tree and to mantain or update the state of compatible Nod
 
 </p>
 
-<details>
-<summary>
-<code>(node: Element, input: <a href="#template">Template</a>, context?: <a href="#rendercontext">RenderContext</a>): <a href="#template">Template</a>|<a href="#template">Template</a>[]|void</code>
-</summary><br />
 
 
+<strong>Type:</strong>
 
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>node</td>
-            <td><code>Element</code></td>
-            <td align="center"></td>
-            <td>The root Node for the render.</td></tr>
-<tr>
-            <td>input</td>
-            <td><code><a href="#template">Template</a></code></td>
-            <td align="center"></td>
-            <td>The child (or the children) to render in Virtual DOM format or already generated.</td></tr>
-<tr>
-            <td>context</td>
-            <td><code><a href="#rendercontext">RenderContext</a></code></td>
-            <td align="center">✓</td>
-            <td></td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code><a href="#template">Template</a>|<a href="#template">Template</a>[]|void</code> The resulting child Nodes.
-
-<br />
-</details>
-
-
+<pre>(node: HTMLElement, input: <a href="#template">Template</a>, context?: <a href="#rendercontext">RenderContext</a>|undefined): string|number|boolean|void|Element|Text|<a href="#interpolationfunction">InterpolationFunction</a>|<a href="#hyperfunction">HyperFunction</a>|<a href="#templateitems">TemplateItems</a>|<a href="#template">Template</a>[]|null|undefined</pre>
 
 
 
 
 <hr />
 
-<strong id="h"><code>method</code>  h</strong>
+<strong id="get"><code>constant</code>  get</strong>
 
 
 
-<p>
-
-HyperFunction factory to use as JSX pragma.
-
-</p>
-
-<details>
-<summary>
-<code>(tag: string|Element, properties: <a href="#hyperproperties">HyperProperties</a>|null, children: <a href="#templateitems">TemplateItems</a>): <a href="#hyperfunction">HyperFunction</a></code>
-</summary><br />
 
 
 
-<strong>Params</strong>
 
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>tag</td>
-            <td><code>string|Element</code></td>
-            <td align="center"></td>
-            <td></td></tr>
-<tr>
-            <td>properties</td>
-            <td><code><a href="#hyperproperties">HyperProperties</a>|null</code></td>
-            <td align="center"></td>
-            <td>The set of properties of the Node</td></tr>
-<tr>
-            <td>children</td>
-            <td><code><a href="#templateitems">TemplateItems</a></code></td>
-            <td align="center"></td>
-            <td>The children of the Node</td>
-        </tr>
-    </tbody>
-</table>
+<strong>Type:</strong>
 
-<strong>Returns</strong>: <code><a href="#hyperfunction">HyperFunction</a></code> 
-
-<br />
-</details>
-
-
+<pre>(name: string): <a href="#customelement">CustomElement</a></pre>
 
 
 
 
 <hr />
 
-<strong id="html"><code>method</code>  html</strong>
+<strong id="iscustomelement"><code>constant</code>  isCustomElement</strong>
 
 
 
 <p>
 
-Compile a template element or a template string into virtual DOM template.
+Check if a node is a DNA Custom Element instance.
 
 </p>
 
-<details>
-<summary>
-<code>(template: string|HTMLTemplateElement): <a href="#template">Template</a></code>
-</summary><br />
 
 
+<strong>Type:</strong>
 
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>template</td>
-            <td><code>string|HTMLTemplateElement</code></td>
-            <td align="center"></td>
-            <td>The template to parse.</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code><a href="#template">Template</a></code> The virtual DOM template function.
-
-<br />
-</details>
-
-
+<pre>(node: any): node is <a href="#customelement">CustomElement</a></pre>
 
 
 
 
 <hr />
 
-<strong id="css"><code>method</code>  css</strong>
+<strong id="checknativesupport"><code>constant</code>  checkNativeSupport</strong>
 
 
 
 <p>
 
-Scope a CSS string, adding a compnent-specific trailing selector to all rules.
-It also converts `:host` selectors for cross browser compatibility.
+Check if the environment supports Custom Elements.
 
 </p>
 
-<details>
-<summary>
-<code>(name: string, cssText: string): string</code>
-</summary><br />
 
 
+<strong>Type:</strong>
 
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>name</td>
-            <td><code>string</code></td>
-            <td align="center"></td>
-            <td>The component definition name.</td></tr>
-<tr>
-            <td>cssText</td>
-            <td><code>string</code></td>
-            <td align="center"></td>
-            <td>The CSS string.</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>string</code> A scoped CSS string.
-
-<br />
-</details>
-
-
+<pre>(): boolean</pre>
 
 
 
 
 <hr />
 
-<strong id="compile"><code>method</code>  compile</strong>
+<strong id="define"><code>constant</code>  define</strong>
 
 
 
-<p>
-
-Create an InterpolationFunction.
-
-</p>
-
-<details>
-<summary>
-<code>(expression: string): <a href="#interpolationfunction">InterpolationFunction</a></code>
-</summary><br />
 
 
 
-<strong>Params</strong>
 
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>expression</td>
-            <td><code>string</code></td>
-            <td align="center"></td>
-            <td>The expression to compile.</td>
-        </tr>
-    </tbody>
-</table>
+<strong>Type:</strong>
 
-<strong>Returns</strong>: <code><a href="#interpolationfunction">InterpolationFunction</a></code> A simple string if the expression does not need interpolation, or an InterpolationFunction for content generation.
-
-<br />
-</details>
-
-
+<pre>(name: string, constructor: <a href="#customelement">CustomElement</a>, options?: {
+    extends?: string|undefined;
+}): void</pre>
 
 
 
 
 <hr />
 
-<strong id="property"><code>method</code>  property</strong>
+<strong id="upgrade"><code>constant</code>  upgrade</strong>
 
 
 
-<p>
-
-A decorator for class fields definition.
-
-</p>
-
-<details>
-<summary>
-<code>(descriptor?: <a href="#classfielddescriptor">ClassFieldDescriptor</a>): (targetOrClassElement: Object|<a href="#classelement">ClassElement</a>, propertyKey: string|number|Symbol, originalDescriptor: PropertyDescriptor): <a href="#classelement">ClassElement</a>|undefined</code>
-</summary><br />
 
 
 
-<strong>Params</strong>
 
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>descriptor</td>
-            <td><code><a href="#classfielddescriptor">ClassFieldDescriptor</a></code></td>
-            <td align="center">✓</td>
-            <td>The class field description.</td>
-        </tr>
-    </tbody>
-</table>
+<strong>Type:</strong>
 
-<strong>Returns</strong>: <code>(targetOrClassElement: Object|<a href="#classelement">ClassElement</a>, propertyKey: string|number|Symbol, originalDescriptor: PropertyDescriptor): <a href="#classelement">ClassElement</a>|undefined</code> The decorator initializer.
-
-<br />
-</details>
-
-
+<pre>(root: HTMLElement): void|<a href="#customelement">CustomElement</a>[]</pre>
 
 
 
 
 <hr />
 
-<strong id="mixin"><code>method</code>  mixin</strong>
+<strong id="whendefined"><code>constant</code>  whenDefined</strong>
 
 
 
-<p>
-
-Create a base Component class which extends a native constructor.
-
-</p>
-
-<details>
-<summary>
-<code>&lt;T extends HTMLElement&gt;(constructor: {
-    constructor(): T;
-    prototype: T;
-}): {
-    constructor(): <a href="#customelement">CustomElement</a>&lt;T&gt;;
-    prototype: <a href="#customelement">CustomElement</a>&lt;T&gt;;
-}</code>
-</summary><br />
-
-<strong>Type params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>T</td>
-            <td><code>extends HTMLElement</code></td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Params</strong>
-
-<table>
-    <thead>
-        <th align="left">Name</th>
-        <th align="left">Type</th>
-        <th align="center">Optional</th>
-        <th align="left">Description</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>constructor</td>
-            <td><code>{
-    constructor(): T;
-    prototype: T;
-}</code></td>
-            <td align="center"></td>
-            <td>The base HTMLElement constructor to extend.</td>
-        </tr>
-    </tbody>
-</table>
-
-<strong>Returns</strong>: <code>{     constructor(): <a href="#customelement">CustomElement</a>&lt;T&gt;;     prototype: <a href="#customelement">CustomElement</a>&lt;T&gt;; }</code> The extend class.
-
-<br />
-</details>
 
 
+
+
+<strong>Type:</strong>
+
+<pre>(name: string): Promise&lt;void&gt;</pre>
 
 
 
@@ -682,10 +406,12 @@ It also handle element life cycle for custom elements unless otherwise specified
     isDocument(node: any): node is Document;
     isNode(node: any): node is Node;
     isText(node: any): node is Text;
-    isElement(node: any): node is Element;
+    isElement(node: any): node is HTMLElement;
     isEvent(event: any): event is Event;
     parse(source: string): NodeList;
-    createElement(tagName: string, options?: ElementCreationOptions|undefined): Element;
+    createElement(tagName: string, options?: (ElementCreationOptions & {
+        plain?: boolean|undefined;
+    })|undefined): Element;
     createElementNS(namespaceURI: string, tagName: string): Element;
     createTextNode(data: string): Text;
     createEvent(typeArg: string, eventInitDict?: CustomEventInit&lt;any&gt;): CustomEvent&lt;any&gt;;
@@ -742,6 +468,153 @@ A symbol which identify a DNA custom element.
 
 <hr />
 
+<strong id="createinterpolationfunction"><code>constant</code>  createInterpolationFunction</strong>
+
+
+
+<p>
+
+Flag a function as InterpolationFunction.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(fn: Function): <a href="#interpolationfunction">InterpolationFunction</a></pre>
+
+
+
+
+<hr />
+
+<strong id="isinterpolationfunction"><code>constant</code>  isInterpolationFunction</strong>
+
+
+
+<p>
+
+Check if the reference is an InterpolationFunction.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(target: any): target is <a href="#interpolationfunction">InterpolationFunction</a></pre>
+
+
+
+
+<hr />
+
+<strong id="compile"><code>constant</code>  compile</strong>
+
+
+
+<p>
+
+Create an InterpolationFunction.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(expression: string): <a href="#interpolationfunction">InterpolationFunction</a></pre>
+
+
+
+
+<hr />
+
+<strong id="ishyperfunction"><code>constant</code>  isHyperFunction</strong>
+
+
+
+<p>
+
+Check if the reference is a HyperFunction.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(target: any): target is <a href="#hyperfunction">HyperFunction</a></pre>
+
+
+
+
+<hr />
+
+<strong id="createhyperfunction"><code>constant</code>  createHyperFunction</strong>
+
+
+
+<p>
+
+Flag a function as HyperFunction.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(fn: Function): <a href="#hyperfunction">HyperFunction</a></pre>
+
+
+
+
+<hr />
+
+<strong id="createfilterabletemplateitems"><code>constant</code>  createFilterableTemplateItems</strong>
+
+
+
+<p>
+
+Create a new list of items with a filter.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(template: <a href="#templateitems">TemplateItems</a>, filter: <a href="#templatefilter">TemplateFilter</a>): <a href="#templateitems">TemplateItems</a></pre>
+
+
+
+
+<hr />
+
+<strong id="gettemplateitemsfilter"><code>constant</code>  getTemplateItemsFilter</strong>
+
+
+
+<p>
+
+Get the filter function for a template.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(template: <a href="#template">Template</a>): <a href="#templatefilter">TemplateFilter</a>|undefined</pre>
+
+
+
+
+<hr />
+
 <strong id="fragment"><code>constant</code>  Fragment</strong>
 
 
@@ -755,6 +628,121 @@ A symbol which identify a DNA custom element.
 <pre>{
     constructor(): Element;
     prototype: Element;
+}</pre>
+
+
+
+
+<hr />
+
+<strong id="h"><code>constant</code>  h</strong>
+
+
+
+<p>
+
+HyperFunction factory to use as JSX pragma.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(tag: string|{
+    constructor(): Element;
+    prototype: Element;
+}, properties: <a href="#hyperproperties">HyperProperties</a>|null, children: <a href="#templateitems">TemplateItems</a>): <a href="#hyperfunction">HyperFunction</a></pre>
+
+
+
+
+<hr />
+
+<strong id="html"><code>constant</code>  html</strong>
+
+
+
+<p>
+
+Compile a template element or a template string into virtual DOM template.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(template: string|HTMLTemplateElement): <a href="#template">Template</a></pre>
+
+
+
+
+<hr />
+
+<strong id="css"><code>constant</code>  css</strong>
+
+
+
+<p>
+
+Scope a CSS string, adding a compnent-specific trailing selector to all rules.
+It also converts `:host` selectors for cross browser compatibility.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(name: string, cssText: string): string</pre>
+
+
+
+
+<hr />
+
+<strong id="property"><code>constant</code>  property</strong>
+
+
+
+<p>
+
+A decorator for class fields definition.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(descriptor?: <a href="#classfielddescriptor">ClassFieldDescriptor</a>): (targetOrClassElement: Object|<a href="#classelement">ClassElement</a>, propertyKey: string, originalDescriptor: PropertyDescriptor): <a href="#classelement">ClassElement</a>|undefined</pre>
+
+
+
+
+<hr />
+
+<strong id="mixin"><code>constant</code>  mixin</strong>
+
+
+
+<p>
+
+Create a base Component class which extends a native constructor.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>&lt;T extends HTMLElement&gt;(constructor: {
+    constructor(): T;
+    prototype: T;
+}): {
+    constructor(): <a href="#customelement">CustomElement</a>&lt;T&gt;;
+    prototype: <a href="#customelement">CustomElement</a>&lt;T&gt;;
 }</pre>
 
 
@@ -778,7 +766,7 @@ All DNA components **must** extends this class.
 <strong>Examples</strong>
 
 ```ts
-import { Component, property, define, render } from '@chialab/dna';
+import { Component, property, listener, define, render } from '@chialab/dna';
 
 class HelloWorld extends Component {
   // define an observable property
@@ -786,23 +774,6 @@ class HelloWorld extends Component {
   name: string;
 
   // define a list of delegated events
-  get events {
-    return {
-      'input [name="name"]': (event, target) => {
-        this.name = target.value;
-      },
-    };
-  };
-
-  // define the template
-  render() {
-     return html`&lt;div>${this.name}&lt;/div>`;
-  }
-}
-
-// link the Component class to a tag
-define('hello-world', HelloWorld);
-```
 
 <strong>Type:</strong>
 
@@ -876,7 +847,7 @@ A list of properties for an class field description.
 
 <pre>PropertyDescriptor & {
     name?: PropertyKey;
-    attribute?: string|boolean;
+    attribute?: string;
     defaultValue?: any;
     types?: Function|Function[];
     observe?: <a href="#classfieldobserver">ClassFieldObserver</a>;
@@ -903,6 +874,23 @@ The observer signature for class fields.
 
 
 <pre>(oldValue: any, newValue: any): any</pre>
+
+
+
+
+<hr />
+
+<strong id="delegatedeventcallback"><code>type</code>  DelegatedEventCallback</strong>
+
+<p>
+
+Describe the signature of a delegated event callback.
+
+</p>
+
+
+
+<pre>(event: Event, target?: Node): any</pre>
 
 
 
@@ -974,7 +962,7 @@ or create a child scope which inherits properties from the current scope.
 
 
 
-<pre>Element & {
+<pre>HTMLElement & {
     [key: string]: any;
     $assign(values: {
         [key: string]: any;
@@ -1015,23 +1003,6 @@ A function that interpolates content in a string using a render Scope.
 
 
 <pre>(this: <a href="#scope">Scope</a>): string</pre>
-
-
-
-
-<hr />
-
-<strong id="delegatedeventcallback"><code>type</code>  DelegatedEventCallback</strong>
-
-<p>
-
-Describe the signature of a delegated event callback.
-
-</p>
-
-
-
-<pre>(event: Event, target?: Node): any</pre>
 
 
 
