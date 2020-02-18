@@ -39,6 +39,10 @@ Properties can be configured passing a configuration object to the `property` de
 import { Component, property } from '@chialab/dna';
 
 class Card extends Component {
+    static get observedAttributes() {
+        return ['age'];
+    }
+
     @property({
         attribute: true,
         type: Number,
@@ -58,7 +62,7 @@ Keys of the configuration objects are all optional.
 
 ### attribute
 
-The DOM attribute bound to the property: every time the property had been updated, the new value is reflected to the specified attribute name in the DOM, as well as any attribute change will be synced with the property. `true` is also a valid configuration value for **attribute**: in this case, the property name will be used as attribute name.
+The DOM attribute bound to the property: every time the property had been updated, the new value is reflected to the specified attribute name in the DOM, as well as any attribute change will be synced with the property. `true` is also a valid configuration value for **attribute**: in this case, the property name will be used as attribute name. Always remember to add the attribute name to the static `observedAttributes` list.
 
 <aside class="note">
 
@@ -203,6 +207,10 @@ Falsy values (`null`, `undefined`, `false`) will completely remove the attribute
 
 ```ts
 class MyCard extends Component {
+    static get observedAttributes() {
+        return ['firstName', 'age', 'married'];
+    }
+
     @property({ type: String, attribute: 'name' }) firstName;
     @property({ type: Number, attribute: true })   age;
     @property({ type: Boolean, attribute: true })  married = false;

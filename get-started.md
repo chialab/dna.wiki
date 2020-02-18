@@ -66,6 +66,10 @@ This is very useful when you want to extend a HTML tag, preserving its semanthic
 import { Component, define, html, property } from '@chialab/dna';
 
 class BlogPost extends Component {
+    static get observedAttributes() {
+        return ['title'];
+    }
+
     @property()
     title = '';
 

@@ -18,6 +18,10 @@ In order to create scoped styles, you should add the `scoped` attribute to the t
 import { Component, html, property, define } from '@chialab/dna';
 
 class MyCard extends Component {
+    static get observedAttributes() {
+        return ['title'];
+    }
+
     @property()
     title = '';
 
@@ -157,6 +161,10 @@ import { Component, html, property, define } from '@chialab/dna';
 import { title } from './my-card.css';
 
 class MyCard extends Component {
+    static get observedAttributes() {
+        return ['title'];
+    }
+
     @property()
     title = '';
 

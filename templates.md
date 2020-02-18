@@ -314,6 +314,10 @@ For example, we may declare a custom `<article is="my-article">` tag with some l
 import { Component, html, property, define } from '@chialab/dna';
 
 class MyArticle extends Component {
+    static get observedAttributes() {
+        return ['title', 'body'];
+    }
+
     @property() title = '';
     @property() body = '';
 
@@ -341,6 +345,10 @@ Shadow DOM solves those two issues, rendering "soft" children of an element into
 
 ```diff
 class MyArticle extends Component {
+    static get observedAttributes() {
+        return ['title'];
+    }
+
 -    @property() title = '';
 -    @property() body = '';
 
