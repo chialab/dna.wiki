@@ -54,6 +54,24 @@ parent.appendChild(child);
 
 [TO DO]
 
+## Setting `innerHTML`
+
+Since DNA render cycle is responsible for Custom Element's life cycle support in old browser, directly setting the `innerHTML` to an element can lead to unespected behavior. You should always consider to use the `html` helper coombine with the `render` method, but where it is not possible remember to invoke the `upgrade` method to the root of the change:
+
+```ts
+import { upgrade } from '@chialab/dna';
+
+const element = document.querySelector('main');
+element.innerHTML = `<article>
+    <h1>Title</h1>
+    <my-video-player>
+        <source src="/video.mp4" />
+    </my-video-player>
+</article>`;
+
+upgrade(element);
+```
+
 ## Integration with a third party library
 
 [TO DO]

@@ -32,6 +32,6 @@ This method is very similar to `attributeChangedCallback` and it is invoked each
 
 The signature is equivalent too: it receives the property name as first argument, as well as the new value and the previous value (default `undefined`).
 
-### render
+### render
 
 The `render` method is invoked every time the component needs to refresh its tree: after the `connectedCallback` or on every property (state) change.
