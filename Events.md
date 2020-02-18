@@ -1,16 +1,20 @@
 # Events
 
-Since Web Components are just `HTMLElement` extensions, events handling is completly delegated to the DOM implementation, so you can use `addEventListener` and `removeEventListener` to properly setup a callback. DNA add some extra features like declarative event listener declarations and delegation.
+Since Web Components are just `HTMLElement` extensions, events handling is completly delegated to the DOM implementation, so you can use `addEventListener` and `removeEventListener` to properly setup a callback. DNA add some extra features like declarative event listener declarations and delegation, and a special decorator for Component methods.
+
+### Using the decorator
+
+[Todo]
 
 ### Declarative event listeners
 
-You can declare event listeners on a component using the `events` property:
+You can declare event listeners on a component using the `listeners` property:
 
 ```ts
 import { Component, define } from '@chialab/dna';
 
 class MyButton extends Component {
-    get events() {
+    get listeners() {
         return {
             click: this.onClick,
         };
@@ -30,7 +34,7 @@ Event declaration accepts a function (in the example above, a prototype method h
 import { Component, define } from '@chialab/dna';
 
 class MyTracker extends Component {
-    get events(){
+    get listeners(){
         return {
             touchmove: {
                 listener: (event) => {
@@ -82,13 +86,13 @@ Do not confuse the `event.target` property with the second argument of the liste
 
 </aside>
 
-Using the `events` getter, you can specify the delegated child selector after the event name in the declaration key:
+Using the `listeners` getter, you can specify the delegated child selector after the event name in the declaration key:
 
 ```ts
 import { Component, define } from '@chialab/dna';
 
 class MyDialog extends Component {
-    get events() {
+    get listeners() {
         return {
             // event name + selector
             'click nav button': {
@@ -161,7 +165,7 @@ With DNA, you can also dispatch events and await a `Promise` which resolves when
 import { Component, DOM, define } from '@chialab/dna';
 
 class Paginator extends Component {
-    get events() {
+    get listeners() {
         return {
             'click button.next': async () => {
                 this.data = await this.dispatchAsyncEvent('fetch');
