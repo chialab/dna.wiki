@@ -44,7 +44,6 @@ class Card extends Component {
     }
 
     @property({
-        attribute: true,
         type: Number,
         validate(value) {
             return !isNaN(value) && value >= 0;
@@ -212,8 +211,8 @@ class MyCard extends Component {
     }
 
     @property({ type: String, attribute: 'name' }) firstName;
-    @property({ type: Number, attribute: true })   age;
-    @property({ type: Boolean, attribute: true })  married = false;
+    @property({ type: Number })   age;
+    @property({ type: Boolean })  married = false;
 }
 
 const card = new MyCard();
