@@ -403,6 +403,46 @@ It also handle element life cycle for custom elements unless otherwise specified
 <strong>Type:</strong>
 
 <pre>{
+    window: Window & globalThis;
+    document: Document;
+    Document: {
+        constructor(): Document;
+        prototype: Document;
+    };
+    Node: {
+        constructor(): Node;
+        prototype: Node;
+        ATTRIBUTE_NODE: number;
+        CDATA_SECTION_NODE: number;
+        COMMENT_NODE: number;
+        DOCUMENT_FRAGMENT_NODE: number;
+        DOCUMENT_NODE: number;
+        DOCUMENT_POSITION_CONTAINED_BY: number;
+        DOCUMENT_POSITION_CONTAINS: number;
+        DOCUMENT_POSITION_DISCONNECTED: number;
+        DOCUMENT_POSITION_FOLLOWING: number;
+        DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC: number;
+        DOCUMENT_POSITION_PRECEDING: number;
+        DOCUMENT_TYPE_NODE: number;
+        ELEMENT_NODE: number;
+        ENTITY_NODE: number;
+        ENTITY_REFERENCE_NODE: number;
+        NOTATION_NODE: number;
+        PROCESSING_INSTRUCTION_NODE: number;
+        TEXT_NODE: number;
+    };
+    Text: {
+        constructor(data?: string|undefined): Text;
+        prototype: Text;
+    };
+    HTMLElement: {
+        constructor(): HTMLElement;
+        prototype: HTMLElement;
+    };
+    CustomEvent: {
+        constructor(typeArg: string, eventInitDict?: CustomEventInit&lt;T&gt;|undefined): CustomEvent&lt;T&gt;;
+        prototype: CustomEvent&lt;any&gt;;
+    };
     isDocument(node: any): node is Document;
     isNode(node: any): node is Node;
     isText(node: any): node is Text;
@@ -415,10 +455,10 @@ It also handle element life cycle for custom elements unless otherwise specified
     createElementNS(namespaceURI: string, tagName: string): Element;
     createTextNode(data: string): Text;
     createEvent(typeArg: string, eventInitDict?: CustomEventInit&lt;any&gt;): CustomEvent&lt;any&gt;;
-    appendChild&lt;T extends Node&gt;(parent: Element, newChild: T): T;
-    removeChild&lt;T_1 extends Node&gt;(parent: Element, oldChild: T_1): T_1;
-    insertBefore&lt;T_2 extends Node&gt;(parent: Element, newChild: T_2, refChild: Node|null): T_2;
-    replaceChild&lt;T_3 extends Node&gt;(parent: Element, newChild: Node, oldChild: T_3): T_3;
+    appendChild&lt;T_1 extends Node&gt;(parent: Element, newChild: T_1): T_1;
+    removeChild&lt;T_2 extends Node&gt;(parent: Element, oldChild: T_2): T_2;
+    insertBefore&lt;T_3 extends Node&gt;(parent: Element, newChild: T_3, refChild: Node|null): T_3;
+    replaceChild&lt;T_4 extends Node&gt;(parent: Element, newChild: Node, oldChild: T_4): T_4;
     getAttribute(element: Element, qualifiedName: string): string|null;
     hasAttribute(element: Element, qualifiedName: string): boolean;
     setAttribute(element: Element, qualifiedName: string, value: string): void;
@@ -428,14 +468,10 @@ It also handle element life cycle for custom elements unless otherwise specified
     isConnected(target: Node|null): boolean;
     connect(node: Node): void;
     disconnect(node: Node): void;
-    get(name: string): {
+    get(name: "HTMLElement"): {
         constructor(): HTMLElement;
         prototype: HTMLElement;
     };
-    define&lt;T_4 extends {
-        constructor(): HTMLElement;
-        prototype: HTMLElement;
-    }&gt;(name: string, constructor: T_4): T_4;
     delegateEventListener(element: Node, eventName: string, selector: string|null, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>, options?: AddEventListenerOptions|undefined): void;
     undelegateEventListener(element: Node, eventName: string, selector: string|null, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
     undelegateAllEventListeners(element: Node): void;
@@ -804,7 +840,7 @@ It's a Custom Element, but with some extra useful method.
     properties?: {
         [key: string]: <a href="#classfielddescriptor">ClassFieldDescriptor</a>;
     };
-    events?: {
+    listeners?: {
         [key: string]: <a href="#delegatedeventcallback">DelegatedEventCallback</a>;
     };
     template?: HTMLTemplateElement;
