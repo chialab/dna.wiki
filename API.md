@@ -13,7 +13,7 @@
 
 **Constants**
 
-<a href="#get">get</a>, <a href="#iscustomelement">isCustomElement</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#dom">DOM</a>, <a href="#render">render</a>, <a href="#compile">compile</a>, <a href="#fragment">Fragment</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#css">css</a>, <a href="#delegateeventlistener">delegateEventListener</a>, <a href="#undelegateeventlistener">undelegateEventListener</a>, <a href="#undelegatealleventlisteners">undelegateAllEventListeners</a>, <a href="#property">property</a>, <a href="#mixin">mixin</a>, <a href="#component">Component</a>
+<a href="#get">get</a>, <a href="#iscustomelement">isCustomElement</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#dom">DOM</a>, <a href="#render">render</a>, <a href="#compile">compile</a>, <a href="#fragment">Fragment</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#template">template</a>, <a href="#css">css</a>, <a href="#delegateeventlistener">delegateEventListener</a>, <a href="#undelegateeventlistener">undelegateEventListener</a>, <a href="#undelegatealleventlisteners">undelegateAllEventListeners</a>, <a href="#property">property</a>, <a href="#mixin">mixin</a>, <a href="#component">Component</a>
 
 
 
@@ -434,7 +434,6 @@ It also handle element life cycle for custom elements unless otherwise specified
     isText(node: any): node is Text;
     isElement(node: any): node is HTMLElement;
     isEvent(event: any): event is Event;
-    parse(source: string): NodeList;
     createElement(tagName: string, options?: (ElementCreationOptions & {
         plain?: boolean|undefined;
     })|undefined): Element;
@@ -481,7 +480,7 @@ useless changes in the tree and to mantain or update the state of compatible Nod
 
 <strong>Type:</strong>
 
-<pre>(node: HTMLElement, input: <a href="#template">Template</a>, context?: <a href="#rendercontext">RenderContext</a>|undefined): string|number|boolean|void|Element|Text|<a href="#interpolationfunction">InterpolationFunction</a>|<a href="#hyperfunction">HyperFunction</a>|<a href="#templateitems">TemplateItems</a>|<a href="#template">Template</a>[]|null|undefined</pre>
+<pre>(node: HTMLElement, input: <a href="#template">Template</a>, scope?: <a href="#scope">Scope</a>|undefined, context?: <a href="#rendercontext">RenderContext</a>|undefined): string|number|boolean|void|Element|Text|<a href="#interpolationfunction">InterpolationFunction</a>|<a href="#hyperfunction">HyperFunction</a>|<a href="#templateitems">TemplateItems</a>|<a href="#template">Template</a>[]|null|undefined</pre>
 
 
 
@@ -523,7 +522,30 @@ Flag a function as InterpolationFunction.
 
 <strong>Type:</strong>
 
-<pre>(fn: Function): <a href="#interpolationfunction">InterpolationFunction</a></pre>
+<pre>(fn: Function & {
+    [INTERPOLATION_SYMBOL]?: true|undefined;
+}): <a href="#interpolationfunction">InterpolationFunction</a></pre>
+
+
+
+
+<hr />
+
+<strong id="interpolation_symbol"><code>constant</code>  INTERPOLATION_SYMBOL</strong>
+
+
+
+<p>
+
+Symbol for interpolation functions.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>unique Symbol</pre>
 
 
 
@@ -706,7 +728,7 @@ HyperFunction factory to use as JSX pragma.
 
 <p>
 
-Compile a template element or a template string into virtual DOM template.
+Compile a template string into virtual DOM template.
 
 </p>
 
@@ -714,7 +736,28 @@ Compile a template element or a template string into virtual DOM template.
 
 <strong>Type:</strong>
 
-<pre>(template: string|HTMLTemplateElement): <a href="#template">Template</a></pre>
+<pre>(strings: TemplateStringsArray, values: any[]): <a href="#hyperfunction">HyperFunction</a>|<a href="#hyperfunction">HyperFunction</a>[]</pre>
+
+
+
+
+<hr />
+
+<strong id="template"><code>constant</code>  template</strong>
+
+
+
+<p>
+
+Compile a template element into virtual DOM template.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(template: HTMLTemplateElement): <a href="#template">Template</a></pre>
 
 
 
@@ -893,25 +936,17 @@ class HelloWorld extends Component {
 
 <hr />
 
-<strong id="rendercontext"><code>type</code>  RenderContext</strong>
+<strong id="templatefilter"><code>type</code>  TemplateFilter</strong>
 
 <p>
 
-This represent the state of a render context.
+A filter function signature for template items.
 
 </p>
 
 
 
-<pre>{
-    running?: true;
-    scope: <a href="#scope">Scope</a>;
-    iterating: {
-        node: Node;
-    };
-    result: <a href="#template">Template</a>[];
-    filter?: <a href="#templatefilter">TemplateFilter</a>;
-}</pre>
+<pre>(item: <a href="#templateitem">TemplateItem</a>): boolean</pre>
 
 
 
@@ -1085,20 +1120,27 @@ returns a Template result for a given previous node at the current position in a
 
 <p>
 
-The Scope object set up a chain of scopes for templates in a render context.
-It is possibile to assign properties only to a Component's scope,
-or create a child scope which inherits properties from the current scope.
+A scope interface.
 
 </p>
 
 
 
-<pre>HTMLElement & {
+<pre>HTMLElement & <a href="#scopevalues">ScopeValues</a></pre>
+
+
+
+
+<hr />
+
+<strong id="scopevalues"><code>type</code>  ScopeValues</strong>
+
+
+
+
+
+<pre>{
     [key: string]: any;
-    $assign(values: {
-        [key: string]: any;
-    }): void;
-    $child(): <a href="#scope">Scope</a>;
 }</pre>
 
 
@@ -1133,24 +1175,31 @@ A function that interpolates content in a string using a render Scope.
 
 
 
-<pre>(this: <a href="#scope">Scope</a>): string</pre>
+<pre>(this: Object): string</pre>
 
 
 
 
 <hr />
 
-<strong id="templatefilter"><code>type</code>  TemplateFilter</strong>
+<strong id="rendercontext"><code>type</code>  RenderContext</strong>
 
 <p>
 
-A filter function signature for template items.
+This represent the state of a render context.
 
 </p>
 
 
 
-<pre>(item: <a href="#templateitem">TemplateItem</a>): boolean</pre>
+<pre>{
+    running?: true;
+    iterating: {
+        node: Node;
+    };
+    result: <a href="#template">Template</a>[];
+    filter?: <a href="#templatefilter">TemplateFilter</a>;
+}</pre>
 
 
 
