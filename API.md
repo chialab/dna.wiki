@@ -13,7 +13,7 @@
 
 **Constants**
 
-<a href="#render">render</a>, <a href="#get">get</a>, <a href="#iscustomelement">isCustomElement</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#dom">DOM</a>, <a href="#compile">compile</a>, <a href="#fragment">Fragment</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#css">css</a>, <a href="#property">property</a>, <a href="#mixin">mixin</a>, <a href="#component">Component</a>
+<a href="#get">get</a>, <a href="#iscustomelement">isCustomElement</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#dom">DOM</a>, <a href="#render">render</a>, <a href="#compile">compile</a>, <a href="#fragment">Fragment</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#css">css</a>, <a href="#delegateeventlistener">delegateEventListener</a>, <a href="#undelegateeventlistener">undelegateEventListener</a>, <a href="#undelegatealleventlisteners">undelegateAllEventListeners</a>, <a href="#property">property</a>, <a href="#mixin">mixin</a>, <a href="#component">Component</a>
 
 
 
@@ -251,28 +251,6 @@ It upgrades all custom elements in a subtree even before they are connected to t
 
 <hr />
 
-<strong id="render"><code>constant</code>  render</strong>
-
-
-
-<p>
-
-Render a set of Nodes into another, with some checks for Nodes in order to avoid
-useless changes in the tree and to mantain or update the state of compatible Nodes.
-
-</p>
-
-
-
-<strong>Type:</strong>
-
-<pre>(node: HTMLElement, input: <a href="#template">Template</a>, context?: <a href="#rendercontext">RenderContext</a>|undefined): string|number|boolean|void|Element|Text|<a href="#interpolationfunction">InterpolationFunction</a>|<a href="#hyperfunction">HyperFunction</a>|<a href="#templateitems">TemplateItems</a>|<a href="#template">Template</a>[]|null|undefined</pre>
-
-
-
-
-<hr />
-
 <strong id="get"><code>constant</code>  get</strong>
 
 
@@ -439,6 +417,14 @@ It also handle element life cycle for custom elements unless otherwise specified
         constructor(): HTMLElement;
         prototype: HTMLElement;
     };
+    Event: {
+        constructor(type: string, eventInitDict?: EventInit|undefined): Event;
+        prototype: Event;
+        AT_TARGET: number;
+        BUBBLING_PHASE: number;
+        CAPTURING_PHASE: number;
+        NONE: number;
+    };
     CustomEvent: {
         constructor(typeArg: string, eventInitDict?: CustomEventInit&lt;T&gt;|undefined): CustomEvent&lt;T&gt;;
         prototype: CustomEvent&lt;any&gt;;
@@ -472,11 +458,30 @@ It also handle element life cycle for custom elements unless otherwise specified
         constructor(): HTMLElement;
         prototype: HTMLElement;
     };
-    delegateEventListener(element: Node, eventName: string, selector: string|null, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>, options?: AddEventListenerOptions|undefined): void;
-    undelegateEventListener(element: Node, eventName: string, selector: string|null, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
-    undelegateAllEventListeners(element: Node): void;
     dispatchEvent(element: Node, event: string|Event, detail?: CustomEventInit&lt;any&gt;|undefined, bubbles?: boolean, cancelable?: boolean, composed?: boolean|undefined): boolean;
 }</pre>
+
+
+
+
+<hr />
+
+<strong id="render"><code>constant</code>  render</strong>
+
+
+
+<p>
+
+Render a set of Nodes into another, with some checks for Nodes in order to avoid
+useless changes in the tree and to mantain or update the state of compatible Nodes.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(node: HTMLElement, input: <a href="#template">Template</a>, context?: <a href="#rendercontext">RenderContext</a>|undefined): string|number|boolean|void|Element|Text|<a href="#interpolationfunction">InterpolationFunction</a>|<a href="#hyperfunction">HyperFunction</a>|<a href="#templateitems">TemplateItems</a>|<a href="#template">Template</a>[]|null|undefined</pre>
 
 
 
@@ -738,6 +743,71 @@ It also converts `:host` selectors for cross browser compatibility.
 
 <hr />
 
+<strong id="delegateeventlistener"><code>constant</code>  delegateEventListener</strong>
+
+
+
+<p>
+
+Delegate an Event listener.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(element: Node, eventName: string, selector: string|null, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>, options?: AddEventListenerOptions|undefined): void</pre>
+
+<strong>See also</strong>
+
+* [MDN][https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
+
+
+<hr />
+
+<strong id="undelegateeventlistener"><code>constant</code>  undelegateEventListener</strong>
+
+
+
+<p>
+
+Remove an Event delegation.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(element: Node, eventName: string, selector: string|null, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void</pre>
+
+
+
+
+<hr />
+
+<strong id="undelegatealleventlisteners"><code>constant</code>  undelegateAllEventListeners</strong>
+
+
+
+<p>
+
+Remove all event delegations.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(element: Node): void</pre>
+
+
+
+
+<hr />
+
 <strong id="property"><code>constant</code>  property</strong>
 
 
@@ -823,6 +893,31 @@ class HelloWorld extends Component {
 
 <hr />
 
+<strong id="rendercontext"><code>type</code>  RenderContext</strong>
+
+<p>
+
+This represent the state of a render context.
+
+</p>
+
+
+
+<pre>{
+    running?: true;
+    scope: <a href="#scope">Scope</a>;
+    iterating: {
+        node: Node;
+    };
+    result: <a href="#template">Template</a>[];
+    filter?: <a href="#templatefilter">TemplateFilter</a>;
+}</pre>
+
+
+
+
+<hr />
+
 <strong id="customelement"><code>type</code>  CustomElement</strong>
 
 <p>
@@ -860,8 +955,8 @@ It's a Custom Element, but with some extra useful method.
     unobserve(propertyName: string, callback?: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
     dispatchEvent(event: Event): boolean;
     dispatchEvent(event: string, detail?: CustomEventInit, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean;
-    delegate(event: string, selector: string, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
-    undelegate(event?: string, selector?: string, callback?: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
+    delegateEventListener(event: string, selector: string, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
+    undelegateEventListener(event?: string, selector?: string, callback?: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
 }</pre>
 
 <strong>See also</strong>
@@ -1039,31 +1134,6 @@ A function that interpolates content in a string using a render Scope.
 
 
 <pre>(this: <a href="#scope">Scope</a>): string</pre>
-
-
-
-
-<hr />
-
-<strong id="rendercontext"><code>type</code>  RenderContext</strong>
-
-<p>
-
-This represent the state of a render context.
-
-</p>
-
-
-
-<pre>{
-    running?: true;
-    scope: <a href="#scope">Scope</a>;
-    iterating: {
-        node: Node;
-    };
-    result: <a href="#template">Template</a>[];
-    filter?: <a href="#templatefilter">TemplateFilter</a>;
-}</pre>
 
 
 
