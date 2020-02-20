@@ -450,7 +450,7 @@ html`
 
 In this example, once the last `<option>` element has been created, it never changes its DOM reference, since previous `<option>` generations always re-create the element instead of re-using the keyed one.
 
-Keyed elements are also added to the component's render scope (the `$scope` getter):
+Keyed elements are also added to the component's render scope (the `$` getter):
 
 ```ts
 import { Component, html, define } from '@chialab/dna';
@@ -461,7 +461,7 @@ class MyForm extends Component {
     }
 
     logValue() {
-        console.log(this.$scope.firstName.value);
+        console.log(this.$.firstName.value);
     }
 }
 

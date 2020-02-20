@@ -12,7 +12,7 @@ You don't need to use DNA's scoped style if you are already using a styling stra
 
 ## Scoped styles
 
-In order to create scoped styles, you should add the `scoped` attribute to the tag style.
+Every `<style>` tag rendered to a component is scoped.
 
 ```ts
 import { Component, html, property, define } from '@chialab/dna';
@@ -27,7 +27,7 @@ class MyCard extends Component {
 
     render() {
         return html`
-            <style scoped>
+            <style>
                 h1 { color: cadetblue; }
             <style>
             <h1>${this.title}</h1>
@@ -37,10 +37,13 @@ class MyCard extends Component {
 
 define('my-card', MyCard, { extends: 'div' });
 ```
-It will result...
+
+The previous component will br rendered as follow:
+
 ```html
+<h1>Unaffected heading</h1>
 <div is="my-card" title="Alan Turing">
-    <style scoped>
+    <style>
         [is='my-card'] h1 { color: cadetblue; }
     </style>
     <h1>Alan Turing</h1>
@@ -101,7 +104,7 @@ import { Component } from '@chialab/dna';
 import style from './my-card.css';
 
 class MyCard extends Component {
-    readonly adoptedStyleSheets = [style];
+    adoptedStyleSheets = [style];
 }
 ```
 
@@ -127,7 +130,7 @@ Every component node has the `is` attribute populated with the defined name of t
 }
 ```
 
-### CSS text
+### Plain CSS
 
 Some bundlers import CSS files in JavaScript as text. In this case, you can use the `cssText` property to inject the style:
 
@@ -137,13 +140,8 @@ Some bundlers import CSS files in JavaScript as text. In this case, you can use 
 }
 ```
 
-```ts
-import { Component, html } from '@chialab/dna';
-import style from './my-card.css';
-
-class MyCard extends Component {
-    cssText = style;
-}
+```html
+<link href="my-card.css" rel="stylesheet" />
 ```
 
 ### CSS Modules
