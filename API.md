@@ -13,7 +13,7 @@
 
 **Constants**
 
-<a href="#get">get</a>, <a href="#iscustomelement">isCustomElement</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#dom">DOM</a>, <a href="#render">render</a>, <a href="#compile">compile</a>, <a href="#fragment">Fragment</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#template">template</a>, <a href="#css">css</a>, <a href="#delegateeventlistener">delegateEventListener</a>, <a href="#undelegateeventlistener">undelegateEventListener</a>, <a href="#undelegatealleventlisteners">undelegateAllEventListeners</a>, <a href="#property">property</a>, <a href="#mixin">mixin</a>, <a href="#component">Component</a>
+<a href="#get">get</a>, <a href="#iscustomelement">isCustomElement</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#dom">DOM</a>, <a href="#render">render</a>, <a href="#compile">compile</a>, <a href="#fragment">Fragment</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#template">template</a>, <a href="#css">css</a>, <a href="#listener">listener</a>, <a href="#delegateeventlistener">delegateEventListener</a>, <a href="#undelegateeventlistener">undelegateEventListener</a>, <a href="#property">property</a>, <a href="#mixin">mixin</a>, <a href="#component">Component</a>
 
 
 
@@ -762,6 +762,27 @@ It also converts `:host` selectors for cross browser compatibility.
 
 <hr />
 
+<strong id="listener"><code>constant</code>  listener</strong>
+
+
+
+<p>
+
+Bind a method to an event listener.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(descriptor: <a href="#delegatedeventdescriptor">DelegatedEventDescriptor</a>): (targetOrClassElement: <a href="#classelement">ClassElement</a>|<a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;, methodKey: string, originalDescriptor: PropertyDescriptor): <a href="#classelement">ClassElement</a>|undefined</pre>
+
+
+
+
+<hr />
+
 <strong id="delegateeventlistener"><code>constant</code>  delegateEventListener</strong>
 
 
@@ -806,27 +827,6 @@ Remove an Event delegation.
 
 <hr />
 
-<strong id="undelegatealleventlisteners"><code>constant</code>  undelegateAllEventListeners</strong>
-
-
-
-<p>
-
-Remove all event delegations.
-
-</p>
-
-
-
-<strong>Type:</strong>
-
-<pre>(element: Node): void</pre>
-
-
-
-
-<hr />
-
 <strong id="property"><code>constant</code>  property</strong>
 
 
@@ -841,7 +841,7 @@ A decorator for class fields definition.
 
 <strong>Type:</strong>
 
-<pre>(descriptor?: <a href="#classfielddescriptor">ClassFieldDescriptor</a>): (targetOrClassElement: Object|<a href="#classelement">ClassElement</a>, propertyKey: string, originalDescriptor: PropertyDescriptor): <a href="#classelement">ClassElement</a>|undefined</pre>
+<pre>(descriptor?: <a href="#classfielddescriptor">ClassFieldDescriptor</a>): (targetOrClassElement: <a href="#classelement">ClassElement</a>|<a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;, propertyKey: string, originalDescriptor: PropertyDescriptor): <a href="#classelement">ClassElement</a>|undefined</pre>
 
 
 
@@ -902,24 +902,17 @@ All DNA components **must** extends this class.
 
 <hr />
 
-<strong id="rendercontext"><code>type</code>  RenderContext</strong>
+<strong id="templatefilter"><code>type</code>  TemplateFilter</strong>
 
 <p>
 
-This represent the state of a render context.
+A filter function signature for template items.
 
 </p>
 
 
 
-<pre>{
-    running?: true;
-    iterating: {
-        node: Node;
-    };
-    result: <a href="#template">Template</a>[];
-    filter?: <a href="#templatefilter">TemplateFilter</a>;
-}</pre>
+<pre>(item: <a href="#templateitem">TemplateItem</a>): boolean</pre>
 
 
 
@@ -964,8 +957,8 @@ It's a Custom Element, but with some extra useful method.
     unobserve(propertyName: string, callback: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
     dispatchEvent(event: Event): boolean;
     dispatchEvent(event: string, detail?: CustomEventInit, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean;
-    delegateEventListener(event: string, selector: string, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
-    undelegateEventListener(event?: string, selector?: string, callback?: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
+    delegateEventListener(event: string, selector: string|null, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
+    undelegateEventListener(event?: string, selector?: string|null, callback?: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
 }</pre>
 
 <strong>See also</strong>
@@ -1156,17 +1149,24 @@ A function that interpolates content in a string using a render Scope.
 
 <hr />
 
-<strong id="templatefilter"><code>type</code>  TemplateFilter</strong>
+<strong id="rendercontext"><code>type</code>  RenderContext</strong>
 
 <p>
 
-A filter function signature for template items.
+This represent the state of a render context.
 
 </p>
 
 
 
-<pre>(item: <a href="#templateitem">TemplateItem</a>): boolean</pre>
+<pre>{
+    running?: true;
+    iterating: {
+        node: Node;
+    };
+    result: <a href="#template">Template</a>[];
+    filter?: <a href="#templatefilter">TemplateFilter</a>;
+}</pre>
 
 
 
@@ -1185,6 +1185,27 @@ A filter function signature for template items.
     key?: any;
     namespaceURI?: string;
     [key: string]: any;
+}</pre>
+
+
+
+
+<hr />
+
+<strong id="delegatedeventdescriptor"><code>type</code>  DelegatedEventDescriptor</strong>
+
+<p>
+
+A descriptor for an event delegation.
+
+</p>
+
+
+
+<pre>{
+    event: string;
+    selector: string|null;
+    callback?: <a href="#delegatedeventcallback">DelegatedEventCallback</a>;
 }</pre>
 
 
