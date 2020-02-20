@@ -713,7 +713,7 @@ Compile a template string into virtual DOM template.
 
 <strong>Type:</strong>
 
-<pre>(strings: TemplateStringsArray, values: any[]): <a href="#hyperfunction">HyperFunction</a>|<a href="#hyperfunction">HyperFunction</a>[]</pre>
+<pre>(string: string|TemplateStringsArray, values: any[]): <a href="#template">Template</a></pre>
 
 
 
