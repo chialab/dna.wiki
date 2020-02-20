@@ -13,7 +13,7 @@
 
 **Constants**
 
-<a href="#get">get</a>, <a href="#iscustomelement">isCustomElement</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#dom">DOM</a>, <a href="#render">render</a>, <a href="#compile">compile</a>, <a href="#fragment">Fragment</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#template">template</a>, <a href="#css">css</a>, <a href="#listener">listener</a>, <a href="#delegateeventlistener">delegateEventListener</a>, <a href="#undelegateeventlistener">undelegateEventListener</a>, <a href="#property">property</a>, <a href="#mixin">mixin</a>, <a href="#component">Component</a>
+<a href="#get">get</a>, <a href="#iscustomelement">isCustomElement</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#dom">DOM</a>, <a href="#render">render</a>, <a href="#compile">compile</a>, <a href="#fragment">Fragment</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#template">template</a>, <a href="#css">css</a>, <a href="#listener">listener</a>, <a href="#delegateeventlistener">delegateEventListener</a>, <a href="#undelegateeventlistener">undelegateEventListener</a>, <a href="#dispatchevent">dispatchEvent</a>, <a href="#property">property</a>, <a href="#mixin">mixin</a>, <a href="#component">Component</a>
 
 
 
@@ -456,7 +456,7 @@ It also handle element life cycle for custom elements unless otherwise specified
         constructor(): HTMLElement;
         prototype: HTMLElement;
     };
-    dispatchEvent(element: Node, event: string|Event, detail?: CustomEventInit&lt;any&gt;|undefined, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean;
+    dispatchEvent(element: Node, event: Event): boolean;
 }</pre>
 
 
@@ -821,6 +821,27 @@ Remove an Event delegation.
 <strong>Type:</strong>
 
 <pre>(element: Node, eventName: string, selector: string|null, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void</pre>
+
+
+
+
+<hr />
+
+<strong id="dispatchevent"><code>constant</code>  dispatchEvent</strong>
+
+
+
+<p>
+
+Dispatch a custom Event.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(element: Node, event: string|Event, detail?: CustomEventInit&lt;any&gt;|undefined, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean</pre>
 
 
 
