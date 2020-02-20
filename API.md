@@ -456,7 +456,7 @@ It also handle element life cycle for custom elements unless otherwise specified
         constructor(): HTMLElement;
         prototype: HTMLElement;
     };
-    dispatchEvent(element: Node, event: string|Event, detail?: CustomEventInit&lt;any&gt;|undefined, bubbles?: boolean, cancelable?: boolean, composed?: boolean|undefined): boolean;
+    dispatchEvent(element: Node, event: string|Event, detail?: CustomEventInit&lt;any&gt;|undefined, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean;
 }</pre>
 
 
