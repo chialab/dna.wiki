@@ -522,30 +522,7 @@ Flag a function as InterpolationFunction.
 
 <strong>Type:</strong>
 
-<pre>(fn: Function & {
-    [INTERPOLATION_SYMBOL]?: true|undefined;
-}): <a href="#interpolationfunction">InterpolationFunction</a></pre>
-
-
-
-
-<hr />
-
-<strong id="interpolation_symbol"><code>constant</code>  INTERPOLATION_SYMBOL</strong>
-
-
-
-<p>
-
-Symbol for interpolation functions.
-
-</p>
-
-
-
-<strong>Type:</strong>
-
-<pre>unique Symbol</pre>
+<pre>(fn: Function): <a href="#interpolationfunction">InterpolationFunction</a></pre>
 
 
 
@@ -912,17 +889,7 @@ All DNA components **must** extends this class.
 
 </p>
 
-<strong>Examples</strong>
 
-```ts
-import { Component, property, listener, define, render } from '@chialab/dna';
-
-class HelloWorld extends Component {
-  // define an observable property
-  @property()
-  name: string;
-
-  // define a list of delegated events
 
 <strong>Type:</strong>
 
@@ -936,17 +903,24 @@ class HelloWorld extends Component {
 
 <hr />
 
-<strong id="templatefilter"><code>type</code>  TemplateFilter</strong>
+<strong id="rendercontext"><code>type</code>  RenderContext</strong>
 
 <p>
 
-A filter function signature for template items.
+This represent the state of a render context.
 
 </p>
 
 
 
-<pre>(item: <a href="#templateitem">TemplateItem</a>): boolean</pre>
+<pre>{
+    running?: true;
+    iterating: {
+        node: Node;
+    };
+    result: <a href="#template">Template</a>[];
+    filter?: <a href="#templatefilter">TemplateFilter</a>;
+}</pre>
 
 
 
@@ -974,6 +948,7 @@ It's a Custom Element, but with some extra useful method.
         [key: string]: <a href="#delegatedeventcallback">DelegatedEventCallback</a>;
     };
     template?: HTMLTemplateElement;
+    adoptedStyleSheets?: CSSStyleSheet[];
     constructor(node?: T, properties?: {
         [key: string]: any;
     }): <a href="#customelement">CustomElement</a>&lt;T&gt;;
@@ -1182,24 +1157,17 @@ A function that interpolates content in a string using a render Scope.
 
 <hr />
 
-<strong id="rendercontext"><code>type</code>  RenderContext</strong>
+<strong id="templatefilter"><code>type</code>  TemplateFilter</strong>
 
 <p>
 
-This represent the state of a render context.
+A filter function signature for template items.
 
 </p>
 
 
 
-<pre>{
-    running?: true;
-    iterating: {
-        node: Node;
-    };
-    result: <a href="#template">Template</a>[];
-    filter?: <a href="#templatefilter">TemplateFilter</a>;
-}</pre>
+<pre>(item: <a href="#templateitem">TemplateItem</a>): boolean</pre>
 
 
 
