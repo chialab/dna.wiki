@@ -448,7 +448,6 @@ It also handle element life cycle for custom elements unless otherwise specified
     hasAttribute(element: Element, qualifiedName: string): boolean;
     setAttribute(element: Element, qualifiedName: string, value: string): void;
     removeAttribute(element: Element, qualifiedName: string): void;
-    getChildNodes(node: Node): readonly Node[];
     matches(element: Element, selectorString: string): boolean;
     isConnected(target: Node|null): boolean;
     connect(node: Node): void;
@@ -962,7 +961,7 @@ It's a Custom Element, but with some extra useful method.
     render(): <a href="#template">Template</a>;
     forceUpdate(): void;
     observe(propertyName: string, callback: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
-    unobserve(propertyName: string, callback?: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
+    unobserve(propertyName: string, callback: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
     dispatchEvent(event: Event): boolean;
     dispatchEvent(event: string, detail?: CustomEventInit, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean;
     delegateEventListener(event: string, selector: string, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
