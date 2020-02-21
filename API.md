@@ -18,6 +18,9 @@
 
 
 
+**Types**
+
+<a href="#asyncevent">AsyncEvent</a>
 
 
 <hr />
@@ -1225,6 +1228,21 @@ A filter function signature for template items.
     key?: any;
     namespaceURI?: string;
     [key: string]: any;
+}</pre>
+
+
+
+
+<hr />
+
+<strong id="asyncevent"><code>type</code>  AsyncEvent</strong>
+
+
+
+
+
+<pre>Event & {
+    respondWith(callback: (): Promise&lt;any&gt;): void;
 }</pre>
 
 
