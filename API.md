@@ -434,9 +434,7 @@ It also handle element life cycle for custom elements unless otherwise specified
     isText(node: any): node is Text;
     isElement(node: any): node is HTMLElement;
     isEvent(event: any): event is Event;
-    createElement(tagName: string, options?: (ElementCreationOptions & {
-        plain?: boolean|undefined;
-    })|undefined): Element;
+    createElement(tagName: string, options?: ElementCreationOptions|undefined): Element;
     createElementNS(namespaceURI: string, tagName: string): Element;
     createTextNode(data: string): Text;
     createEvent(typeArg: string, eventInitDict?: CustomEventInit&lt;any&gt;): CustomEvent&lt;any&gt;;
@@ -456,7 +454,6 @@ It also handle element life cycle for custom elements unless otherwise specified
         constructor(): HTMLElement;
         prototype: HTMLElement;
     };
-    dispatchEvent(element: Node, event: Event): boolean;
 }</pre>
 
 
@@ -797,7 +794,7 @@ Delegate an Event listener.
 
 <strong>Type:</strong>
 
-<pre>(element: Node, eventName: string, selector: string|null, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>, options?: AddEventListenerOptions|undefined): void</pre>
+<pre>(element: Element, eventName: string, selector: string|null, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>, options?: AddEventListenerOptions|undefined): void</pre>
 
 <strong>See also</strong>
 
@@ -820,7 +817,7 @@ Remove an Event delegation.
 
 <strong>Type:</strong>
 
-<pre>(element: Node, eventName: string, selector: string|null, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void</pre>
+<pre>(element: Element, eventName: string, selector: string|null, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void</pre>
 
 
 
@@ -841,7 +838,7 @@ Dispatch a custom Event.
 
 <strong>Type:</strong>
 
-<pre>(element: Node, event: string|Event, detail?: CustomEventInit&lt;any&gt;|undefined, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean</pre>
+<pre>(element: Element, event: string|Event, detail?: CustomEventInit&lt;any&gt;|undefined, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean</pre>
 
 
 
@@ -954,6 +951,7 @@ It's a Custom Element, but with some extra useful method.
 <pre>T & {
     [CE_SYMBOL]: true;
     is: string|undefined;
+    extends: string|undefined;
     properties?: {
         [key: string]: <a href="#classfielddescriptor">ClassFieldDescriptor</a>;
     };
