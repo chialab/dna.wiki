@@ -177,9 +177,11 @@ class Paginator extends Component {
 define('my-paginator', Paginator);
 
 const paginator = new Paginator();
-paginator.addEventListener('fetch', async () => {
-    const response = await fetch('/posts');
-    return await response.json();
+paginator.addEventListener('fetch', (event) => {
+    event.respondWith(async () => {
+        const response = await fetch('/posts');
+        return await response.json();
+    });
 });
 ```
 
