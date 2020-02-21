@@ -13,7 +13,7 @@
 
 **Constants**
 
-<a href="#get">get</a>, <a href="#iscustomelement">isCustomElement</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#dom">DOM</a>, <a href="#render">render</a>, <a href="#compile">compile</a>, <a href="#fragment">Fragment</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#template">template</a>, <a href="#css">css</a>, <a href="#listener">listener</a>, <a href="#delegateeventlistener">delegateEventListener</a>, <a href="#undelegateeventlistener">undelegateEventListener</a>, <a href="#dispatchevent">dispatchEvent</a>, <a href="#property">property</a>, <a href="#mixin">mixin</a>, <a href="#component">Component</a>
+<a href="#get">get</a>, <a href="#iscustomelement">isCustomElement</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#dom">DOM</a>, <a href="#render">render</a>, <a href="#compile">compile</a>, <a href="#fragment">Fragment</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#template">template</a>, <a href="#css">css</a>, <a href="#listener">listener</a>, <a href="#delegateeventlistener">delegateEventListener</a>, <a href="#undelegateeventlistener">undelegateEventListener</a>, <a href="#dispatchevent">dispatchEvent</a>, <a href="#dispatchasyncevent">dispatchAsyncEvent</a>, <a href="#property">property</a>, <a href="#mixin">mixin</a>, <a href="#component">Component</a>
 
 
 
@@ -245,6 +245,27 @@ It upgrades all custom elements in a subtree even before they are connected to t
 
 
 
+
+
+
+
+<hr />
+
+<strong id="createinterpolationfunction"><code>constant</code>  createInterpolationFunction</strong>
+
+
+
+<p>
+
+Flag a function as InterpolationFunction.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(fn: Function): <a href="#interpolationfunction">InterpolationFunction</a></pre>
 
 
 
@@ -498,27 +519,6 @@ A symbol which identify a DNA custom element.
 <strong>Type:</strong>
 
 <pre>unique Symbol</pre>
-
-
-
-
-<hr />
-
-<strong id="createinterpolationfunction"><code>constant</code>  createInterpolationFunction</strong>
-
-
-
-<p>
-
-Flag a function as InterpolationFunction.
-
-</p>
-
-
-
-<strong>Type:</strong>
-
-<pre>(fn: Function): <a href="#interpolationfunction">InterpolationFunction</a></pre>
 
 
 
@@ -845,6 +845,27 @@ Dispatch a custom Event.
 
 <hr />
 
+<strong id="dispatchasyncevent"><code>constant</code>  dispatchAsyncEvent</strong>
+
+
+
+<p>
+
+Dispatch an async custom Event.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(element: Element, event: string|Event, detail?: CustomEventInit&lt;any&gt;|undefined, bubbles?: boolean, cancelable?: boolean, composed?: boolean): Promise&lt;any[]&gt;</pre>
+
+
+
+
+<hr />
+
 <strong id="property"><code>constant</code>  property</strong>
 
 
@@ -914,23 +935,6 @@ All DNA components **must** extends this class.
     constructor(): <a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;;
     prototype: <a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;;
 }</pre>
-
-
-
-
-<hr />
-
-<strong id="templatefilter"><code>type</code>  TemplateFilter</strong>
-
-<p>
-
-A filter function signature for template items.
-
-</p>
-
-
-
-<pre>(item: <a href="#templateitem">TemplateItem</a>): boolean</pre>
 
 
 
@@ -1186,6 +1190,23 @@ This represent the state of a render context.
     result: <a href="#template">Template</a>[];
     filter?: <a href="#templatefilter">TemplateFilter</a>;
 }</pre>
+
+
+
+
+<hr />
+
+<strong id="templatefilter"><code>type</code>  TemplateFilter</strong>
+
+<p>
+
+A filter function signature for template items.
+
+</p>
+
+
+
+<pre>(item: <a href="#templateitem">TemplateItem</a>): boolean</pre>
 
 
 
