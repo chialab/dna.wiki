@@ -44,11 +44,8 @@ An adapter is a compatibility layer between DNA and the environment where it run
 import { DOM } from '@chialab/dna';
 
 Object.assign(DOM, {
-    isDocument(node: any): node is Document { ... },
-    isNode(node: any): node is Node { ... },
-    isText(node: any): node is Text { ... },
-    isElement(node: any): node is Element { ... },
-    isEvent(event: any): event is Event { ... },
+    window: myCustomWindow,
+    document: myCustomDocument,
     createElement(tagName: string, options?: ElementCreationOptions): Element { ... },
     createElementNS(namespaceURI: string, tagName: string): Element { ... },
     createTextNode(data: string): Text { ... },
@@ -62,7 +59,6 @@ Object.assign(DOM, {
     setAttribute(element: Element, qualifiedName: string, value: string): void { ... },
     removeAttribute(element: Element, qualifiedName: string) { ... },
     matches(element: Element, selectorString: string): boolean { ... },
-    dispatchEvent(element: Node, event: Event | string, detail?: CustomEventInit, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean { ... },
+    dispatchEvent(element: Node, event: Event): boolean { ... },
 });
-})
 ```
