@@ -60,18 +60,15 @@ document.addEventListener('DOMContentLoaded', (event) => {
 });
 ```
 
-## mixin
+## extend
 
-This function extends a natuve `HTMLElement` constructor with all DNA Component capabilities. This is useful, in combination with [`DOM.get`](./manipulating-the-dom#native-elements), to extend native constructors instead of using the default `Component` class:
+This function extends a native `HTMLElement` constructor with all DNA Component capabilities. This is useful to extend native constructors instead of using the default `Component` class:
 
 ```ts
-import { mixin, DOM } from '@chialab/dna';
-
-// get the native HTMLAnchorElement constructor for <a> elements.
-const AnchorElement = DOM.get('HTMLAnchorElement');
+import { extend, DOM } from '@chialab/dna';
 
 // mix DNA features with the base class
-export class AnchorComponent extends mixin(AnchorElement) {
+export class AnchorComponent extends extend('HTMLAnchorElement) {
     ...
 }
 
