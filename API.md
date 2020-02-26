@@ -13,7 +13,7 @@
 
 **Constants**
 
-<a href="#fragment">Fragment</a>, <a href="#get">get</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#dom">DOM</a>, <a href="#render">render</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#template">template</a>, <a href="#interpolate">interpolate</a>, <a href="#css">css</a>, <a href="#listener">listener</a>, <a href="#delegateeventlistener">delegateEventListener</a>, <a href="#undelegateeventlistener">undelegateEventListener</a>, <a href="#dispatchevent">dispatchEvent</a>, <a href="#dispatchasyncevent">dispatchAsyncEvent</a>, <a href="#property">property</a>, <a href="#extend">extend</a>, <a href="#component">Component</a>
+<a href="#get">get</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#dom">DOM</a>, <a href="#render">render</a>, <a href="#fragment">Fragment</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#template">template</a>, <a href="#interpolate">interpolate</a>, <a href="#css">css</a>, <a href="#listener">listener</a>, <a href="#delegateeventlistener">delegateEventListener</a>, <a href="#undelegateeventlistener">undelegateEventListener</a>, <a href="#dispatchevent">dispatchEvent</a>, <a href="#dispatchasyncevent">dispatchAsyncEvent</a>, <a href="#property">property</a>, <a href="#extend">extend</a>, <a href="#component">Component</a>
 
 
 
@@ -254,30 +254,6 @@ It upgrades all custom elements in a subtree even before they are connected to t
 
 <hr />
 
-<strong id="fragment"><code>constant</code>  Fragment</strong>
-
-
-
-<p>
-
-A constructor alias used for JSX fragments </>.
-
-</p>
-
-
-
-<strong>Type:</strong>
-
-<pre>{
-    constructor(): Element;
-    prototype: Element;
-}</pre>
-
-
-
-
-<hr />
-
 <strong id="get"><code>constant</code>  get</strong>
 
 
@@ -460,6 +436,30 @@ useless changes in the tree and to mantain or update the state of compatible Nod
 
 <hr />
 
+<strong id="fragment"><code>constant</code>  Fragment</strong>
+
+
+
+<p>
+
+A constructor alias used for JSX fragments </>.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>{
+    constructor(): Element;
+    prototype: Element;
+}</pre>
+
+
+
+
+<hr />
+
 <strong id="h"><code>constant</code>  h</strong>
 
 
@@ -583,7 +583,7 @@ Bind a method to an event listener.
 
 <strong>Type:</strong>
 
-<pre>(descriptor: <a href="#delegatedeventdescriptor">DelegatedEventDescriptor</a>): (targetOrClassElement: <a href="#classelement">ClassElement</a>|<a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;, methodKey: string, originalDescriptor: PropertyDescriptor): <a href="#classelement">ClassElement</a>|undefined</pre>
+<pre>(descriptor: <a href="#delegatedeventdescriptor">DelegatedEventDescriptor</a>): any</pre>
 
 
 
@@ -690,7 +690,7 @@ A decorator for class fields definition.
 
 <strong>Type:</strong>
 
-<pre>(descriptor?: <a href="#classfielddescriptor">ClassFieldDescriptor</a>): (targetOrClassElement: <a href="#classelement">ClassElement</a>|<a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;, propertyKey: string, originalDescriptor: PropertyDescriptor): <a href="#classelement">ClassElement</a>|undefined</pre>
+<pre>(descriptor?: <a href="#classfielddescriptor">ClassFieldDescriptor</a>): any</pre>
 
 
 
@@ -738,10 +738,24 @@ All DNA components **must** extends this class.
 
 <strong>Type:</strong>
 
-<pre>{
-    constructor(): HTMLElement;
-    prototype: HTMLElement;
-}</pre>
+<pre><a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;</pre>
+
+
+
+
+<hr />
+
+<strong id="templatefilter"><code>type</code>  TemplateFilter</strong>
+
+<p>
+
+A filter function signature for template items.
+
+</p>
+
+
+
+<pre>(item: <a href="#templateitem">TemplateItem</a>): boolean</pre>
 
 
 
@@ -921,23 +935,6 @@ A scope interface.
 
 <hr />
 
-<strong id="templatefilter"><code>type</code>  TemplateFilter</strong>
-
-<p>
-
-A filter function signature for template items.
-
-</p>
-
-
-
-<pre>(item: <a href="#templateitem">TemplateItem</a>): boolean</pre>
-
-
-
-
-<hr />
-
 <strong id="customelement"><code>type</code>  CustomElement</strong>
 
 <p>
@@ -1040,22 +1037,5 @@ A descriptor for an event delegation.
     selector: string|null;
     callback?: <a href="#delegatedeventcallback">DelegatedEventCallback</a>;
 }</pre>
-
-
-
-
-<hr />
-
-<strong id="classelement"><code>type</code>  ClassElement</strong>
-
-<p>
-
-Decorator class element descriptor.
-
-</p>
-
-
-
-<pre></pre>
 
 
