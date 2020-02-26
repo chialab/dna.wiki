@@ -13,7 +13,7 @@
 
 **Constants**
 
-<a href="#get">get</a>, <a href="#iscustomelement">isCustomElement</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#dom">DOM</a>, <a href="#render">render</a>, <a href="#compile">compile</a>, <a href="#fragment">Fragment</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#template">template</a>, <a href="#css">css</a>, <a href="#listener">listener</a>, <a href="#delegateeventlistener">delegateEventListener</a>, <a href="#undelegateeventlistener">undelegateEventListener</a>, <a href="#dispatchevent">dispatchEvent</a>, <a href="#dispatchasyncevent">dispatchAsyncEvent</a>, <a href="#property">property</a>, <a href="#mixin">mixin</a>, <a href="#component">Component</a>
+<a href="#fragment">Fragment</a>, <a href="#get">get</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#dom">DOM</a>, <a href="#render">render</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#template">template</a>, <a href="#interpolate">interpolate</a>, <a href="#css">css</a>, <a href="#listener">listener</a>, <a href="#delegateeventlistener">delegateEventListener</a>, <a href="#undelegateeventlistener">undelegateEventListener</a>, <a href="#dispatchevent">dispatchEvent</a>, <a href="#dispatchasyncevent">dispatchAsyncEvent</a>, <a href="#property">property</a>, <a href="#mixin">mixin</a>, <a href="#component">Component</a>
 
 
 
@@ -254,13 +254,13 @@ It upgrades all custom elements in a subtree even before they are connected to t
 
 <hr />
 
-<strong id="createinterpolationfunction"><code>constant</code>  createInterpolationFunction</strong>
+<strong id="fragment"><code>constant</code>  Fragment</strong>
 
 
 
 <p>
 
-Flag a function as InterpolationFunction.
+A constructor alias used for JSX fragments </>.
 
 </p>
 
@@ -268,7 +268,10 @@ Flag a function as InterpolationFunction.
 
 <strong>Type:</strong>
 
-<pre>(fn: Function): <a href="#interpolationfunction">InterpolationFunction</a></pre>
+<pre>{
+    constructor(): Element;
+    prototype: Element;
+}</pre>
 
 
 
@@ -286,48 +289,6 @@ Flag a function as InterpolationFunction.
 <strong>Type:</strong>
 
 <pre>(name: string): <a href="#customelement">CustomElement</a></pre>
-
-
-
-
-<hr />
-
-<strong id="iscustomelement"><code>constant</code>  isCustomElement</strong>
-
-
-
-<p>
-
-Check if a node is a DNA Custom Element instance.
-
-</p>
-
-
-
-<strong>Type:</strong>
-
-<pre>(node: any): node is <a href="#customelement">CustomElement</a></pre>
-
-
-
-
-<hr />
-
-<strong id="checknativesupport"><code>constant</code>  checkNativeSupport</strong>
-
-
-
-<p>
-
-Check if the environment supports Custom Elements.
-
-</p>
-
-
-
-<strong>Type:</strong>
-
-<pre>(): boolean</pre>
 
 
 
@@ -407,6 +368,7 @@ It also handle element life cycle for custom elements unless otherwise specified
 <pre>{
     window: Window & globalThis;
     document: Document;
+    emulate: boolean;
     Document: {
         constructor(): Document;
         prototype: Document;
@@ -453,11 +415,6 @@ It also handle element life cycle for custom elements unless otherwise specified
         constructor(typeArg: string, eventInitDict?: CustomEventInit&lt;T&gt;|undefined): CustomEvent&lt;T&gt;;
         prototype: CustomEvent&lt;any&gt;;
     };
-    isDocument(node: any): node is Document;
-    isNode(node: any): node is Node;
-    isText(node: any): node is Text;
-    isElement(node: any): node is HTMLElement;
-    isEvent(event: any): event is Event;
     createElement(tagName: string, options?: ElementCreationOptions|undefined): Element;
     createElementNS(namespaceURI: string, tagName: string): Element;
     createTextNode(data: string): Text;
@@ -500,174 +457,7 @@ useless changes in the tree and to mantain or update the state of compatible Nod
 
 <strong>Type:</strong>
 
-<pre>(node: HTMLElement, input: <a href="#template">Template</a>, scope?: <a href="#scope">Scope</a>|undefined, context?: <a href="#rendercontext">RenderContext</a>|undefined): string|number|boolean|void|Element|Text|<a href="#interpolationfunction">InterpolationFunction</a>|<a href="#hyperfunction">HyperFunction</a>|<a href="#templateitems">TemplateItems</a>|<a href="#template">Template</a>[]|null|undefined</pre>
-
-
-
-
-<hr />
-
-<strong id="ce_symbol"><code>constant</code>  CE_SYMBOL</strong>
-
-
-
-<p>
-
-A symbol which identify a DNA custom element.
-
-</p>
-
-
-
-<strong>Type:</strong>
-
-<pre>unique Symbol</pre>
-
-
-
-
-<hr />
-
-<strong id="isinterpolationfunction"><code>constant</code>  isInterpolationFunction</strong>
-
-
-
-<p>
-
-Check if the reference is an InterpolationFunction.
-
-</p>
-
-
-
-<strong>Type:</strong>
-
-<pre>(target: any): target is <a href="#interpolationfunction">InterpolationFunction</a></pre>
-
-
-
-
-<hr />
-
-<strong id="compile"><code>constant</code>  compile</strong>
-
-
-
-<p>
-
-Create an InterpolationFunction.
-
-</p>
-
-
-
-<strong>Type:</strong>
-
-<pre>(expression: string): <a href="#interpolationfunction">InterpolationFunction</a></pre>
-
-
-
-
-<hr />
-
-<strong id="ishyperfunction"><code>constant</code>  isHyperFunction</strong>
-
-
-
-<p>
-
-Check if the reference is a HyperFunction.
-
-</p>
-
-
-
-<strong>Type:</strong>
-
-<pre>(target: any): target is <a href="#hyperfunction">HyperFunction</a></pre>
-
-
-
-
-<hr />
-
-<strong id="createhyperfunction"><code>constant</code>  createHyperFunction</strong>
-
-
-
-<p>
-
-Flag a function as HyperFunction.
-
-</p>
-
-
-
-<strong>Type:</strong>
-
-<pre>(fn: Function): <a href="#hyperfunction">HyperFunction</a></pre>
-
-
-
-
-<hr />
-
-<strong id="createfilterabletemplateitems"><code>constant</code>  createFilterableTemplateItems</strong>
-
-
-
-<p>
-
-Create a new list of items with a filter.
-
-</p>
-
-
-
-<strong>Type:</strong>
-
-<pre>(template: <a href="#templateitems">TemplateItems</a>, filter: <a href="#templatefilter">TemplateFilter</a>): <a href="#templateitems">TemplateItems</a></pre>
-
-
-
-
-<hr />
-
-<strong id="gettemplateitemsfilter"><code>constant</code>  getTemplateItemsFilter</strong>
-
-
-
-<p>
-
-Get the filter function for a template.
-
-</p>
-
-
-
-<strong>Type:</strong>
-
-<pre>(template: <a href="#template">Template</a>): <a href="#templatefilter">TemplateFilter</a>|undefined</pre>
-
-
-
-
-<hr />
-
-<strong id="fragment"><code>constant</code>  Fragment</strong>
-
-
-
-
-
-
-
-<strong>Type:</strong>
-
-<pre>{
-    constructor(): Element;
-    prototype: Element;
-}</pre>
+<pre>(root: HTMLElement, input: <a href="#template">Template</a>, scope?: <a href="#scope">Scope</a>|undefined, filter?: <a href="#templatefilter">TemplateFilter</a>|undefined): void|Node|Node[]</pre>
 
 
 
@@ -688,10 +478,10 @@ HyperFunction factory to use as JSX pragma.
 
 <strong>Type:</strong>
 
-<pre>(tag: string|{
+<pre>(tagOrComponent: string|{
     constructor(): Element;
     prototype: Element;
-}, properties: <a href="#hyperproperties">HyperProperties</a>|null, children: <a href="#templateitems">TemplateItems</a>): <a href="#hyperfunction">HyperFunction</a></pre>
+}, properties: <a href="#hyperproperties">HyperProperties</a>|null, children: <a href="#templateitems">TemplateItems</a>): <a href="#hypernode">HyperNode</a></pre>
 
 
 
@@ -733,7 +523,28 @@ Compile a template element into virtual DOM template.
 
 <strong>Type:</strong>
 
-<pre>(template: HTMLTemplateElement): <a href="#template">Template</a></pre>
+<pre>(template: HTMLTemplateElement, scope: <a href="#scope">Scope</a>): <a href="#template">Template</a></pre>
+
+
+
+
+<hr />
+
+<strong id="interpolate"><code>constant</code>  interpolate</strong>
+
+
+
+<p>
+
+Create an InterpolationFunction.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(expression: string, scope: <a href="#scope">Scope</a>): any</pre>
 
 
 
@@ -944,56 +755,6 @@ All DNA components **must** extends this class.
 
 <hr />
 
-<strong id="customelement"><code>type</code>  CustomElement</strong>
-
-<p>
-
-The basic Custom Element interface.
-It's a Custom Element, but with some extra useful method.
-
-</p>
-
-
-
-<pre>T & {
-    [CE_SYMBOL]: true;
-    is: string|undefined;
-    extends: string|undefined;
-    properties?: {
-        [key: string]: <a href="#classfielddescriptor">ClassFieldDescriptor</a>;
-    };
-    listeners?: {
-        [key: string]: <a href="#delegatedeventcallback">DelegatedEventCallback</a>;
-    };
-    template?: HTMLTemplateElement;
-    adoptedStyleSheets?: CSSStyleSheet[];
-    constructor(node?: T, properties?: {
-        [key: string]: any;
-    }): <a href="#customelement">CustomElement</a>&lt;T&gt;;
-    constructor(properties?: {
-        [key: string]: any;
-    }): <a href="#customelement">CustomElement</a>&lt;T&gt;;
-    connectedCallback(): void;
-    disconnectedCallback(): void;
-    attributeChangedCallback(attributeName: string, oldValue: null|string, newValue: null|string): void;
-    propertyChangedCallback(propertyName: string, oldValue: any, newValue: any): void;
-    render(): <a href="#template">Template</a>;
-    forceUpdate(): void;
-    observe(propertyName: string, callback: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
-    unobserve(propertyName: string, callback: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
-    dispatchEvent(event: Event): boolean;
-    dispatchEvent(event: string, detail?: CustomEventInit, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean;
-    delegateEventListener(event: string, selector: string|null, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
-    undelegateEventListener(event?: string, selector?: string|null, callback?: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
-}</pre>
-
-<strong>See also</strong>
-
-* [W3C specification][https://w3c.github.io/webcomponents/spec/custom/](https://w3c.github.io/webcomponents/spec/custom/).
-
-
-<hr />
-
 <strong id="classfielddescriptor"><code>type</code>  ClassFieldDescriptor</strong>
 
 <p>
@@ -1084,25 +845,51 @@ It can be a node, a Hyper or Interpolate function or a primitive value.
 
 
 
-<pre>Element|Text|<a href="#hyperfunction">HyperFunction</a>|<a href="#interpolationfunction">InterpolationFunction</a>|string|number|boolean|undefined|null</pre>
+<pre>Element|Text|<a href="#hypernode">HyperNode</a>|string|number|boolean|undefined|null</pre>
 
 
 
 
 <hr />
 
-<strong id="hyperfunction"><code>type</code>  HyperFunction</strong>
+<strong id="hypernode"><code>type</code>  HyperNode</strong>
 
 <p>
 
-A HyperFunction (built by the `h` method with a tag name, a list of properties and children)
-returns a Template result for a given previous node at the current position in a render context.
+A virtual description of a Node, generate by the `h` helper and used in the render function.
 
 </p>
 
 
 
-<pre>(this: <a href="#scope">Scope</a>, previousElement?: Element): <a href="#template">Template</a>|<a href="#templateitems">TemplateItems</a></pre>
+<pre>{
+    Component?: Element;
+    tag?: string;
+    is?: string;
+    key?: any;
+    isFragment?: boolean;
+    isSlot?: boolean;
+    namespaceURI?: string;
+    properties?: any;
+    children: <a href="#templateitems">TemplateItems</a>;
+}</pre>
+
+
+
+
+<hr />
+
+<strong id="templateitems"><code>type</code>  TemplateItems</strong>
+
+<p>
+
+A list of template items.
+
+</p>
+
+
+
+<pre><a href="#templateitem">TemplateItem</a>[]</pre>
 
 
 
@@ -1141,64 +928,6 @@ A scope interface.
 
 <hr />
 
-<strong id="templateitems"><code>type</code>  TemplateItems</strong>
-
-<p>
-
-A list of template items.
-
-</p>
-
-
-
-<pre><a href="#templateitem">TemplateItem</a>[]</pre>
-
-
-
-
-<hr />
-
-<strong id="interpolationfunction"><code>type</code>  InterpolationFunction</strong>
-
-<p>
-
-A function that interpolates content in a string using a render Scope.
-
-</p>
-
-
-
-<pre>(this: Object): string</pre>
-
-
-
-
-<hr />
-
-<strong id="rendercontext"><code>type</code>  RenderContext</strong>
-
-<p>
-
-This represent the state of a render context.
-
-</p>
-
-
-
-<pre>{
-    running?: true;
-    iterating: {
-        node: Node;
-    };
-    result: <a href="#template">Template</a>[];
-    filter?: <a href="#templatefilter">TemplateFilter</a>;
-}</pre>
-
-
-
-
-<hr />
-
 <strong id="templatefilter"><code>type</code>  TemplateFilter</strong>
 
 <p>
@@ -1216,9 +945,62 @@ A filter function signature for template items.
 
 <hr />
 
+<strong id="customelement"><code>type</code>  CustomElement</strong>
+
+<p>
+
+The basic Custom Element interface.
+It's a Custom Element, but with some extra useful method.
+
+</p>
+
+
+
+<pre>T & {
+    is: string|undefined;
+    extends: string|undefined;
+    properties?: {
+        [key: string]: <a href="#classfielddescriptor">ClassFieldDescriptor</a>;
+    };
+    listeners?: {
+        [key: string]: <a href="#delegatedeventcallback">DelegatedEventCallback</a>;
+    };
+    template?: HTMLTemplateElement;
+    adoptedStyleSheets?: CSSStyleSheet[];
+    constructor(node?: T, properties?: {
+        [key: string]: any;
+    }): <a href="#customelement">CustomElement</a>&lt;T&gt;;
+    constructor(properties?: {
+        [key: string]: any;
+    }): <a href="#customelement">CustomElement</a>&lt;T&gt;;
+    connectedCallback(): void;
+    disconnectedCallback(): void;
+    attributeChangedCallback(attributeName: string, oldValue: null|string, newValue: null|string): void;
+    propertyChangedCallback(propertyName: string, oldValue: any, newValue: any): void;
+    render(): <a href="#template">Template</a>;
+    forceUpdate(): void;
+    observe(propertyName: string, callback: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
+    unobserve(propertyName: string, callback: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
+    dispatchEvent(event: Event): boolean;
+    dispatchEvent(event: string, detail?: CustomEventInit, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean;
+    delegateEventListener(event: string, selector: string|null, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
+    undelegateEventListener(event?: string, selector?: string|null, callback?: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
+}</pre>
+
+<strong>See also</strong>
+
+* [W3C specification][https://w3c.github.io/webcomponents/spec/custom/](https://w3c.github.io/webcomponents/spec/custom/).
+
+
+<hr />
+
 <strong id="hyperproperties"><code>type</code>  HyperProperties</strong>
 
+<p>
 
+The properties of a HyperNode.
+
+</p>
 
 
 
