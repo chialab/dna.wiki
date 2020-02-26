@@ -95,9 +95,9 @@ The `:host` selector value change for every element definition: if a component c
 
 </aside>
 
-## Native CSS modules
+## Native CSS modules [WIP]
 
-[Now*](#native-css-modules-spec) you can import CSS files as `StyleSheet` object, you can link the reference to a component using setting the `adoptedStyleSheets` property:
+With the [CSS Module Spec](#native-css-modules-spec) you can import CSS files as `StyleSheet` object and link the reference to a component using setting the `adoptedStyleSheets` property:
 
 ```ts
 import { Component } from '@chialab/dna';
