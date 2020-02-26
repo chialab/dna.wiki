@@ -37,6 +37,12 @@ The DNA environment is pretty simple and common (if you are familiar with other 
     $ npm i @chialab/dna
     ```
 
+### Optional stuff
+
+There are a lot of plugins and IDE extensions you can install to improve your development experience, here is a list of recommended ones:
+
+* [lit-html](https://github.com/mjbvz/vscode-lit-html) is a syntax highlighting VSCode plugin for template strings
+
 ## Create and define a Component
 
 DNA Components are classes which extends the base HTMLElement with helpers for [templating](./templates), [styling](./styles), [events delegation](./events) and [life cycle](./life-cycle).
