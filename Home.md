@@ -68,4 +68,4 @@ Tests are run against all ever green browsers, Internet Explorer and old Safari 
 
 ## Ok, I'm in!
 
-Read the [Get started](./get-started) page or try out DNA in the sandbox!
+Read the [Get started](./get-started) page or try out DNA in the [sandbox](https://codesandbox.io/s/dna-30-sandbox-kuw64)!
