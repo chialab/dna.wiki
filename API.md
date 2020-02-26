@@ -13,7 +13,7 @@
 
 **Constants**
 
-<a href="#fragment">Fragment</a>, <a href="#get">get</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#dom">DOM</a>, <a href="#render">render</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#template">template</a>, <a href="#interpolate">interpolate</a>, <a href="#css">css</a>, <a href="#listener">listener</a>, <a href="#delegateeventlistener">delegateEventListener</a>, <a href="#undelegateeventlistener">undelegateEventListener</a>, <a href="#dispatchevent">dispatchEvent</a>, <a href="#dispatchasyncevent">dispatchAsyncEvent</a>, <a href="#property">property</a>, <a href="#mixin">mixin</a>, <a href="#component">Component</a>
+<a href="#fragment">Fragment</a>, <a href="#get">get</a>, <a href="#define">define</a>, <a href="#upgrade">upgrade</a>, <a href="#whendefined">whenDefined</a>, <a href="#dom">DOM</a>, <a href="#render">render</a>, <a href="#h">h</a>, <a href="#html">html</a>, <a href="#template">template</a>, <a href="#interpolate">interpolate</a>, <a href="#css">css</a>, <a href="#listener">listener</a>, <a href="#delegateeventlistener">delegateEventListener</a>, <a href="#undelegateeventlistener">undelegateEventListener</a>, <a href="#dispatchevent">dispatchEvent</a>, <a href="#dispatchasyncevent">dispatchAsyncEvent</a>, <a href="#property">property</a>, <a href="#extend">extend</a>, <a href="#component">Component</a>
 
 
 
@@ -431,10 +431,6 @@ It also handle element life cycle for custom elements unless otherwise specified
     isConnected(target: Node|null): boolean;
     connect(node: Node): void;
     disconnect(node: Node): void;
-    get(name: "HTMLElement"): {
-        constructor(): HTMLElement;
-        prototype: HTMLElement;
-    };
 }</pre>
 
 
@@ -701,13 +697,13 @@ A decorator for class fields definition.
 
 <hr />
 
-<strong id="mixin"><code>constant</code>  mixin</strong>
+<strong id="extend"><code>constant</code>  extend</strong>
 
 
 
 <p>
 
-Create a base Component class which extends a native constructor.
+Get a native HTMLElement constructor to extend by its name.
 
 </p>
 
@@ -715,12 +711,9 @@ Create a base Component class which extends a native constructor.
 
 <strong>Type:</strong>
 
-<pre>&lt;T extends HTMLElement&gt;(constructor: {
-    constructor(): T;
-    prototype: T;
-}): {
-    constructor(): <a href="#customelement">CustomElement</a>&lt;T&gt;;
-    prototype: <a href="#customelement">CustomElement</a>&lt;T&gt;;
+<pre>(name: "HTMLElement"): {
+    constructor(): HTMLElement;
+    prototype: HTMLElement;
 }</pre>
 
 
@@ -746,8 +739,8 @@ All DNA components **must** extends this class.
 <strong>Type:</strong>
 
 <pre>{
-    constructor(): <a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;;
-    prototype: <a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;;
+    constructor(): HTMLElement;
+    prototype: HTMLElement;
 }</pre>
 
 
