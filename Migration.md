@@ -1,0 +1,97 @@
+# Backward compatibility and migration
+
+DNA 3 comes with a compatibility layer with the 2.x version. It is called `compat` and it is available as module importing the `@chialab/dna/compat.js` script:
+
+```sh
+$ npm uninstall @dnajs/idom
+$ npm install @chialab/dna
+```
+
+```diff
+- import { BaseComponent, define } from '@dnajs/idom';
++ import { BaseComponent, define } from '@chialab/dna/compat.js';
+```
+
+You can also use module alias in your bundler ([webpack](https://webpack.js.org/configuration/resolve/), [rollup](https://github.com/rollup/plugins/tree/master/packages/alias)) in order to try out the new version without code changes.
+
+⚠️⚠️⚠️ Some features are not available in the compatibility layers and some breaking changes were needed, so we recommend to follow the [migration path](#migration).
+
+### Deprecations in the compatibility layer
+
+* Function templates have been deprecated and will log a warn in the console
+* Zero and empty string values are NOT rendered in templates but they will log a warn in the console
+* `events` getter has been deprecated in favour of the `listeners` getter
+* stringed prototype references have been deprecated and will log a warn in the console
+* Component `trigger` method has been deprecated in favour of the `dispatchEvent` method and will log a warn in the console
+* Component `delegate` method has been deprecated in favour of the `delegateEventListener` method and will log a warn in the console
+* Component `undelegate` method has been deprecated in favour of the `undelegateEventListener` method and will log a warn in the console
+
+### Changes in the compatibility layer
+
+* Removing a node from the document will not remove its event listeners
+* Some event validation error messages have been changed
+* Some Component constructor error messages have been changed
+
+## Migration
+
+This is a list of changes requested to completely migrate to the DNA 3.0 version.
+
+* Install and use the new `@chialab/dna` instead of the `@dnajs/idom` module
+* Extends the `Component` constructor instead of the `BaseComponent` class
+
+```diff
+- import { BaseComponent } from '@dnajs/idom';
++ import { Component } from '@chialab/dna';
+
+- class MyElement extends BaseComponent {
++ class MyElement extends Component {
+```
+
+* Replace `events` getters with the new `listeners` getter
+
+```diff
+- get events() {
++ get listeners() {
+```
+
+* Replace stringed prototype references with real references
+
+```diff
+get events() {
+    return {
+-        'click': 'method',
++        'click': this.method,
+    };
+}
+```
+* Replace `trigger` calls
+
+```diff
+- this.trigger('event', details);
++ this.dispatchEvent('event', details);
+```
+
+* Replace `delegate` calls with `delegateEventListener`
+
+```diff
+- this.delegate('event', 'button' , listener);
++ this.delegateEventListener('event', 'button' , listener);
+```
+
+* Replace `undelegate` calls with `undelegateEventListener`
+
+```diff
+- this.undelegate('event', 'button' , listener);
++ this.undelegateEventListener('event', 'button' , listener);
+```
+
+* Convert `template` getter to `render` method
+
+```diff
+-get template() {
+-    return () => <div>Hello</div>;
+-}
++render() {
++    return <div>Hello</div>;
++}
+```

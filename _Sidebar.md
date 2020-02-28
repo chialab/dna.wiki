@@ -27,4 +27,5 @@
 * [Manipulating the DOM](./manipulating-the-dom)
 * [Helpers](./helpers)
 * [Adapters](./adapters)
+* [Migration](./migration)
 * [API references](./API)
