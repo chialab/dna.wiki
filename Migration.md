@@ -95,3 +95,14 @@ get events() {
 +    return <div>Hello</div>;
 +}
 ```
+
+* Remove all `DOM.getNodeComponent`, `DOM.getComponentNode` and `.node` references
+
+```diff
+-DOM.getNodeComponent(document.querySelector('.my-input')).value = 'Web Components';
++document.querySelector('.my-input').value = 'Web Components';
+-DOM.getComponentNode(app).setAttribute('title', 'Web Components');
++app.setAttribute('title', 'Web Components');
+-app.node.setAttribute('title', 'Web Components');
++app.setAttribute('title', 'Web Components');
+```
