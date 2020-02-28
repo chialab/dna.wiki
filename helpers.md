@@ -66,7 +66,7 @@ This function extends a native `HTMLElement` constructor with all DNA Component 
 import { extend, DOM } from '@chialab/dna';
 
 // mix DNA features with the base class
-export class AnchorComponent extends extend('HTMLAnchorElement') {
+export class AnchorComponent extends extend(DOM.window.HTMLAnchorElement) {
     ...
 }
 
@@ -76,6 +76,12 @@ a.setAttribute('href', '/demo');
 
 console.log(a.href); // -> https://my.domain/demo
 ```
+
+<aside class="note">
+
+Use the `DOM.window` namespace instead of the global constructor to make sure to write Node compatible components.
+
+</aside>
 
 ## css
 
