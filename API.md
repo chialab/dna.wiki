@@ -39,6 +39,26 @@ The CustomElementRegistry interface provides methods for registering custom elem
 
 
 
+<strong>Properties</strong>
+
+<table>
+    <thead>
+        <th align="left">Name</th>
+        <th align="left">Type</th>
+        <th align="center">Readonly</th>
+        <th align="left">Description</th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>registry</td>
+            <td><code>{
+    [key: string]: <a href="#customelement">CustomElement</a>;
+}</code></td>
+            <td align="center">✓</td>
+            <td>A global registry.</td>
+        </tr>
+    </tbody>
+</table>
 
 
 <strong>Methods</strong>
@@ -210,7 +230,7 @@ It upgrades all custom elements in a subtree even before they are connected to t
 
 <details>
 <summary>
-<code>(root: HTMLElement): void|<a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;[]</code>
+<code>(root: HTMLElement): void</code>
 </summary><br />
 
 
@@ -234,7 +254,7 @@ It upgrades all custom elements in a subtree even before they are connected to t
     </tbody>
 </table>
 
-<strong>Returns</strong>: <code>void|<a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;[]</code> 
+<strong>Returns</strong>: <code>void</code> 
 
 <br />
 </details>
@@ -300,7 +320,7 @@ It upgrades all custom elements in a subtree even before they are connected to t
 
 <strong>Type:</strong>
 
-<pre>(root: HTMLElement): void|<a href="#customelement">CustomElement</a>[]</pre>
+<pre>(root: HTMLElement): void</pre>
 
 
 
@@ -342,9 +362,9 @@ It also handle element life cycle for custom elements unless otherwise specified
 <strong>Type:</strong>
 
 <pre>{
+    emulateLifeCycle: boolean;
     window: Window & globalThis;
     document: Document;
-    emulate: boolean;
     Document: {
         constructor(): Document;
         prototype: Document;
@@ -711,9 +731,297 @@ Get a native HTMLElement constructor to extend by its name.
 
 <strong>Type:</strong>
 
-<pre>(name: "HTMLElement"): {
+<pre>(constructor: {
     constructor(): HTMLElement;
     prototype: HTMLElement;
+}): {
+    constructor(): {
+        constructor(node?: HTMLElement|undefined, properties?: {
+            [key: string]: any;
+        }|undefined): <a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;;
+        constructor(properties?: {
+            [key: string]: any;
+        }|undefined): <a href="#customelement">CustomElement</a>&lt;HTMLElement&gt;;
+        accessKey: string;
+        accessKeyLabel: string;
+        autocapitalize: string;
+        dir: string;
+        draggable: boolean;
+        hidden: boolean;
+        innerText: string;
+        lang: string;
+        offsetHeight: number;
+        offsetLeft: number;
+        offsetParent: Element|null;
+        offsetTop: number;
+        offsetWidth: number;
+        spellcheck: boolean;
+        title: string;
+        translate: boolean;
+        click(): void;
+        addEventListener&lt;K extends "waiting"|"error"|"abort"|"cancel"|"progress"|"ended"|"change"|"input"|"select"|"fullscreenchange"|"fullscreenerror"|"animationcancel"|"animationend"|"animationiteration"|"animationstart"|"auxclick"|"blur"|"canplay"|"canplaythrough"|"click"|"close"|"contextmenu"|"cuechange"|"dblclick"|"drag"|"dragend"|"dragenter"|"dragexit"|"dragleave"|"dragover"|"dragstart"|"drop"|"durationchange"|"emptied"|"focus"|"focusin"|"focusout"|"gotpointercapture"|"invalid"|"keydown"|"keypress"|"keyup"|"load"|"loadeddata"|"loadedmetadata"|"loadstart"|"lostpointercapture"|"mousedown"|"mouseenter"|"mouseleave"|"mousemove"|"mouseout"|"mouseover"|"mouseup"|"pause"|"play"|"playing"|"pointercancel"|"pointerdown"|"pointerenter"|"pointerleave"|"pointermove"|"pointerout"|"pointerover"|"pointerup"|"ratechange"|"reset"|"resize"|"scroll"|"securitypolicyviolation"|"seeked"|"seeking"|"selectionchange"|"selectstart"|"stalled"|"submit"|"suspend"|"timeupdate"|"toggle"|"touchcancel"|"touchend"|"touchmove"|"touchstart"|"transitioncancel"|"transitionend"|"transitionrun"|"transitionstart"|"volumechange"|"wheel"|"copy"|"cut"|"paste"&gt;(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]): any, options?: boolean|AddEventListenerOptions|undefined): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean|AddEventListenerOptions|undefined): void;
+        removeEventListener&lt;K_1 extends "waiting"|"error"|"abort"|"cancel"|"progress"|"ended"|"change"|"input"|"select"|"fullscreenchange"|"fullscreenerror"|"animationcancel"|"animationend"|"animationiteration"|"animationstart"|"auxclick"|"blur"|"canplay"|"canplaythrough"|"click"|"close"|"contextmenu"|"cuechange"|"dblclick"|"drag"|"dragend"|"dragenter"|"dragexit"|"dragleave"|"dragover"|"dragstart"|"drop"|"durationchange"|"emptied"|"focus"|"focusin"|"focusout"|"gotpointercapture"|"invalid"|"keydown"|"keypress"|"keyup"|"load"|"loadeddata"|"loadedmetadata"|"loadstart"|"lostpointercapture"|"mousedown"|"mouseenter"|"mouseleave"|"mousemove"|"mouseout"|"mouseover"|"mouseup"|"pause"|"play"|"playing"|"pointercancel"|"pointerdown"|"pointerenter"|"pointerleave"|"pointermove"|"pointerout"|"pointerover"|"pointerup"|"ratechange"|"reset"|"resize"|"scroll"|"securitypolicyviolation"|"seeked"|"seeking"|"selectionchange"|"selectstart"|"stalled"|"submit"|"suspend"|"timeupdate"|"toggle"|"touchcancel"|"touchend"|"touchmove"|"touchstart"|"transitioncancel"|"transitionend"|"transitionrun"|"transitionstart"|"volumechange"|"wheel"|"copy"|"cut"|"paste"&gt;(type: K_1, listener: (this: HTMLElement, ev: HTMLElementEventMap[K_1]): any, options?: boolean|EventListenerOptions|undefined): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean|EventListenerOptions|undefined): void;
+        assignedSlot: HTMLSlotElement|null;
+        attributes: NamedNodeMap;
+        classList: DOMTokenList;
+        className: string;
+        clientHeight: number;
+        clientLeft: number;
+        clientTop: number;
+        clientWidth: number;
+        id: string;
+        localName: string;
+        namespaceURI: string|null;
+        onfullscreenchange: ((this: Element, ev: Event): any)|null;
+        onfullscreenerror: ((this: Element, ev: Event): any)|null;
+        outerHTML: string;
+        prefix: string|null;
+        scrollHeight: number;
+        scrollLeft: number;
+        scrollTop: number;
+        scrollWidth: number;
+        shadowRoot: ShadowRoot|null;
+        slot: string;
+        tagName: string;
+        attachShadow(init: ShadowRootInit): ShadowRoot;
+        closest&lt;K_2 extends "object"|"link"|"small"|"sub"|"sup"|"track"|"progress"|"a"|"abbr"|"address"|"applet"|"area"|"article"|"aside"|"audio"|"b"|"base"|"basefont"|"bdi"|"bdo"|"blockquote"|"body"|"br"|"button"|"canvas"|"caption"|"cite"|"code"|"col"|"colgroup"|"data"|"datalist"|"dd"|"del"|"details"|"dfn"|"dialog"|"dir"|"div"|"dl"|"dt"|"em"|"embed"|"fieldset"|"figcaption"|"figure"|"font"|"footer"|"form"|"frame"|"frameset"|"h1"|"h2"|"h3"|"h4"|"h5"|"h6"|"head"|"header"|"hgroup"|"hr"|"html"|"i"|"iframe"|"img"|"input"|"ins"|"kbd"|"label"|"legend"|"li"|"main"|"map"|"mark"|"marquee"|"menu"|"meta"|"meter"|"nav"|"noscript"|"ol"|"optgroup"|"option"|"output"|"p"|"param"|"picture"|"pre"|"q"|"rp"|"rt"|"ruby"|"s"|"samp"|"script"|"section"|"select"|"slot"|"source"|"span"|"strong"|"style"|"summary"|"table"|"tbody"|"td"|"template"|"textarea"|"tfoot"|"th"|"thead"|"time"|"title"|"tr"|"u"|"ul"|"var"|"video"|"wbr"&gt;(selector: K_2): HTMLElementTagNameMap[K_2]|null;
+        closest&lt;K_3 extends "symbol"|"a"|"script"|"style"|"title"|"circle"|"clipPath"|"defs"|"desc"|"ellipse"|"feBlend"|"feColorMatrix"|"feComponentTransfer"|"feComposite"|"feConvolveMatrix"|"feDiffuseLighting"|"feDisplacementMap"|"feDistantLight"|"feFlood"|"feFuncA"|"feFuncB"|"feFuncG"|"feFuncR"|"feGaussianBlur"|"feImage"|"feMerge"|"feMergeNode"|"feMorphology"|"feOffset"|"fePointLight"|"feSpecularLighting"|"feSpotLight"|"feTile"|"feTurbulence"|"filter"|"foreignObject"|"g"|"image"|"line"|"linearGradient"|"marker"|"mask"|"metadata"|"path"|"pattern"|"polygon"|"polyline"|"radialGradient"|"rect"|"stop"|"svg"|"switch"|"text"|"textPath"|"tspan"|"use"|"view"&gt;(selector: K_3): SVGElementTagNameMap[K_3]|null;
+        closest&lt;E extends Element&gt;(selector: string): E|null;
+        getAttribute(qualifiedName: string): string|null;
+        getAttributeNS(namespace: string|null, localName: string): string|null;
+        getAttributeNames(): string[];
+        getAttributeNode(name: string): Attr|null;
+        getAttributeNodeNS(namespaceURI: string, localName: string): Attr|null;
+        getBoundingClientRect(): DOMRect;
+        getClientRects(): DOMRectList;
+        getElementsByClassName(classNames: string): HTMLCollectionOf&lt;Element&gt;;
+        getElementsByTagName&lt;K_4 extends "object"|"link"|"small"|"sub"|"sup"|"track"|"progress"|"a"|"abbr"|"address"|"applet"|"area"|"article"|"aside"|"audio"|"b"|"base"|"basefont"|"bdi"|"bdo"|"blockquote"|"body"|"br"|"button"|"canvas"|"caption"|"cite"|"code"|"col"|"colgroup"|"data"|"datalist"|"dd"|"del"|"details"|"dfn"|"dialog"|"dir"|"div"|"dl"|"dt"|"em"|"embed"|"fieldset"|"figcaption"|"figure"|"font"|"footer"|"form"|"frame"|"frameset"|"h1"|"h2"|"h3"|"h4"|"h5"|"h6"|"head"|"header"|"hgroup"|"hr"|"html"|"i"|"iframe"|"img"|"input"|"ins"|"kbd"|"label"|"legend"|"li"|"main"|"map"|"mark"|"marquee"|"menu"|"meta"|"meter"|"nav"|"noscript"|"ol"|"optgroup"|"option"|"output"|"p"|"param"|"picture"|"pre"|"q"|"rp"|"rt"|"ruby"|"s"|"samp"|"script"|"section"|"select"|"slot"|"source"|"span"|"strong"|"style"|"summary"|"table"|"tbody"|"td"|"template"|"textarea"|"tfoot"|"th"|"thead"|"time"|"title"|"tr"|"u"|"ul"|"var"|"video"|"wbr"&gt;(qualifiedName: K_4): HTMLCollectionOf&lt;HTMLElementTagNameMap[K_4]&gt;;
+        getElementsByTagName&lt;K_5 extends "symbol"|"a"|"script"|"style"|"title"|"circle"|"clipPath"|"defs"|"desc"|"ellipse"|"feBlend"|"feColorMatrix"|"feComponentTransfer"|"feComposite"|"feConvolveMatrix"|"feDiffuseLighting"|"feDisplacementMap"|"feDistantLight"|"feFlood"|"feFuncA"|"feFuncB"|"feFuncG"|"feFuncR"|"feGaussianBlur"|"feImage"|"feMerge"|"feMergeNode"|"feMorphology"|"feOffset"|"fePointLight"|"feSpecularLighting"|"feSpotLight"|"feTile"|"feTurbulence"|"filter"|"foreignObject"|"g"|"image"|"line"|"linearGradient"|"marker"|"mask"|"metadata"|"path"|"pattern"|"polygon"|"polyline"|"radialGradient"|"rect"|"stop"|"svg"|"switch"|"text"|"textPath"|"tspan"|"use"|"view"&gt;(qualifiedName: K_5): HTMLCollectionOf&lt;SVGElementTagNameMap[K_5]&gt;;
+        getElementsByTagName(qualifiedName: string): HTMLCollectionOf&lt;Element&gt;;
+        getElementsByTagNameNS(namespaceURI: "http://www.w3.org/1999/xhtml", localName: string): HTMLCollectionOf&lt;HTMLElement&gt;;
+        getElementsByTagNameNS(namespaceURI: "http://www.w3.org/2000/svg", localName: string): HTMLCollectionOf&lt;SVGElement&gt;;
+        getElementsByTagNameNS(namespaceURI: string, localName: string): HTMLCollectionOf&lt;Element&gt;;
+        hasAttribute(qualifiedName: string): boolean;
+        hasAttributeNS(namespace: string|null, localName: string): boolean;
+        hasAttributes(): boolean;
+        hasPointerCapture(pointerId: number): boolean;
+        insertAdjacentElement(position: InsertPosition, insertedElement: Element): Element|null;
+        insertAdjacentHTML(where: InsertPosition, html: string): void;
+        insertAdjacentText(where: InsertPosition, text: string): void;
+        matches(selectors: string): boolean;
+        msGetRegionContent(): any;
+        releasePointerCapture(pointerId: number): void;
+        removeAttribute(qualifiedName: string): void;
+        removeAttributeNS(namespace: string|null, localName: string): void;
+        removeAttributeNode(attr: Attr): Attr;
+        requestFullscreen(options?: FullscreenOptions|undefined): Promise&lt;void&gt;;
+        requestPointerLock(): void;
+        scroll(options?: ScrollToOptions|undefined): void;
+        scroll(x: number, y: number): void;
+        scrollBy(options?: ScrollToOptions|undefined): void;
+        scrollBy(x: number, y: number): void;
+        scrollIntoView(arg?: boolean|ScrollIntoViewOptions|undefined): void;
+        scrollTo(options?: ScrollToOptions|undefined): void;
+        scrollTo(x: number, y: number): void;
+        setAttribute(qualifiedName: string, value: string): void;
+        setAttributeNS(namespace: string|null, qualifiedName: string, value: string): void;
+        setAttributeNode(attr: Attr): Attr|null;
+        setAttributeNodeNS(attr: Attr): Attr|null;
+        setPointerCapture(pointerId: number): void;
+        toggleAttribute(qualifiedName: string, force?: boolean|undefined): boolean;
+        webkitMatchesSelector(selectors: string): boolean;
+        baseURI: string;
+        childNodes: NodeListOf&lt;ChildNode&gt;;
+        firstChild: ChildNode|null;
+        isConnected: boolean;
+        lastChild: ChildNode|null;
+        nextSibling: ChildNode|null;
+        nodeName: string;
+        nodeType: number;
+        nodeValue: string|null;
+        ownerDocument: Document|null;
+        parentElement: HTMLElement|null;
+        parentNode: (Node & ParentNode)|null;
+        previousSibling: ChildNode|null;
+        textContent: string|null;
+        appendChild&lt;T extends Node&gt;(newChild: T): T;
+        cloneNode(deep?: boolean|undefined): Node;
+        compareDocumentPosition(other: Node): number;
+        contains(other: Node|null): boolean;
+        getRootNode(options?: GetRootNodeOptions|undefined): Node;
+        hasChildNodes(): boolean;
+        insertBefore&lt;T_1 extends Node&gt;(newChild: T_1, refChild: Node|null): T_1;
+        isDefaultNamespace(namespace: string|null): boolean;
+        isEqualNode(otherNode: Node|null): boolean;
+        isSameNode(otherNode: Node|null): boolean;
+        lookupNamespaceURI(prefix: string|null): string|null;
+        lookupPrefix(namespace: string|null): string|null;
+        normalize(): void;
+        removeChild&lt;T_2 extends Node&gt;(oldChild: T_2): T_2;
+        replaceChild&lt;T_3 extends Node&gt;(newChild: Node, oldChild: T_3): T_3;
+        ATTRIBUTE_NODE: number;
+        CDATA_SECTION_NODE: number;
+        COMMENT_NODE: number;
+        DOCUMENT_FRAGMENT_NODE: number;
+        DOCUMENT_NODE: number;
+        DOCUMENT_POSITION_CONTAINED_BY: number;
+        DOCUMENT_POSITION_CONTAINS: number;
+        DOCUMENT_POSITION_DISCONNECTED: number;
+        DOCUMENT_POSITION_FOLLOWING: number;
+        DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC: number;
+        DOCUMENT_POSITION_PRECEDING: number;
+        DOCUMENT_TYPE_NODE: number;
+        ELEMENT_NODE: number;
+        ENTITY_NODE: number;
+        ENTITY_REFERENCE_NODE: number;
+        NOTATION_NODE: number;
+        PROCESSING_INSTRUCTION_NODE: number;
+        TEXT_NODE: number;
+        dispatchEvent: ((event: Event): boolean) & {
+            (event: Event): boolean;
+            (event: string, detail?: CustomEventInit&lt;any&gt;|undefined, bubbles?: boolean|undefined, cancelable?: boolean|undefined, composed?: boolean|undefined): boolean;
+        };
+        animate(keyframes: PropertyIndexedKeyframes|Keyframe[]|null, options?: number|KeyframeAnimationOptions|undefined): Animation;
+        getAnimations(): Animation[];
+        after(nodes: (string|Node)[]): void;
+        before(nodes: (string|Node)[]): void;
+        remove(): void;
+        replaceWith(nodes: (string|Node)[]): void;
+        innerHTML: string;
+        nextElementSibling: Element|null;
+        previousElementSibling: Element|null;
+        childElementCount: number;
+        children: HTMLCollection;
+        firstElementChild: Element|null;
+        lastElementChild: Element|null;
+        append(nodes: (string|Node)[]): void;
+        prepend(nodes: (string|Node)[]): void;
+        querySelector&lt;K_6 extends "object"|"link"|"small"|"sub"|"sup"|"track"|"progress"|"a"|"abbr"|"address"|"applet"|"area"|"article"|"aside"|"audio"|"b"|"base"|"basefont"|"bdi"|"bdo"|"blockquote"|"body"|"br"|"button"|"canvas"|"caption"|"cite"|"code"|"col"|"colgroup"|"data"|"datalist"|"dd"|"del"|"details"|"dfn"|"dialog"|"dir"|"div"|"dl"|"dt"|"em"|"embed"|"fieldset"|"figcaption"|"figure"|"font"|"footer"|"form"|"frame"|"frameset"|"h1"|"h2"|"h3"|"h4"|"h5"|"h6"|"head"|"header"|"hgroup"|"hr"|"html"|"i"|"iframe"|"img"|"input"|"ins"|"kbd"|"label"|"legend"|"li"|"main"|"map"|"mark"|"marquee"|"menu"|"meta"|"meter"|"nav"|"noscript"|"ol"|"optgroup"|"option"|"output"|"p"|"param"|"picture"|"pre"|"q"|"rp"|"rt"|"ruby"|"s"|"samp"|"script"|"section"|"select"|"slot"|"source"|"span"|"strong"|"style"|"summary"|"table"|"tbody"|"td"|"template"|"textarea"|"tfoot"|"th"|"thead"|"time"|"title"|"tr"|"u"|"ul"|"var"|"video"|"wbr"&gt;(selectors: K_6): HTMLElementTagNameMap[K_6]|null;
+        querySelector&lt;K_7 extends "symbol"|"a"|"script"|"style"|"title"|"circle"|"clipPath"|"defs"|"desc"|"ellipse"|"feBlend"|"feColorMatrix"|"feComponentTransfer"|"feComposite"|"feConvolveMatrix"|"feDiffuseLighting"|"feDisplacementMap"|"feDistantLight"|"feFlood"|"feFuncA"|"feFuncB"|"feFuncG"|"feFuncR"|"feGaussianBlur"|"feImage"|"feMerge"|"feMergeNode"|"feMorphology"|"feOffset"|"fePointLight"|"feSpecularLighting"|"feSpotLight"|"feTile"|"feTurbulence"|"filter"|"foreignObject"|"g"|"image"|"line"|"linearGradient"|"marker"|"mask"|"metadata"|"path"|"pattern"|"polygon"|"polyline"|"radialGradient"|"rect"|"stop"|"svg"|"switch"|"text"|"textPath"|"tspan"|"use"|"view"&gt;(selectors: K_7): SVGElementTagNameMap[K_7]|null;
+        querySelector&lt;E_1 extends Element&gt;(selectors: string): E_1|null;
+        querySelectorAll&lt;K_8 extends "object"|"link"|"small"|"sub"|"sup"|"track"|"progress"|"a"|"abbr"|"address"|"applet"|"area"|"article"|"aside"|"audio"|"b"|"base"|"basefont"|"bdi"|"bdo"|"blockquote"|"body"|"br"|"button"|"canvas"|"caption"|"cite"|"code"|"col"|"colgroup"|"data"|"datalist"|"dd"|"del"|"details"|"dfn"|"dialog"|"dir"|"div"|"dl"|"dt"|"em"|"embed"|"fieldset"|"figcaption"|"figure"|"font"|"footer"|"form"|"frame"|"frameset"|"h1"|"h2"|"h3"|"h4"|"h5"|"h6"|"head"|"header"|"hgroup"|"hr"|"html"|"i"|"iframe"|"img"|"input"|"ins"|"kbd"|"label"|"legend"|"li"|"main"|"map"|"mark"|"marquee"|"menu"|"meta"|"meter"|"nav"|"noscript"|"ol"|"optgroup"|"option"|"output"|"p"|"param"|"picture"|"pre"|"q"|"rp"|"rt"|"ruby"|"s"|"samp"|"script"|"section"|"select"|"slot"|"source"|"span"|"strong"|"style"|"summary"|"table"|"tbody"|"td"|"template"|"textarea"|"tfoot"|"th"|"thead"|"time"|"title"|"tr"|"u"|"ul"|"var"|"video"|"wbr"&gt;(selectors: K_8): NodeListOf&lt;HTMLElementTagNameMap[K_8]&gt;;
+        querySelectorAll&lt;K_9 extends "symbol"|"a"|"script"|"style"|"title"|"circle"|"clipPath"|"defs"|"desc"|"ellipse"|"feBlend"|"feColorMatrix"|"feComponentTransfer"|"feComposite"|"feConvolveMatrix"|"feDiffuseLighting"|"feDisplacementMap"|"feDistantLight"|"feFlood"|"feFuncA"|"feFuncB"|"feFuncG"|"feFuncR"|"feGaussianBlur"|"feImage"|"feMerge"|"feMergeNode"|"feMorphology"|"feOffset"|"fePointLight"|"feSpecularLighting"|"feSpotLight"|"feTile"|"feTurbulence"|"filter"|"foreignObject"|"g"|"image"|"line"|"linearGradient"|"marker"|"mask"|"metadata"|"path"|"pattern"|"polygon"|"polyline"|"radialGradient"|"rect"|"stop"|"svg"|"switch"|"text"|"textPath"|"tspan"|"use"|"view"&gt;(selectors: K_9): NodeListOf&lt;SVGElementTagNameMap[K_9]&gt;;
+        querySelectorAll&lt;E_2 extends Element&gt;(selectors: string): NodeListOf&lt;E_2&gt;;
+        oncopy: ((this: DocumentAndElementEventHandlers, ev: ClipboardEvent): any)|null;
+        oncut: ((this: DocumentAndElementEventHandlers, ev: ClipboardEvent): any)|null;
+        onpaste: ((this: DocumentAndElementEventHandlers, ev: ClipboardEvent): any)|null;
+        style: CSSStyleDeclaration;
+        contentEditable: string;
+        inputMode: string;
+        isContentEditable: boolean;
+        onabort: ((this: GlobalEventHandlers, ev: UIEvent): any)|null;
+        onanimationcancel: ((this: GlobalEventHandlers, ev: AnimationEvent): any)|null;
+        onanimationend: ((this: GlobalEventHandlers, ev: AnimationEvent): any)|null;
+        onanimationiteration: ((this: GlobalEventHandlers, ev: AnimationEvent): any)|null;
+        onanimationstart: ((this: GlobalEventHandlers, ev: AnimationEvent): any)|null;
+        onauxclick: ((this: GlobalEventHandlers, ev: MouseEvent): any)|null;
+        onblur: ((this: GlobalEventHandlers, ev: FocusEvent): any)|null;
+        oncancel: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        oncanplay: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        oncanplaythrough: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onchange: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onclick: ((this: GlobalEventHandlers, ev: MouseEvent): any)|null;
+        onclose: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        oncontextmenu: ((this: GlobalEventHandlers, ev: MouseEvent): any)|null;
+        oncuechange: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        ondblclick: ((this: GlobalEventHandlers, ev: MouseEvent): any)|null;
+        ondrag: ((this: GlobalEventHandlers, ev: DragEvent): any)|null;
+        ondragend: ((this: GlobalEventHandlers, ev: DragEvent): any)|null;
+        ondragenter: ((this: GlobalEventHandlers, ev: DragEvent): any)|null;
+        ondragexit: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        ondragleave: ((this: GlobalEventHandlers, ev: DragEvent): any)|null;
+        ondragover: ((this: GlobalEventHandlers, ev: DragEvent): any)|null;
+        ondragstart: ((this: GlobalEventHandlers, ev: DragEvent): any)|null;
+        ondrop: ((this: GlobalEventHandlers, ev: DragEvent): any)|null;
+        ondurationchange: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onemptied: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onended: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onerror: OnErrorEventHandler;
+        onfocus: ((this: GlobalEventHandlers, ev: FocusEvent): any)|null;
+        ongotpointercapture: ((this: GlobalEventHandlers, ev: PointerEvent): any)|null;
+        oninput: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        oninvalid: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onkeydown: ((this: GlobalEventHandlers, ev: KeyboardEvent): any)|null;
+        onkeypress: ((this: GlobalEventHandlers, ev: KeyboardEvent): any)|null;
+        onkeyup: ((this: GlobalEventHandlers, ev: KeyboardEvent): any)|null;
+        onload: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onloadeddata: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onloadedmetadata: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onloadstart: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onlostpointercapture: ((this: GlobalEventHandlers, ev: PointerEvent): any)|null;
+        onmousedown: ((this: GlobalEventHandlers, ev: MouseEvent): any)|null;
+        onmouseenter: ((this: GlobalEventHandlers, ev: MouseEvent): any)|null;
+        onmouseleave: ((this: GlobalEventHandlers, ev: MouseEvent): any)|null;
+        onmousemove: ((this: GlobalEventHandlers, ev: MouseEvent): any)|null;
+        onmouseout: ((this: GlobalEventHandlers, ev: MouseEvent): any)|null;
+        onmouseover: ((this: GlobalEventHandlers, ev: MouseEvent): any)|null;
+        onmouseup: ((this: GlobalEventHandlers, ev: MouseEvent): any)|null;
+        onpause: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onplay: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onplaying: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onpointercancel: ((this: GlobalEventHandlers, ev: PointerEvent): any)|null;
+        onpointerdown: ((this: GlobalEventHandlers, ev: PointerEvent): any)|null;
+        onpointerenter: ((this: GlobalEventHandlers, ev: PointerEvent): any)|null;
+        onpointerleave: ((this: GlobalEventHandlers, ev: PointerEvent): any)|null;
+        onpointermove: ((this: GlobalEventHandlers, ev: PointerEvent): any)|null;
+        onpointerout: ((this: GlobalEventHandlers, ev: PointerEvent): any)|null;
+        onpointerover: ((this: GlobalEventHandlers, ev: PointerEvent): any)|null;
+        onpointerup: ((this: GlobalEventHandlers, ev: PointerEvent): any)|null;
+        onprogress: ((this: GlobalEventHandlers, ev: ProgressEvent&lt;EventTarget&gt;): any)|null;
+        onratechange: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onreset: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onresize: ((this: GlobalEventHandlers, ev: UIEvent): any)|null;
+        onscroll: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onsecuritypolicyviolation: ((this: GlobalEventHandlers, ev: SecurityPolicyViolationEvent): any)|null;
+        onseeked: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onseeking: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onselect: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onselectionchange: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onselectstart: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onstalled: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onsubmit: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onsuspend: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        ontimeupdate: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        ontoggle: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        ontouchcancel?: ((this: GlobalEventHandlers, ev: TouchEvent): any)|null|undefined;
+        ontouchend?: ((this: GlobalEventHandlers, ev: TouchEvent): any)|null|undefined;
+        ontouchmove?: ((this: GlobalEventHandlers, ev: TouchEvent): any)|null|undefined;
+        ontouchstart?: ((this: GlobalEventHandlers, ev: TouchEvent): any)|null|undefined;
+        ontransitioncancel: ((this: GlobalEventHandlers, ev: TransitionEvent): any)|null;
+        ontransitionend: ((this: GlobalEventHandlers, ev: TransitionEvent): any)|null;
+        ontransitionrun: ((this: GlobalEventHandlers, ev: TransitionEvent): any)|null;
+        ontransitionstart: ((this: GlobalEventHandlers, ev: TransitionEvent): any)|null;
+        onvolumechange: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onwaiting: ((this: GlobalEventHandlers, ev: Event): any)|null;
+        onwheel: ((this: GlobalEventHandlers, ev: WheelEvent): any)|null;
+        autofocus: boolean;
+        dataset: DOMStringMap;
+        nonce?: string|undefined;
+        tabIndex: number;
+        blur(): void;
+        focus(options?: FocusOptions|undefined): void;
+        is: string|undefined;
+        properties?: {
+            [key: string]: <a href="#classfielddescriptor">ClassFieldDescriptor</a>;
+        }|undefined;
+        listeners?: {
+            [key: string]: <a href="#delegatedeventcallback">DelegatedEventCallback</a>;
+        }|undefined;
+        template?: HTMLTemplateElement|undefined;
+        adoptedStyleSheets?: CSSStyleSheet[]|undefined;
+        connectedCallback(): void;
+        disconnectedCallback(): void;
+        attributeChangedCallback(attributeName: string, oldValue: string|null, newValue: string|null): void;
+        propertyChangedCallback(propertyName: string, oldValue: any, newValue: any): void;
+        render(): <a href="#template">Template</a>;
+        forceUpdate(): void;
+        observe(propertyName: string, callback: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
+        unobserve(propertyName: string, callback: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
+        delegateEventListener(event: string, selector: string|null, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
+        undelegateEventListener(event?: string|undefined, selector?: string|null|undefined, callback?: <a href="#delegatedeventcallback">DelegatedEventCallback</a>|undefined): void;
+    };
 }</pre>
 
 
@@ -779,7 +1087,7 @@ A list of properties for an class field description.
     types?: Function|Function[];
     observe?: <a href="#classfieldobserver">ClassFieldObserver</a>;
     observers?: <a href="#classfieldobserver">ClassFieldObserver</a>[];
-    validate?: (value: any): boolean;
+    validate?: <a href="#classfieldvalidator">ClassFieldValidator</a>;
     getter?: (this: Element, value?: any): any;
     setter?: (this: Element, newValue?: any): any;
     symbol?: Symbol;
@@ -801,6 +1109,23 @@ The observer signature for class fields.
 
 
 <pre>(oldValue: any, newValue: any): any</pre>
+
+
+
+
+<hr />
+
+<strong id="classfieldvalidator"><code>type</code>  ClassFieldValidator</strong>
+
+<p>
+
+A validation function for the class field.
+
+</p>
+
+
+
+<pre>(value: any): boolean</pre>
 
 
 
@@ -948,7 +1273,6 @@ It's a Custom Element, but with some extra useful method.
 
 <pre>T & {
     is: string|undefined;
-    extends: string|undefined;
     properties?: {
         [key: string]: <a href="#classfielddescriptor">ClassFieldDescriptor</a>;
     };
