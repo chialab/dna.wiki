@@ -21,7 +21,8 @@ You can also use module alias in your bundler ([webpack](https://webpack.js.org/
 * Function templates have been deprecated and will log a warn in the console
 * Zero and empty string values are NOT rendered in templates but they will log a warn in the console
 * `events` getter has been deprecated in favour of the `listeners` getter
-* stringed prototype references have been deprecated and will log a warn in the console
+* `props` helper has been deprecated in favour of the property descriptor
+* stringed prototype references for property observer or event listener have been deprecated and will log a warn in the console
 * Component `trigger` method has been deprecated in favour of the `dispatchEvent` method and will log a warn in the console
 * Component `delegate` method has been deprecated in favour of the `delegateEventListener` method and will log a warn in the console
 * Component `undelegate` method has been deprecated in favour of the `undelegateEventListener` method and will log a warn in the console
@@ -48,13 +49,6 @@ This is a list of changes requested to completely migrate to the DNA 3.0 version
 + class MyElement extends Component {
 ```
 
-* Replace `events` getters with the new `listeners` getter
-
-```diff
-- get events() {
-+ get listeners() {
-```
-
 * Replace stringed prototype references with real references
 
 ```diff
@@ -65,6 +59,25 @@ get events() {
     };
 }
 ```
+
+* Replace `events` getters with the new [`listeners` getter](./events#declarative-event-listeners)
+
+```diff
+- get events() {
++ get listeners() {
+```
+
+* Replace the `prop` helper with a [property descriptor]([Declare a property](./properties-and-attributes#declare-a-property))
+
+```diff
+get properies() {
+    return {
+-        name: prop(String).default('Hello').observe('onNameChanged'),
++        name: { types: [String], defaultValue: 'Hello', observers: [this.onNameChanged] }
+    };
+}
+```
+
 * Replace `trigger` calls
 
 ```diff
