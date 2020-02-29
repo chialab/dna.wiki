@@ -106,3 +106,5 @@ get events() {
 -app.node.setAttribute('title', 'Web Components');
 +app.setAttribute('title', 'Web Components');
 ```
+
+* Life cycle hook invokations have been align with specification: now the `attributeChangedCallback` is called on every `setAttribute` even if the new value is the same of the old one, as well as `connectedCallback` is invoked on `appendChild` event if the node is already the last of the parent.
