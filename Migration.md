@@ -26,6 +26,8 @@ You can also use module alias in your bundler ([webpack](https://webpack.js.org/
 * Component `trigger` method has been deprecated in favour of the `dispatchEvent` method and will log a warn in the console
 * Component `delegate` method has been deprecated in favour of the `delegateEventListener` method and will log a warn in the console
 * Component `undelegate` method has been deprecated in favour of the `undelegateEventListener` method and will log a warn in the console
+* Component `observeProperty` method has been deprecated in favour of the `observe` method and will log a warn in the console
+* Component `unobserveProperty` method has been deprecated in favour of the `unobserve` method and will log a warn in the console
 
 ### Changes in the compatibility layer
 
@@ -104,6 +106,20 @@ get properies() {
 ```diff
 - this.undelegate('event', 'button' , listener);
 + this.undelegateEventListener('event', 'button' , listener);
+```
+
+* Replace `observeProperty` calls with `observe`
+
+```diff
+- this.observeProperty('name', () => {});
++ this.observe('name', () => {});
+```
+
+* Replace `unobserveProperty` calls with `unobserve`
+
+```diff
+- this.unobserveProperty('name', () => {});
++ this.unobserve('name', () => {});
 ```
 
 * Convert `template` getter to `render` method
