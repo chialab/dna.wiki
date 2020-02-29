@@ -72,8 +72,15 @@ get events() {
 ```diff
 get properies() {
     return {
--        name: prop(String).default('Hello').observe('onNameChanged'),
-+        name: { types: [String], defaultValue: 'Hello', observers: [this.onNameChanged] }
+-        name: prop(String).default('Hello').observe('onNameChanged').dispatch('changename'),
++        name: {
++           types: [String],
++           defaultValue: 'Hello',
++           observers: [
++               this.onNameChanged,
++               (oldValue, newValue) => this.dispatchEvent('changename', { oldValue, newValue })
++           ]
++        },
     };
 }
 ```
