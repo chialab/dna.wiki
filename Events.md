@@ -4,7 +4,7 @@ Since Web Components are just `HTMLElement` extensions, events handling is compl
 
 ### Using the decorator
 
-[Todo]
+[TO DO]
 
 ### Declarative event listeners
 

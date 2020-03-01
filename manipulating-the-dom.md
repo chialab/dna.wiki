@@ -50,10 +50,6 @@ parent.appendChild(child);
 
 </aside>
 
-## Working with events
-
-[TO DO]
-
 ## Setting `innerHTML`
 
 Since DNA render cycle is responsible for Custom Element's life cycle support in old browser, directly setting the `innerHTML` to an element can lead to unespected behavior. You should always consider to use the `html` helper coombine with the `render` method, but where it is not possible remember to invoke the `upgrade` method to the root of the change:
@@ -73,13 +69,5 @@ upgrade(element);
 ```
 
 ## Integration with a third party library
-
-[TO DO]
-
-## Environment
-
-The `DOM` namespace exposes all necessary method to update the DOM tree of a Document. Some environments (like Node.js or NativeScript) does not have a global DOM implementation, so we need to [modify the namespace](./adapters) in order to make DNA working.
-
-### Native elements
 
 [TO DO]
