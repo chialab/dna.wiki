@@ -291,6 +291,69 @@ It upgrades all custom elements in a subtree even before they are connected to t
 
 <hr />
 
+<strong id="ce_emulate_lifecycle"><code>constant</code>  CE_EMULATE_LIFECYCLE</strong>
+
+
+
+<p>
+
+A symbol which identify emulated custom elements.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>Symbol</pre>
+
+
+
+
+<hr />
+
+<strong id="iscustomelement"><code>constant</code>  isCustomElement</strong>
+
+
+
+<p>
+
+Check if a node is a custom element.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(node: Element): node is <a href="#customelement">CustomElement</a></pre>
+
+
+
+
+<hr />
+
+<strong id="shouldemulatelifecycle"><code>constant</code>  shouldEmulateLifeCycle</strong>
+
+
+
+<p>
+
+Check if a node require emulated life cycle.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>(node: Element): node is <a href="#customelement">CustomElement</a></pre>
+
+
+
+
+<hr />
+
 <strong id="define"><code>constant</code>  define</strong>
 
 
@@ -424,9 +487,6 @@ It also handle element life cycle for custom elements unless otherwise specified
     setAttribute(element: Element, qualifiedName: string, value: string): void;
     removeAttribute(element: Element, qualifiedName: string): void;
     matches(element: Element, selectorString: string): boolean;
-    isConnected(target: Node|null): boolean;
-    connect(node: Node): void;
-    disconnect(node: Node): void;
 }</pre>
 
 
@@ -450,6 +510,27 @@ useless changes in the tree and to mantain or update the state of compatible Nod
 <strong>Type:</strong>
 
 <pre>(root: HTMLElement, input: <a href="#template">Template</a>, scope?: <a href="#scope">Scope</a>|undefined, filter?: <a href="#templatefilter">TemplateFilter</a>|undefined): void|Node|Node[]</pre>
+
+
+
+
+<hr />
+
+<strong id="ce_symbol"><code>constant</code>  CE_SYMBOL</strong>
+
+
+
+<p>
+
+A symbol which identify custom elements.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>unique Symbol</pre>
 
 
 
@@ -1053,19 +1134,67 @@ All DNA components **must** extends this class.
 
 <hr />
 
-<strong id="templatefilter"><code>type</code>  TemplateFilter</strong>
+<strong id="scope"><code>type</code>  Scope</strong>
 
 <p>
 
-A filter function signature for template items.
+A scope interface.
 
 </p>
 
 
 
-<pre>(item: <a href="#templateitem">TemplateItem</a>): boolean</pre>
+<pre>HTMLElement & <a href="#scopevalues">ScopeValues</a></pre>
 
 
+
+
+<hr />
+
+<strong id="customelement"><code>type</code>  CustomElement</strong>
+
+<p>
+
+The basic Custom Element interface.
+It's a Custom Element, but with some extra useful method.
+
+</p>
+
+
+
+<pre>T & {
+    is: string|undefined;
+    properties?: {
+        [key: string]: <a href="#classfielddescriptor">ClassFieldDescriptor</a>;
+    };
+    listeners?: {
+        [key: string]: <a href="#delegatedeventcallback">DelegatedEventCallback</a>;
+    };
+    template?: HTMLTemplateElement;
+    adoptedStyleSheets?: CSSStyleSheet[];
+    constructor(node?: T, properties?: {
+        [key: string]: any;
+    }): <a href="#customelement">CustomElement</a>&lt;T&gt;;
+    constructor(properties?: {
+        [key: string]: any;
+    }): <a href="#customelement">CustomElement</a>&lt;T&gt;;
+    connectedCallback(): void;
+    disconnectedCallback(): void;
+    attributeChangedCallback(attributeName: string, oldValue: null|string, newValue: null|string): void;
+    propertyChangedCallback(propertyName: string, oldValue: any, newValue: any): void;
+    render(): <a href="#template">Template</a>;
+    forceUpdate(): void;
+    observe(propertyName: string, callback: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
+    unobserve(propertyName: string, callback: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
+    dispatchEvent(event: Event): boolean;
+    dispatchEvent(event: string, detail?: CustomEventInit, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean;
+    delegateEventListener(event: string, selector: string|null, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
+    undelegateEventListener(event?: string, selector?: string|null, callback?: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
+}</pre>
+
+<strong>See also</strong>
+
+* [W3C specification][https://w3c.github.io/webcomponents/spec/custom/](https://w3c.github.io/webcomponents/spec/custom/).
 
 
 <hr />
@@ -1228,23 +1357,6 @@ A list of template items.
 
 <hr />
 
-<strong id="scope"><code>type</code>  Scope</strong>
-
-<p>
-
-A scope interface.
-
-</p>
-
-
-
-<pre>HTMLElement & <a href="#scopevalues">ScopeValues</a></pre>
-
-
-
-
-<hr />
-
 <strong id="scopevalues"><code>type</code>  ScopeValues</strong>
 
 
@@ -1260,50 +1372,19 @@ A scope interface.
 
 <hr />
 
-<strong id="customelement"><code>type</code>  CustomElement</strong>
+<strong id="templatefilter"><code>type</code>  TemplateFilter</strong>
 
 <p>
 
-The basic Custom Element interface.
-It's a Custom Element, but with some extra useful method.
+A filter function signature for template items.
 
 </p>
 
 
 
-<pre>T & {
-    is: string|undefined;
-    properties?: {
-        [key: string]: <a href="#classfielddescriptor">ClassFieldDescriptor</a>;
-    };
-    listeners?: {
-        [key: string]: <a href="#delegatedeventcallback">DelegatedEventCallback</a>;
-    };
-    template?: HTMLTemplateElement;
-    adoptedStyleSheets?: CSSStyleSheet[];
-    constructor(node?: T, properties?: {
-        [key: string]: any;
-    }): <a href="#customelement">CustomElement</a>&lt;T&gt;;
-    constructor(properties?: {
-        [key: string]: any;
-    }): <a href="#customelement">CustomElement</a>&lt;T&gt;;
-    connectedCallback(): void;
-    disconnectedCallback(): void;
-    attributeChangedCallback(attributeName: string, oldValue: null|string, newValue: null|string): void;
-    propertyChangedCallback(propertyName: string, oldValue: any, newValue: any): void;
-    render(): <a href="#template">Template</a>;
-    forceUpdate(): void;
-    observe(propertyName: string, callback: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
-    unobserve(propertyName: string, callback: <a href="#classfieldobserver">ClassFieldObserver</a>): void;
-    dispatchEvent(event: Event): boolean;
-    dispatchEvent(event: string, detail?: CustomEventInit, bubbles?: boolean, cancelable?: boolean, composed?: boolean): boolean;
-    delegateEventListener(event: string, selector: string|null, callback: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
-    undelegateEventListener(event?: string, selector?: string|null, callback?: <a href="#delegatedeventcallback">DelegatedEventCallback</a>): void;
-}</pre>
+<pre>(item: <a href="#templateitem">TemplateItem</a>): boolean</pre>
 
-<strong>See also</strong>
 
-* [W3C specification][https://w3c.github.io/webcomponents/spec/custom/](https://w3c.github.io/webcomponents/spec/custom/).
 
 
 <hr />
