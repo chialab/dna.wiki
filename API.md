@@ -478,10 +478,10 @@ It also handle element life cycle for custom elements unless otherwise specified
     createElementNS(namespaceURI: string, tagName: string): Element;
     createTextNode(data: string): Text;
     createEvent(typeArg: string, eventInitDict?: CustomEventInit&lt;any&gt;): CustomEvent&lt;any&gt;;
-    appendChild&lt;T_1 extends Node&gt;(parent: Element, newChild: T_1): T_1;
-    removeChild&lt;T_2 extends Node&gt;(parent: Element, oldChild: T_2): T_2;
-    insertBefore&lt;T_3 extends Node&gt;(parent: Element, newChild: T_3, refChild: Node|null): T_3;
-    replaceChild&lt;T_4 extends Node&gt;(parent: Element, newChild: Node, oldChild: T_4): T_4;
+    appendChild&lt;T_1 extends Node&gt;(parent: Element, newChild: T_1, slot?: boolean): T_1;
+    removeChild&lt;T_2 extends Node&gt;(parent: Element, oldChild: T_2, slot?: boolean): T_2;
+    insertBefore&lt;T_3 extends Node&gt;(parent: Element, newChild: T_3, refChild: Node|null, slot?: boolean): T_3;
+    replaceChild&lt;T_4 extends Node&gt;(parent: Element, newChild: Node, oldChild: T_4, slot?: boolean): T_4;
     getAttribute(element: Element, qualifiedName: string): string|null;
     hasAttribute(element: Element, qualifiedName: string): boolean;
     setAttribute(element: Element, qualifiedName: string, value: string): void;
@@ -1306,7 +1306,7 @@ It can be a node, a Hyper or Interpolate function or a primitive value.
 
 
 
-<pre>Element|Text|<a href="#hypernode">HyperNode</a>|string|number|boolean|undefined|null</pre>
+<pre>Element|Text|Node|<a href="#hypernode">HyperNode</a>|string|number|boolean|undefined|null</pre>
 
 
 
