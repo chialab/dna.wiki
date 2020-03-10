@@ -7,7 +7,7 @@ Since Web Components are just `HTMLElement` extensions, events handling is compl
 Some class methods can be bound to an event listener with the `listener` decorator. You can also delegate events giving a valid selector to the listener object:
 
 ```ts
-import { Component, define , listener} from '@chialab/dna';
+import { Component, define, listener} from '@chialab/dna';
 
 class MyForm extends Component {
     @listener({ event: 'click', passive: true })
