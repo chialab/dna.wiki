@@ -28,7 +28,7 @@ All methods inherit the prototype signature with the context node as first argum
 | `hasAttribute(qualifiedName)` | `hasAttribute(element, qualifiedName)` |
 | `setAttribute(qualifiedName, value)` | `setAttribute(element, qualifiedName, value)` |
 | `removeAttribute(qualifiedName)` | `removeAttribute(element, qualifiedName)` |
-| `dispatchEvent(event)` | `dispatchEvent(element, event)` or `dispatchEvent(element, eventName, detail, bubbles, cancelable, composed)` |
+| `dispatchEvent(event)` | `dispatchEvent(element, event)` |
 | `matches(selector)` | `matches(element, selector)` |
 
 <aside class="note">
