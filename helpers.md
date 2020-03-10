@@ -123,3 +123,30 @@ interpolate(`Hello, my name is {{firstName.toUpperCase()}} and I'm {{age * 2}} y
 Since the `interpolate` method generates a function which evaluate any script inside the interpolation symbols, you must make sure it is safe code. Furthemore, interpolated scripts will not be transpiled by Babel or any other transpiler, so any unsupported syntax by the browser will throw a `SyntaxError`.
 
 </aside>
+
+## Creating an adapter
+
+An adapter is a compatibility layer between DNA and the environment where it runs. Since DNA is completely based on the DOM, in order to create an adapter we need to replace the methods of the `DOM` namespace:
+
+```ts
+import { DOM } from '@chialab/dna';
+
+Object.assign(DOM, {
+    window: myCustomWindow,
+    document: myCustomDocument,
+    createElement(tagName: string, options?: ElementCreationOptions): Element { ... },
+    createElementNS(namespaceURI: string, tagName: string): Element { ... },
+    createTextNode(data: string): Text { ... },
+    createEvent(typeArg: string, eventInitDict?: CustomEventInit): CustomEvent { ... },
+    appendChild(parent: Element, newChild: Node): Node { ... },
+    removeChild(parent: Element, oldChild: Node): Node { ... },
+    insertBefore(parent: Element, newChild: Node, refChild: Node | null): Node { ... },
+    replaceChild(parent: Element, newChild: Node, oldChild: Node): Node { ... },
+    getAttribute(element: Element, qualifiedName: string): string | null { ... },
+    hasAttribute(element: Element, qualifiedName: string): boolean { ... },
+    setAttribute(element: Element, qualifiedName: string, value: string): void { ... },
+    removeAttribute(element: Element, qualifiedName: string) { ... },
+    matches(element: Element, selectorString: string): boolean { ... },
+    dispatchEvent(element: Node, event: Event): boolean { ... },
+});
+```
