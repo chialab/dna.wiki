@@ -70,4 +70,27 @@ upgrade(element);
 
 ## Integration with a third party library
 
-[TO DO]
+Sometimes you need to encapsulate in DNA another UI library, like [Mapbox](https://github.com/mapbox/mapbox-gl-js) or [Pickr](https://github.com/Simonwep/pickr). Since DNA components are just HTML nodes, the integration is possible using the element context as library param:
+
+```ts
+import { Component, define } from '@chialab/dna';
+import Pickr from '@simonwep/pickr';
+
+export class ColorPicker extends Component {
+    private pickr: Pickr;
+
+    connectedCallback() {
+        super.connectedCallback();
+        this.pickr = new Pickr({
+            el: this,
+        });
+    }
+
+    disconnectedCallback() {
+        this.pickr.destroyAndRemove();
+        super.disconnectedCallback();
+    }
+}
+
+define('color-picker', ColorPicker);
+```
