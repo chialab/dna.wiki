@@ -1,10 +1,20 @@
 # Get started
 
-The recommended way to use DNA is to setup an ES7 project with Babel or TypeScript.
+The recommended way to use DNA is to setup an ES7 project with Babel or TypeScript which has a lot of life saver features like modules, decorators and typechecking, but it can also work without transpilers and bundlers directly in the browser.
 
-DNA can also work without transpilers and bundlers, but a lot of life saver features like modules, decorators and typechecking could not be available in the environment. Anyway, if you know what you are doing, DNA can be used directly in the browser thanks to the [CDN](https://unpkg.com/@chialab/dna) provided by [Unpkg](https://unpkg.com/) project.
+### Use a CDN
 
-## Setup
+You can use DNA via CDN thanks to the [Unpkg](https://unpkg.com/) project, which exposes a global `DNA` namespace if fetched via script tag, or the ES module with `?module` param:
+
+```html
+<script src="https://unpkg.com/@chialab/dna"></script>
+```
+
+```ts
+import { Component, define } from 'https://unpkg.com/@chialab/dna?module';
+```
+
+### Setup a bundler
 
 The DNA environment is pretty simple and common (if you are familiar with other libraries like React, Angular, LitElement etc.):
 
