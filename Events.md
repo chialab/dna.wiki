@@ -4,11 +4,29 @@ Since Web Components are just `HTMLElement` extensions, events handling is compl
 
 ### Using the decorator
 
-[TO DO]
+Some class methods can be bound to an event listener with the `listener` decorator. You can also delegate events giving a valid selector to the listener object:
+
+```ts
+import { Component, define , listener} from '@chialab/dna';
+
+class MyButton extends Component {
+    @listener({ event: 'click' });
+    onClick(event) {
+        event.preventDefault();
+    }
+
+    @listener({ event: 'input', selector: '[name="age"]' });
+    onInputAge(event, target) {
+        console.log(target.value);
+    }
+}
+
+define('my-button', MyButton, { extends: 'button' });
+```
 
 ### Declarative event listeners
 
-You can declare event listeners on a component using the `listeners` property:
+You can also declare event listeners on a component using the `listeners` accessor, if you won't/can't use decorators:
 
 ```ts
 import { Component, define } from '@chialab/dna';
@@ -16,12 +34,17 @@ import { Component, define } from '@chialab/dna';
 class MyButton extends Component {
     get listeners() {
         return {
-            click: this.onClick,
+            'click': this.onClick,
+            'input [name="age"]': this.onInputAge,
         };
     };
 
     onClick(event) {
         event.preventDefault();
+    }
+
+    onInputAge(event, target) {
+        console.log(target.value);
     }
 }
 
