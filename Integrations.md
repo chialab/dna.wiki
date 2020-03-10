@@ -39,7 +39,11 @@ export class DNAMap extends Component {
 define('dna-map', DNAMap);
 ```
 
-`$ wca analyze src/dna-map.ts`
+Run:
+
+```sh
+$ wca analyze src/dna-map.ts
+```
 
 ```md
 # dna-map
@@ -64,7 +68,41 @@ A map component based on mapbox-gl.
 
 #### Storybook
 
-[TO DO]
+Storybook is a fantastic tool for components development: you can create samples for your elements, provide a documentation and an API reference, run accessibility tests and more. Since version 5.6, it also supports Web Components.
+
+Use `npx` (installed with Node) to setup the project and follow the [official guide](https://storybook.js.org/docs/basics/introduction/):
+
+```sh
+$ npx -p @storybook/cli sb init -t web_components
+```
+
+Storybook is compatible with the Web Components Analyzer JSON output in order to beautifilly works with the [docs addon](https://github.com/storybookjs/storybook/tree/master/addons/docs):
+
+* Generate a JSON report:
+
+```sh
+$ wca analyze src --format json --outFile custom-elements.json
+```
+
+* Import `custom-elements.json` in the Storybook preview file:
+
+**.storybook/preview.js**
+```ts
+import { setCustomElements } from '@storybook/web-components';
+import customElements from '../custom-elements.json';
+
+setCustomElements(customElements);
+```
+
+* Add the properties table to the documentation page:
+
+**my-card.stories.mdx**
+
+```mdx
+import { Props } from '@storybook/addon-docs/blocks';
+
+<Props of="my-card" />
+```
 
 ### Typescript JSX IntrinsicElements
 
