@@ -1,6 +1,6 @@
 # Life cycle
 
-DNA Components follow the Custom Element life cycle specification, with the addition of the `propertyChangedCallback` and `render` methods. The complete list of methods is:
+DNA components follow the Custom Element life cycle specification, with the addition of the `propertyChangedCallback` and `render` methods. The complete list of methods is:
 * [connectedCallback](#connectedcallback)
 * [disconnectedCallback](#disconnectedcallback)
 * [attributeChangedCallback](#attributechangedcallback)

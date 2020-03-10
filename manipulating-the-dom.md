@@ -33,7 +33,7 @@ All methods inherit the prototype signature with the context node as first argum
 
 <aside class="note">
 
-Please note that all DNA Components already wrap those methods with the `DOM` helper, so if you are appending or removing children from a component you can directly use the prototyped `appendChild` and `removeChild` methods:
+Please note that all DNA components already wrap those methods with the `DOM` helper, so if you are appending or removing children from a component you can directly use the prototyped `appendChild` and `removeChild` methods:
 
 ```ts
 import { DOM } from '@chialab/dna';
