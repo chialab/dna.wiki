@@ -10,12 +10,12 @@ Some class methods can be bound to an event listener with the `listener` decorat
 import { Component, define , listener} from '@chialab/dna';
 
 class MyButton extends Component {
-    @listener({ event: 'click' });
+    @listener({ event: 'click' })
     onClick(event) {
         event.preventDefault();
     }
 
-    @listener({ event: 'input', selector: '[name="age"]' });
+    @listener({ event: 'input', selector: '[name="age"]' })
     onInputAge(event, target) {
         console.log(target.value);
     }
