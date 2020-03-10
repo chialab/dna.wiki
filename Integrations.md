@@ -68,4 +68,29 @@ A map component based on mapbox-gl.
 
 ### Typescript JSX IntrinsicElements
 
-[TO DO]
+TypeScript supports JSX syntax, and it is able to provide typechecking and hints for component properties automatically if you use class constructors as tag name:
+
+```ts
+import { render } from '@chialab/dna';
+import { MyCard } from './my-card';
+
+render(document.body, <MyCard firstName="Alan" age={24} />);
+```
+
+But how does it work with defined custom elements? It is possibile to declare `IntrinsicElements` in order to bind element's tag name with its prototype:
+
+```ts
+import { Component, define } from '@chialab/dna';
+
+class MyCard extends Component {
+    ...
+}
+
+define('my-card', MyCard);
+
+declare namespace JSX {
+    interface IntrinsicElements {
+        'my-card': MyCard;
+    }
+}
+```
