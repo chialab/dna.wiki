@@ -1,7 +1,7 @@
 DNA is a component library which aims to provide a temporarary interface to define Web Components in a simple, light and declarative way until browsers support is complete. Instead of requiring heavy polyfills in order to work in all browsers, DNA's philosophy is to use its template engine to handle Custom Elements life cycle and Shadow DOM flexibility, resulting more efficient, reliable and light.
 
 ```ts
-import { Component, define, html, property, listener, render } from '@chialab/dna';
+import { Component, define, html, property, render } from '@chialab/dna';
 
 class HelloWorld extends Component {
     static get observedAttributes() {
@@ -12,15 +12,6 @@ class HelloWorld extends Component {
     @property()
     name = '';
 
-    // delegate an event
-    @listener({
-        event: 'change',
-        selector: 'input[name="firstName"]'
-    })
-    setName(event, target) {
-        this.name = target.value;
-    }
-
     render() {
         return html`
             <input name="firstName" value="${this.name}" />
@@ -29,10 +20,10 @@ class HelloWorld extends Component {
     }
 }
 
-// link the Component class to a tag
+// link the component class to a tag
 define('hello-world', HelloWorld);
 
-// render the Component
+// render the component
 render(document.body, new HelloWorld);
 ```
 
@@ -46,7 +37,7 @@ Then use the element in your HTML:
 
 ### Web Components Design
 
-DNA does not introduce any custom pattern for Component definitions, since it is based on the standard Custom Elements specifications, so the life cycle is almost the same, with some helper methods.
+DNA does not introduce any custom pattern for component definitions, since it is based on the standard Custom Elements specifications, so the life cycle is almost the same, with some helper methods.
 
 ### Fast and reliable
 

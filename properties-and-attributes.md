@@ -73,7 +73,7 @@ You can still set or update component's property value via attributes even when 
 
 The initial value of the property. This will not trigger a `propertyChangedCallback` but it will update the bound attribute.
 
-<aside class="tip">
+<aside class="note">
 
 If you are using class fields, probably you won't use this configuration key.
 
@@ -91,7 +91,7 @@ A custom validation function for the property value. If the method returns a fal
 
 A function invoked each time the property had been updated. It receives the new value as first argument and the previous property value as second argument.
 
-<aside class="tip">
+<aside class="note">
 
 You can also pass an array of property observers using the **observers** configuration key instead of **observe**.
 

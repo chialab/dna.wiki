@@ -32,9 +32,9 @@ You can also use module alias in your bundler ([webpack](https://webpack.js.org/
 ### Changes in the compatibility layer
 
 * Removing a node from the document will not remove its event listeners
-* Some Event validation error messages have been changed
-* Some Component constructor error messages have been changed
-* Some Property validation error messages have been changed
+* Some event validation error messages have been changed
+* Some component constructor error messages have been changed
+* Some properties validation error messages have been changed
 
 ## Migration
 

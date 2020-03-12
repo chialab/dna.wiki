@@ -1,8 +1,8 @@
 # Events
 
-Since Web Components are just `HTMLElement` extensions, events handling is completly delegated to the DOM implementation, so you can use `addEventListener` and `removeEventListener` to properly setup a callback. DNA add some extra features like declarative event listener declarations and delegation, and a special decorator for Component methods.
+Since Web Components are just `HTMLElement` extensions, events handling is completly delegated to the DOM implementation, so you can use `addEventListener` and `removeEventListener` to properly setup a callback. DNA add some extra features like declarative event listener declarations and delegation, and a special decorator for component methods.
 
-### Using the decorator
+## Using the decorator
 
 Some class methods can be bound to an event listener with the `listener` decorator. You can also delegate events giving a valid selector to the listener object:
 
@@ -24,7 +24,7 @@ class MyForm extends Component {
 define('my-form', MyForm, { extends: 'form' });
 ```
 
-### Declarative event listeners
+## Declarative event listeners
 
 You can also declare event listeners on a component using the `listeners` accessor, if you won't/can't use decorators:
 
@@ -78,9 +78,9 @@ Please refer to the [addEventListener](https://developer.mozilla.org/it/docs/Web
 
 </aside>
 
-### Template listeners
+## Template listeners
 
-Listeners can be added via a template attribute named as the event with the `on` perfix:
+Listeners can be added via a template attribute named as the event with the `on` prefix:
 
 ```ts
 import { Component, html define } from '@chialab/dna';
@@ -99,7 +99,7 @@ class MyHeader extends Component {
 define('my-header', MyHeader, { extends: 'header' });
 ```
 
-### Delegation
+## Delegation
 
 DNA supports event delegation for both imperatively and declaratively declarations. The listener callback will receive the original fired event as first argument and the matched target as second argument.
 
@@ -180,7 +180,7 @@ button.dispatchEvent('sendEmail',
 );
 ```
 
-#### Async dispatch
+## Async dispatch
 
 With DNA, you can also dispatch events and await a `Promise` which resolves when all async listeners are completed:
 
@@ -208,7 +208,7 @@ paginator.addEventListener('fetch', (event) => {
 });
 ```
 
-<aside class="tip">
+<aside class="note">
 
 This is useful for events based communication with other components.
 

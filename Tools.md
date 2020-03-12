@@ -1,4 +1,4 @@
-# Integrations
+# Tools
 
 A list of tools and how-to that will improve your experience with DNA.
 

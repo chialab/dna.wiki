@@ -21,9 +21,9 @@ All methods inherit the prototype signature with the context node as first argum
 | `Element.prototype` | `DOM` helper |
 | :------------------- | :------------ |
 | `appendChild(newChild)` | `appendChild(parent, newChild)` |
-| `removeChild(newChild)` | `removeChild(parent, newChild)` |
-| `insertBefore(newChild, refChild)` | `removeChild(parent, newChild, refChild)` |
-| `replaceChild(newChild, oldChild)` | `removeChild(parent, newChild, oldChild)` |
+| `removeChild(oldChild)` | `removeChild(parent, oldChild)` |
+| `insertBefore(newChild, refChild)` | `insertBefore(parent, newChild, refChild)` |
+| `replaceChild(newChild, oldChild)` | `replaceChild(parent, newChild, oldChild)` |
 | `getAttribute(qualifiedName)` | `getAttribute(element, qualifiedName)` |
 | `hasAttribute(qualifiedName)` | `hasAttribute(element, qualifiedName)` |
 | `setAttribute(qualifiedName, value)` | `setAttribute(element, qualifiedName, value)` |
@@ -68,7 +68,7 @@ element.innerHTML = `<article>
 upgrade(element);
 ```
 
-## Integration with a third party library
+## Integration with third party libraries
 
 Sometimes you need to encapsulate in DNA another UI library, like [Mapbox](https://github.com/mapbox/mapbox-gl-js) or [Pickr](https://github.com/Simonwep/pickr). Since DNA components are just HTML nodes, the integration is possible using the element context as library param:
 

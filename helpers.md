@@ -4,7 +4,7 @@ The DNA module exports a set of useful methods too. Sometimes those methods are 
 
 ## get
 
-Like the [`CustomElementRegistry.get`](https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry/get) method, it returns the Component constructor defined for a given tag:
+Like the [`CustomElementRegistry.get`](https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry/get) method, it returns the component constructor defined for a given tag:
 
 ```ts
 import { Component, define, get } from '@chialab/dna';
@@ -18,7 +18,7 @@ get('x-element') // -> XElement
 
 ## whenDefined
 
-Like the [`CustomElementRegistry.whenDefined`](https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry/whenDefined) method, it returns a Promise that resolves once a Component has been defined with the name:
+Like the [`CustomElementRegistry.whenDefined`](https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry/whenDefined) method, it returns a Promise that resolves once a component has been defined with the name:
 
 ```ts
 import { whenDefined } from '@chialab/dna';
@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
 
 ## extend
 
-This function extends a native `HTMLElement` constructor with all DNA Component capabilities. This is useful to extend native constructors instead of using the default `Component` class:
+This function extends a native `HTMLElement` constructor with all DNA prototype capabilities. This is useful to extend native constructors instead of using the default `Component` class:
 
 ```ts
 import { extend, DOM } from '@chialab/dna';

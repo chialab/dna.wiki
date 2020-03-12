@@ -1,10 +1,8 @@
 # Templates
 
-Templates are the main part of a Component definition because they are used to render the Component's state as well as instantiate and update child elements. Furthemore, templates can be used also outside the Component definition in order to split and reuse partials.
+Templates are the main part of a component definition because they are used to render the state as well as instantiate and update child elements. During a render cycle, DNA uses an in-place DOM diffing algorithm to check which nodes are to update, create or remove. In order to efficiently compare DOM nodes, templates cannot be plain HTML strings. Use the `render` method and the `html` helper to return the template for the element:
 
-You can set a template function for a Component defining the `template` property:
-
-```ts
+```tsx
 import { Component, html, define } from '@chialab/dna';
 
 class MyElement extends Component {
@@ -16,27 +14,40 @@ class MyElement extends Component {
 define('my-element', MyElement);
 ```
 
-During a render cycle, DNA uses an in-place DOM diffing algorithm to check which nodes are to update, create or remove. In order to efficiently compare DOM nodes, templates cannot be plain HTML strings. They need to be modeled through the [`h`](./API#h) helper, a method which is used to describe elements and texts:
+### Using JSX
 
-```ts
-h('ul', { 'class': 'list' },
-    h('li', { 'class': 'listitem' }, 'Item 1'),
-    h('li', { 'class': 'listitem' }, 'Item 2'),
-    h('li', { 'class': 'listitem' }, 'Item 3')
-)
+If you familiar with JSX, you can also use it since DNA templates are 100% compatible with JSX transpiled output:
+
+```tsx
+import { Component, h, define } from '@chialab/dna';
+
+class MyElement extends Component {
+    render() {
+        return <h1>Hello world!</h1>;
+    }
+}
+
+define('my-element', MyElement);
 ```
 
-<aside class="note">
+Please rember to configure the `@babel/plugin-transform-react-jsx` in roder to use the DNA's `h` and `Fragment` helpers:
 
-Are you familiar with JSX? Yes, DNA templates are 100% compaitible with JSX transpiled output.
+```json
+{
+    "plugins": [
+        ["@babel/plugin-transform-react-jsx", {
+            "pragma": "h",
+            "pragmaFrag": "Fragment",
+        }]
+    ]
+}
+```
 
-</aside>
+### Using template tags
 
-### Using `<template>` tags
+Unless you are using JSX, writing and maintaining templates like the example above can be pain. Since a computational performance problem should not be a problem for a components author, DNA template can be created using template strings or `<template>` nodes interpolation. Anyway, each of this solutions internally uses the `h` helper so they are 100% equivalent.
 
-Unless you are using JSX, writing and manteining templates like the example above can be pain. Since a computational performance problem should not be a problem for a components author, DNA template can be created using template strings or `<template>` nodes interpolation. Anyway, each of this solutions internally uses the `h` helper so they are 100% equivalent.
-
-If the `template` property is not defined, the DNA Component will try to automatically detect a `<template>` tag in the document with the same `name`:
+If the `template` property is not defined, the DNA component will try to automatically detect a `<template>` tag in the document with the same `name`:
 
 ```ts
 define('my-element', MyElement);
@@ -372,9 +383,9 @@ Now, every "soft" child of the `<article is="my-article">` element is rendered i
 
 ```html
 <article is="my-article">
-    <h1>Title</h1>
-    <img src="..." />
-    <p>Body</p>
+    <h1>How to use DNA</h1>
+    <img src="https://placekitten.com/300/200" />
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing <em>elit</em>.</p>
 </article>
 ```
 
@@ -383,9 +394,9 @@ results
 ```html
 <article is="my-article">
     <div class="layout-body">
-        <h1>Title</h1>
-        <img src="..." />
-        <p>Body</p>
+        <h1>How to use DNA</h1>
+        <img src="https://placekitten.com/300/200" />
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing <em>elit</em>.</p>
     </div>
 </article>
 ```
@@ -412,10 +423,10 @@ Update the HTML sample adding `<h1>` to the `title` slot.
 
 ```diff
 <article is="my-article">
--    <h1>Title</h1>
-+    <h1 slot="title">Title</h1>
-    <img src="..." />
-    <p>Body</p>
+-    <h1>How to use DNA</h1>
++    <h1 slot="title">How to use DNA</h1>
+    <img src="https://placekitten.com/300/200" />
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing <em>elit</em>.</p>
 </article>
 ```
 
@@ -424,18 +435,18 @@ Now the resulting DOM would be:
 ```html
 <article is="my-article">
     <div class="layout-header">
-        <h1>Title</h1>
+        <h1>How to use DNA</h1>
     </div>
     <div class="layout-body">
-        <img src="..." />
-        <p>Body</p>
+        <img src="https://placekitten.com/300/200" />
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing <em>elit</em>.</p>
     </div>
 </article>
 ```
 
 ## Keyed elements
 
-DNA optimizes rendering re-using elements when possible, comparing the tag name for elements, content for text nodes and constructor for components. Sometimes, you may prefer re-create a node instead of resusing the previous one. In this cases, you can use the `key` attribute to define an unique slug for the component that will be used for comparisons.
+DNA optimizes rendering re-using elements when possible, comparing the tag name for elements, content for text nodes and constructor for components. Sometimes, you may prefer re-create a node instead of reusing the previous one. In this cases, you can use the `key` attribute to define an unique slug for the component that will be used for comparisons.
 
 ```ts
 html`

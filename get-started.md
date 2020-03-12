@@ -47,17 +47,17 @@ The DNA environment is pretty simple and common (if you are familiar with other 
     $ npm i @chialab/dna
     ```
 
-## Create and define a Component
+## Create and define a component
 
 DNA components are classes which extends the base HTMLElement with helpers for [templating](./templates), [styling](./styles), [events delegation](./events) and [life cycle](./life-cycle).
 
-Defining a Component means to link a HTML tag with the element's constructor, as described by the Custom Elements specification.
-In this example we are going to use the `define` method to register the Component in the DNA registry:
+Defining a component means to link a HTML tag with the element's constructor, as described by the Custom Elements specification.
+In this example we are going to use the `define` method to register the component in the DNA registry:
 
 ```ts
 import { Component, define, html } from '@chialab/dna';
 
-// create a Component class
+// create a component class
 class HelloWorld extends Component {
     // define a template
     render() {
@@ -98,13 +98,13 @@ define('blog-post', BlogPost, {
 
 In the example above, a new instance of `BlogPost` inherits all class methods and properties, but its `tagName` will be `ARTICLE`.
 
-<aside class="tip">
+<aside class="note">
 
 It also preserve accessibility and usability features: extending the `BUTTON` element will make the component reachable and clickable via keyboard navigation.
 
 </aside>
 
-## Render a Component
+## Render a component
 
 The `render` helper is used by DNA components to generate their templates, but it can be used to add a component or a template in a specific point of the DOM tree, for example to instantiate the root component of your application:
 

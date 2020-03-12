@@ -2,9 +2,9 @@
 
 DNA can render plain `<style>` tags in a template, but what about style encapsulation?
 
-Since components can be extended and stylesheets inherited, we need to be able to scope CSS rules based on the final Component definition. As well as for [slotted templates](./templates#shadow-dom), DNA can replicate the ShadowDOM specifications for styles in order to encapsulate styles which affects only nodes in the local tree.
+Since components can be extended and stylesheets inherited, we need to be able to scope CSS rules based on the final component definition. As well as for [slotted templates](./templates#shadow-dom), DNA can replicate the ShadowDOM specifications for styles in order to encapsulate styles which affects only nodes in the local tree.
 
-<aside class="tip">
+<aside class="note">
 
 You don't need to use DNA's scoped style if you are already using a styling strategy to build and distribuite your CSS files. Other good options are CSS-in-JS, CSS Modules and BEM with styles lazy loading.
 
@@ -132,7 +132,7 @@ Every component node has the `is` attribute populated with the defined name of t
 
 ### Plain CSS
 
-Some bundlers import CSS files in JavaScript as text. In this case, you can use the `cssText` property to inject the style:
+Some bundlers import CSS files in JavaScript and auto-append `<link>` tags. In this case, you have to manually set the scope for your rules:
 
 ```css
 [is='my-card'] .title {
