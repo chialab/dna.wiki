@@ -47,7 +47,7 @@ The DNA environment is pretty simple and common (if you are familiar with other 
     $ npm i @chialab/dna
     ```
 
-## Create and define a component
+## Define a component
 
 DNA components are classes which extends the base HTMLElement with helpers for [templating](./templates), [styling](./styles), [events delegation](./events) and [life cycle](./life-cycle).
 

@@ -1,7 +1,7 @@
 * [Introduction](./home)
 * [Get started](./get-started)
   * [Install](./get-started#get-started)
-  * [Create and define a component](./get-started#create-and-define-a-component)
+  * [Define a component](./get-started#define-a-component)
   * [Extending native elements](./get-started#extending-native-elements)
   * [Render a component](./get-started#render-a-component)
 * [Templates](./templates)
