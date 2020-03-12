@@ -2,7 +2,7 @@
 
 Templates are the main part of a component definition because they are used to render the state as well as instantiate and update child elements. During a render cycle, DNA uses an in-place DOM diffing algorithm to check which nodes are to update, create or remove. In order to efficiently compare DOM nodes, templates cannot be plain HTML strings. Use the `render` method and the `html` helper to return the template for the element:
 
-```tsx
+```ts
 import { Component, html, define } from '@chialab/dna';
 
 class MyElement extends Component {
@@ -18,7 +18,7 @@ define('my-element', MyElement);
 
 If you familiar with JSX, you can also use it since DNA templates are 100% compatible with JSX transpiled output:
 
-```tsx
+```ts
 import { Component, h, define } from '@chialab/dna';
 
 class MyElement extends Component {

@@ -98,7 +98,7 @@ setCustomElements(customElements);
 
 **my-card.stories.mdx**
 
-```tsx
+```ts
 import { Props } from '@storybook/addon-docs/blocks';
 
 <Props of="my-card" />
@@ -108,7 +108,7 @@ import { Props } from '@storybook/addon-docs/blocks';
 
 TypeScript supports JSX syntax, and it is able to provide typechecking and hints for component properties automatically if you use class constructors as tag name:
 
-```tsx
+```ts
 import { render } from '@chialab/dna';
 import { MyCard } from './my-card';
 
