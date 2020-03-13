@@ -10,7 +10,7 @@ $ npm i @chialab/dna jsdom
 
 ```js
 // get the module namespace
-const { Component, DOM, html, define, render } = require('@chialab/dna/dist/adapters/node/dna');
+const { Component, DOM, html, define, render } = require('@chialab/dna/node');
 
 class HelloWorld extends Component {
     render() {
