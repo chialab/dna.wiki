@@ -291,6 +291,27 @@ It upgrades all custom elements in a subtree even before they are connected to t
 
 <hr />
 
+<strong id="ce_symbol"><code>constant</code>  CE_SYMBOL</strong>
+
+
+
+<p>
+
+A symbol which identify custom elements.
+
+</p>
+
+
+
+<strong>Type:</strong>
+
+<pre>unique Symbol</pre>
+
+
+
+
+<hr />
+
 <strong id="ce_emulate_lifecycle"><code>constant</code>  CE_EMULATE_LIFECYCLE</strong>
 
 
@@ -510,27 +531,6 @@ useless changes in the tree and to mantain or update the state of compatible Nod
 <strong>Type:</strong>
 
 <pre>(root: HTMLElement, input: <a href="#template">Template</a>, scope?: <a href="#scope">Scope</a>|undefined, filter?: <a href="#templatefilter">TemplateFilter</a>|undefined): void|Node|Node[]</pre>
-
-
-
-
-<hr />
-
-<strong id="ce_symbol"><code>constant</code>  CE_SYMBOL</strong>
-
-
-
-<p>
-
-A symbol which identify custom elements.
-
-</p>
-
-
-
-<strong>Type:</strong>
-
-<pre>unique Symbol</pre>
 
 
 
@@ -1134,23 +1134,6 @@ All DNA components **must** extends this class.
 
 <hr />
 
-<strong id="scope"><code>type</code>  Scope</strong>
-
-<p>
-
-A scope interface.
-
-</p>
-
-
-
-<pre>HTMLElement & <a href="#scopevalues">ScopeValues</a></pre>
-
-
-
-
-<hr />
-
 <strong id="customelement"><code>type</code>  CustomElement</strong>
 
 <p>
@@ -1351,6 +1334,23 @@ A list of template items.
 
 
 <pre><a href="#templateitem">TemplateItem</a>[]</pre>
+
+
+
+
+<hr />
+
+<strong id="scope"><code>type</code>  Scope</strong>
+
+<p>
+
+A scope interface.
+
+</p>
+
+
+
+<pre>HTMLElement & <a href="#scopevalues">ScopeValues</a></pre>
 
 
 
