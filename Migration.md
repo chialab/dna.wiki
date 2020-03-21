@@ -4,7 +4,7 @@ DNA 3 comes with a compatibility layer with the 2.x version. It is called `compa
 
 ```sh
 $ npm uninstall @dnajs/idom
-$ npm install @chialab/dna
+$ npm install @chialab/dna @chialab/proteins htm
 ```
 
 ```diff
@@ -18,6 +18,7 @@ You can also use module alias in your bundler ([webpack](https://webpack.js.org/
 
 ### Deprecations in the compatibility layer
 
+* `mix` have been deprecated. Import the reference directly from `@chialab/proteins`.
 * Function templates have been deprecated and will log a warn in the console
 * Zero and empty string values are NOT rendered in templates but they will log a warn in the console
 * `events` getter has been deprecated in favour of the `listeners` getter
@@ -47,8 +48,8 @@ This is a list of changes requested to completely migrate to the DNA 3.0 version
 - import { BaseComponent } from '@dnajs/idom';
 + import { Component } from '@chialab/dna';
 
-- class MyElement extends BaseComponent {
-+ class MyElement extends Component {
+- class Card extends BaseComponent {
++ class Card extends Component {
 ```
 
 * Replace stringed prototype references with real references
@@ -136,8 +137,8 @@ get properies() {
 * Remove all `DOM.getNodeComponent`, `DOM.getComponentNode` and `.node` references
 
 ```diff
--DOM.getNodeComponent(document.querySelector('.my-input')).value = 'Web Components';
-+document.querySelector('.my-input').value = 'Web Components';
+-DOM.getNodeComponent(document.querySelector('.x-input')).value = 'Web Components';
++document.querySelector('.x-input').value = 'Web Components';
 -DOM.getComponentNode(app).setAttribute('title', 'Web Components');
 +app.setAttribute('title', 'Web Components');
 -app.node.setAttribute('title', 'Web Components');
