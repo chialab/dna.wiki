@@ -7,12 +7,13 @@ Component's properties are class fields that can be configured with the `propert
 The preferred way to define a property is to use the `property` decorator on a class field declaration:
 
 ```ts
-import { Component, property } from '@chialab/dna';
+import { Component, property, define } from '@chialab/dna';
 
 class Card extends Component {
-    @property()
-    age = null;
+    @property() age = null;
 }
+
+define('x-card', Card);
 ```
 
 In the example above, the `age` field of every `Card` instance is observed.
@@ -20,7 +21,7 @@ In the example above, the `age` field of every `Card` instance is observed.
 Since class fields are supported by TypeScript and they are a proposal for JavaScript (Babel has a plugin for that), properties can be declared with the `properties` getter:
 
 ```ts
-import { Component } from '@chialab/dna';
+import { Component, define } from '@chialab/dna';
 
 class Card extends Component {
     get properties() {
@@ -29,12 +30,14 @@ class Card extends Component {
         };
     }
 }
+
+define('x-card', Card);
 ```
 
 You can also define properties programmatically with the prototyped `defineProperty` method:
 
 ```ts
-import { Component } from '@chialab/dna';
+import { Component, define } from '@chialab/dna';
 
 class Card extends Component {
     get properties() {
@@ -52,12 +55,12 @@ card.defineProperty('age', {
 });
 ```
 
-## Property descriptor
+## Property descriptor
 
 Properties can be configured passing a configuration object to the `property` decorator or as field value in the `properties` dictionary:
 
 ```ts
-import { Component, property } from '@chialab/dna';
+import { Component, property, define } from '@chialab/dna';
 
 class Card extends Component {
     static get observedAttributes() {
@@ -72,6 +75,8 @@ class Card extends Component {
     })
     age = null;
 }
+
+define('x-card', Card);
 ```
 
 <aside class="note">
@@ -90,6 +95,24 @@ You can still set or update component's property value via attributes even when 
 
 </aside>
 
+You can also customize the default converters between attributes and properties with `fromAttribute` and `toAttribute`.
+
+```ts
+@property({
+    type: Date,
+    attribute('birthdate'),
+    fromAttribute(value) {
+        // attribute has been set as timestamp
+        return new Date(parseInt(value));
+    },
+    toAttribute(value) {
+        // set attribute as timestamp
+        return value.getTime().toString();
+    },
+})
+age = null;
+```
+
 ### defaultValue
 
 The initial value of the property. This will not trigger a `propertyChangedCallback` but it will update the bound attribute.
@@ -104,23 +127,74 @@ If you are using class fields, probably you won't use this configuration key.
 
 A list of valid constructors for the property value. If the value is not an instance of the specified constructors, an exception is thrown.
 
-### validate
+### validate
 
 A custom validation function for the property value. If the method returns a falsy value, an exception is thrown.
 
 ### observe
 
-A function invoked each time the property had been updated. It receives the new value as first argument and the previous property value as second argument.
+A function invoked each time the property had been updated. It receives the new value as first argument and the previous property value as second argument:
 
-<aside class="note">
+```ts
+import { Component, property, define } from '@chialab/dna';
+
+class Card extends Component {
+    static get observedAttributes() {
+        return ['age'];
+    }
+
+    @property({
+        type: Number,
+        observe(oldValue, newValue) {
+            console.log(`Happy birthday! You are now ${newValue}`);
+        },
+    })
+    age = null;
+}
+
+define('x-card', Card);
+```
 
 You can also pass an array of property observers using the **observers** configuration key instead of **observe**.
 
-</aside>
+```ts
+@property({
+    type: Number,
+    observers: [
+        function(oldValue, newValue) {
+            console.log(`Happy birthday! You are now ${newValue}`);
+        },
+    ],
+})
+age = null;
+```
 
 ### event
 
-The name of the event to trigger when property had been updated. If `true`, the event name will be composed by the property name with suffix `change` (eg. for the property `age`, the event name will be `agechange`).
+The name of the event to trigger when property had been updated. If `true`, the event name will be composed by the property name with suffix `change` (eg. for the property `age`, the event name will be `agechange`). Also, `oldValue` and `newValue` properties are passed as event detail.
+
+```ts
+import { Component, property, define } from '@chialab/dna';
+
+class Card extends Component {
+    static get observedAttributes() {
+        return ['age'];
+    }
+
+    @property({
+        type: Number,
+        event: true,
+    })
+    age = null;
+}
+
+define('x-card', Card);
+
+const card = new Card();
+card.addEventListener('agechange', (event) => {
+    console.log(`Happy birthday! You are now ${event.detail.newValue}`);
+}):
+```
 
 ### getter
 
@@ -141,9 +215,13 @@ Define a custom setter function for the property. It is invoked *before* propert
 Components have two methods to dynamically add and remove property observers: `observe` and `unobserve`. This methods can be used in the class context (`this.observe(...)`) or externally (`element.observe()`):
 
 ```ts
-import { Component } from '@chialab/idom';
+import { Component, property, define } from '@chialab/idom';
 
-class Card extends Component { ... }
+class Card extends Component {
+    @property({ type: Number }) age;
+}
+
+define('x-card', Card);
 
 const element = new Card();
 const logChanges = (newValue, previousValue) => {
@@ -226,7 +304,7 @@ When the property is bound to an attribute, it will reflect the value to the DOM
 Falsy values (`null`, `undefined`, `false`) will completely remove the attribute from the DOM node, while `true` always set the DOM attribute with empty value. For example:
 
 ```ts
-import { Component, define } from '@chialab/dna';
+import { Component, property, define } from '@chialab/dna';
 
 class Card extends Component {
     static get observedAttributes() {
