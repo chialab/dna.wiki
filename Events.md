@@ -1,60 +1,193 @@
 # Events
 
-There are many ways to declare event listeners in a components library. The [`EventsMixin`](DNA.MIXINS.EventsMixin) opts for a declarative system in the component definition rather than using a template engine (`template` and `render` are concepts of the [`TemplateMixin`](DNA.MIXINS.TemplateMixin)).
+Since Web Components are just `HTMLElement` extensions, events handling is completly delegated to the DOM implementation, so you can use `addEventListener` and `removeEventListener` to properly setup a callback. DNA add some extra features like declarative event listener declarations and delegation.
 
-Using the `events` getter you can define a set of listeners for the component itself or for its children through event delegation.
-```js
-import { BaseComponent, define } from '@dnajs/core';
+## Declarative event listeners
 
-class MyComponent extends BaseComponent {
-    get events() {
+You can declare event listeners on a component using the `listeners` accessor:
+
+```ts
+import { Component, define } from '@chialab/dna';
+
+class Button extends Component {
+    get listeners() {
         return {
-            'click': 'onClick',
-            'dragstart':(ev) => {  },
-            'mousedown .handler': 'onStart',
-            'mouseup .handler[active]': 'onFinish',
-        }
-    }
-
-    onClick(ev) {
-        //
-    }
-
-    onStart(ev, target) {
-        // `target` is a reference to the matched element using the selector.
-        // It is different from the real `ev.target`!
-    }
-
-    onFinish(ev, target) {
-        //
-    }
-}
-
-define('my-component', MyComponent);
-```
-
-The `events` getter returns an Object where keys are event delegation using the syntax `{eventName} {selector}` (when no selector is specified, the event refers to the component itself). Values can be strings (reference to the component prototype) or flying functions.
-
-All listeners receive as first param the original event, while delegated events receive a second param, which is the selected target.
-
-## Dispatch custom events
-
-[`EventsMixin`](DNA.MIXINS.EventsMixin) provides a `trigger` helper to trigger custom events with custom data as `details` property of the event. It is just a wrapper around `CustomEvent` initialization and `Node.prototype.dispatch` method.
-
-```js
-import { BaseComponent } from '@dnajs/core';
-
-class MyComponent extends BaseComponent {
-    get events() {
-        return {
-            'custom': function(ev) {
-                console.log(ev.details);
-            }
+            'click': this.onClick,
+            'input [name="age"]': this.onInputAge,
         };
+    };
+
+    onClick(event) {
+        event.preventDefault();
+    }
+
+    onInputAge(event, target) {
+        console.log(target.value);
     }
 }
 
-let elem = new MyComponent();
-elm.trigger('custom', { name: 'Alan' });
-// --> Object{ "name": "Alan" }
+define('x-button', Button, { extends: 'button' });
 ```
+
+Event declaration accepts a function (in the example above, a prototype method has been referenced) or an object for listener configuration:
+
+```ts
+import { Component, define } from '@chialab/dna';
+
+class Tracker extends Component {
+    get listeners(){
+        return {
+            touchmove: {
+                listener: (event) => {
+                    event.preventDefault();
+                },
+                passive: true,
+            },
+        };
+    };
+}
+
+define('x-tracker', Tracker);
+```
+
+<aside class="note">
+
+Please refer to the [addEventListener](https://developer.mozilla.org/it/docs/Web/API/Element/addEventListener) documentation for a complete list of listener options.
+
+</aside>
+
+## Template listeners
+
+Listeners can be added via a template attribute named as the event with the `on` prefix:
+
+```ts
+import { Component, html define } from '@chialab/dna';
+
+class Header extends Component {
+    render() {
+        return html`
+            <h2>${this.title}</h2>
+            <nav>
+                <button onclick=${this.onNavClick}>Close</button>
+            </nav>
+        `;
+    }
+}
+
+define('x-header', Header, { extends: 'header' });
+```
+
+## Delegation
+
+DNA supports event delegation for both imperatively and declaratively declarations. The listener callback will receive the original fired event as first argument and the matched target as second argument.
+
+<aside class="note">
+
+Do not confuse the `event.target` property with the second argument of the listener: the first one is the node which actually fired the event, the second one is the node which matches the selector and it is in the event path (`event.target` may be a descending child of the matched one).
+
+</aside>
+
+Using the `listeners` getter, you can specify the delegated child selector after the event name in the declaration key:
+
+```ts
+import { Component, define } from '@chialab/dna';
+
+class Dialog extends Component {
+    get listeners() {
+        return {
+            // event name + selector
+            'click nav button': {
+                listener: (event, target) => { ... },
+                passive: false,
+            },
+        };
+    };
+}
+
+define('x-dialog', Dialog, { extends: 'dialog' });
+```
+
+Otherwise, you can use `delegateEventListener` and `undelegateEventListener` methods just like `addEventListener` and `removeEventListener`:
+
+```ts
+import { Component, DOM, define } from '@chialab/idom';
+
+class Dialog extends Component { ... }
+define('x-dialog', Dialog, { extends: 'dialog' });
+
+const element = new Dialog();
+const closeDialog = (event, target) => { ... };
+DOM.appendChild(document.body, element);
+// delegate listener
+element.delegateEventListener('click', 'nav button', closeDialog, { passive: false });
+// undelegate listener
+element.undelegateEventListener('click', 'nav button', closeDialog);
+```
+
+### Dispatching events
+
+DNA components overrides the `dispatchEvent` method in order to support an alternative signature for easier [CustomEvents](https://developer.mozilla.org/en-US/docs/Web/Guide/Events/Creating_and_triggering_events) creation:
+
+```ts
+import { Component, DOM, define } from '@chialab/dna';
+
+class Button extends Component { ... }
+define('x-button', Button, { extends: 'button' });
+
+const button = new Button();
+DOM.appendChild(document.body, element);
+// native dispatch
+const event = new CustomEvent('sendEmail', {
+    detail: { from: '...', to: '...', body: '...' },
+    bubbles: true,
+    cancelable: true,
+    composed: false,
+});
+button.dispatchEvent(event);
+
+// DNA alternative signature
+button.dispatchEvent('sendEmail',
+    // detail
+    { from: '...', to: '...', body: '...' },
+    // bubbles
+    true,
+    // cancelable
+    true,
+    // composed
+    false
+);
+```
+
+## Async dispatch
+
+With DNA, you can also dispatch events and await a `Promise` which resolves when all async listeners are completed:
+
+```ts
+import { Component, DOM, define } from '@chialab/dna';
+
+class Paginator extends Component {
+    get listeners() {
+        return {
+            'click button.next': async () => {
+                this.data = await this.dispatchAsyncEvent('fetch');
+            },
+        };
+    };
+}
+
+define('x-paginator', Paginator);
+
+const paginator = new Paginator();
+paginator.addEventListener('fetch', (event) => {
+    event.respondWith(async () => {
+        const response = await fetch('/posts');
+        return await response.json();
+    });
+});
+```
+
+<aside class="note">
+
+This is useful for events based communication with other components.
+
+</aside>
