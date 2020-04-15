@@ -1,56 +1,173 @@
 # Styles
 
-Many components need to be stylized, of course. The best practice is to use a scoped set of CSS rules, but cross-browser native support for ShadowDOM is lacking and polyfills are heavy. [`StyleMixin`](DNA.MIXINS.StyleMixin) is a sort of temporary alternative (we hope to remove this mixin once the ShadowDOM support is stable) which adds a scoping CSS class to the component and transpiles ShadowDOM CSS rules.
+DNA can render plain `<style>` tags in a template, but what about style encapsulation?
 
-```js
-import { BaseComponent, DOM, define } from '@dnajs/core';
+Since components can be extended and stylesheets inherited, we need to be able to scope CSS rules based on the final component definition. As well as for [slotted templates](./templates#shadow-dom), DNA can replicate the ShadowDOM specifications for styles in order to encapsulate styles which affects only nodes in the local tree.
 
-class MyComponent extends BaseComponent {
-    get css() {
-        return `
-            :host {
-                display: block;
-            }
+<aside class="note">
 
-            p {
-                color red;
-            }
+You don't need to use DNA's scoped style if you are already using a styling strategy to build and distribuite your CSS files. Other good options are CSS-in-JS, CSS Modules and BEM with styles lazy loading.
+
+</aside>
+
+## Scoped styles
+
+Every `<style>` tag rendered to a component is scoped.
+
+```ts
+import { Component, html, property, define } from '@chialab/dna';
+
+class Card extends Component {
+    static get observedAttributes() {
+        return ['title'];
+    }
+
+    @property() title = '';
+
+    render() {
+        return html`
+            <style>
+                h1 { color: cadetblue; }
+            <style>
+            <h1>${this.title}</h1>
         `;
     }
 }
 
-define('my-component', MyComponent);
-
-let elem = new MyComponent();
-DOM.appendChild(document.body, elem);
+define('x-card', Card, { extends: 'div' });
 ```
-will generate:
+
+The previous component will br rendered as follow:
+
 ```html
-<style id="style-my-component">
-    .my-component {
-        display: block;
-    }
-    .my-component p {
-        color: red;
-    }
-</style>
-<my-component class="my-component"></my-component>
+<h1>Unaffected heading</h1>
+<div is="x-card" title="Alan Turing">
+    <style>
+        [is='x-card'] h1 { color: cadetblue; }
+    </style>
+    <h1>Alan Turing</h1>
+<div>
 ```
 
-## Supported ShadowDOM CSS rules
+In the resulting HTML of the example above, the first `H1` color will not be affected by the scoped style declaration.
 
-**`*selector*`**
+### How does it work?
 
-All CSS selectors are prefixed with the scoping class (`p {}` => `.scoping-class p {}`).
+DNA uses the component definition name to prefix all CSS rules with an unique selector for the element. For example, the rule
 
-**`:host`**
+```css
+h1 { color: cadetblue; }
+```
 
-It refers to the component root.
+is transformed into
 
-**`:host(*selector*)`**
+```css
+[is="x-card"] h1 { color: cadetblue; }
+```
 
-Adds a state rule, for example `:host([active])` refers to the component with the `active` attribute, or `:host(.state-active)` refers to the component with CSS class `state-active`.
+### The `:host` pesudo selector
 
-This strategy **does not handle** sub-components tree scoping, so parent component rules **affect** sub-components elements. Where the `all` property is supported, you can use this rule: `* { all: unset }`, otherwise you need to manually reset properties for sub-components elements.
+If you need to style the component root itself, you can use the `:host` selector as specified by Shadow DOM:
 
-For this reason, a good practice could be to use a [BEM](http://getbem.com/introduction/)-like strategy for CSS rules.
+```css
+:host {
+    color: #333;
+    font-family: sans-serif;
+}
+```
+
+You can also define styles for component states with `:host(*selector*)` rule:
+
+```css
+:host(:hover) {
+    background-color: #e5e5e5;
+}
+
+:host(:hover) span {
+    color: red;
+}
+```
+
+<aside class="note">
+
+The `:host` selector value change for every element definition: if a component class extends another one and inherits its template with a scoped style, the `:host` will reflect the correct definition for each components instances.
+
+</aside>
+
+## Native CSS modules [WIP]
+
+With the [CSS Module Spec](#native-css-modules-spec) you can import CSS files as `StyleSheet` object and link the reference to a component using setting the `adoptedStyleSheets` property:
+
+```ts
+import { Component } from '@chialab/dna';
+import style from './x-card.css';
+
+class Card extends Component {
+    adoptedStyleSheets = [style];
+}
+```
+
+<aside id="native-css-modules-spec" class="note">
+
+\* Please note tha Native CSS modules still are a specification draft, but some bundlers may let you to use them. Follow [this thread](https://github.com/w3c/webcomponents/issues/759) for more informations.
+
+</aside>
+
+## Other styling strategies
+
+Every component node has the `is` attribute populated with the defined name of the component class. You can use an attribute selector to scope your CSS, for example using the SASS nesting:
+
+```scss
+[is='x-card'] {
+    h1 {
+        color: cadetblue;
+    }
+    .avatar {
+        width: 44px;
+        height: 44px;
+    }
+}
+```
+
+### Plain CSS
+
+Some bundlers import CSS files in JavaScript and auto-append `<link>` tags. In this case, you have to manually set the scope for your rules:
+
+```css
+[is='x-card'] .title {
+    color: cadetblue;
+}
+```
+
+```html
+<link href="x-card.css" rel="stylesheet" />
+```
+
+### CSS Modules
+
+If you are using a transpiler, you can also use CSS Modules, which imports CSS classes as JavaScript references in order to use them in a template:
+
+```css
+.title {
+    color: cadetblue;
+}
+```
+
+```ts
+import { Component, html, property, define } from '@chialab/dna';
+import { title } from './x-card.css';
+
+class Card extends Component {
+    static get observedAttributes() {
+        return ['title'];
+    }
+
+    @property() title = '';
+
+    render() {
+        return html`<h1 class="${title}"></h1>`;
+    }
+}
+
+define('x-card', Card, { extends: 'div' });
+```
